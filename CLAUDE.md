@@ -87,7 +87,8 @@ Skills section "My Tech Toolbox" (`components/skills/`: bento grid of `SkillCard
 Experience teaser (`components/experience/`: 2 `ExperienceCard`s from `experience` in `data/site.ts`, same glass card + `.card-glow-border` look as Skills; shared `ui/ChipList`, `lib/formatMonthYear`). Nav now: Home, About Me, Skills, Experience, Projects, Contact.
 Featured Projects teaser (`components/projects/`: `ProjectCard` + `ProjectPreview` browser-frame placeholder until `image` is set; data in `data/projects.ts`, stacks/links/screenshots are PLACEHOLDERS to confirm). Every card must use `ui/GlassCard` so all cards match.
 Services "What I Do" (`components/services/`: 4 `ServiceCard`s from `services` in `data/site.ts`; 4 columns xl, 2x2 tablet).
-**Next (in rough order):** CTA band, Footer, then multi-page restructure (see Planned site structure), full Experience timeline on /about, Projects, Contact (form + footer), then SEO/metadata/OG image, favicon/logo, deploy (Vercel).
+CTA band "Let's work together" (`components/cta/CtaBand.tsx`, buttons to `/contact` and the CV; badge text "Open to new projects" is unconfirmed).
+**Next (in rough order):** Footer, then multi-page restructure (see Planned site structure), full Experience timeline on /about, Projects, Contact (form + footer), then SEO/metadata/OG image, favicon/logo, deploy (Vercel).
 Navbar is `absolute` (scrolls away); consider making it sticky/fixed later.
 Owner will give project details later (name, description, role, stack, live/GitHub links, screenshots). Ask for them when building Projects.
 
