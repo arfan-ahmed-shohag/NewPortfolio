@@ -11,10 +11,10 @@ export default function HeroStats() {
           }`}
         >
           <dt className="sr-only">{stat.label}</dt>
-          <dd className="font-display text-4xl font-medium leading-none sm:text-5xl">
+          <dd className="font-display text-[40px] font-semibold leading-none md:text-[52px]">
             {stat.value}
           </dd>
-          <span aria-hidden className="text-xs text-muted">
+          <span aria-hidden className="text-[13px] text-muted">
             {stat.label}
           </span>
         </div>

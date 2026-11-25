@@ -9,7 +9,7 @@ type ButtonProps = ComponentProps<typeof Link> & {
 };
 
 const base =
-  "group inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "group inline-flex items-center justify-center gap-2 rounded-lg text-[15px] font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const variants = {
   primary:
@@ -19,8 +19,8 @@ const variants = {
 };
 
 const sizes = {
-  sm: "px-4 py-2 text-sm",
-  md: "px-5 py-2.5 text-sm",
+  sm: "px-4 py-2",
+  md: "px-5 py-2.5",
 };
 
 export default function Button({

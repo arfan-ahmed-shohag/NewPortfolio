@@ -10,7 +10,7 @@ export default function NavLinks() {
   const active = useActiveSection(ids);
 
   return (
-    <nav aria-label="Primary" className="hidden items-center gap-9 text-sm md:flex">
+    <nav aria-label="Primary" className="hidden items-center gap-9 text-[15px] font-medium md:flex">
       {navLinks.map((link) => {
         const isActive = active === link.href.slice(1);
         return (

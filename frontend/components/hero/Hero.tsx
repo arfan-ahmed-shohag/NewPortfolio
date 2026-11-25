@@ -37,7 +37,7 @@ export default function Hero() {
           </div>
 
           <p
-            className="animate-fade-up max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+            className="animate-fade-up description max-w-xl text-muted"
             style={{ "--delay": "0.25s" } as React.CSSProperties}
           >
             Full Stack Developer working with MERN, Next.js, WordPress and

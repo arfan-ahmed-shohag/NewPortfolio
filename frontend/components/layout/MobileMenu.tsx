@@ -38,7 +38,7 @@ export default function MobileMenu() {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className={`flex items-center justify-between rounded-lg px-4 py-3 transition-colors hover:bg-accent/10 hover:text-accent ${
+              className={`flex items-center justify-between rounded-lg px-4 py-3 text-[15px] font-medium transition-colors hover:bg-accent/10 hover:text-accent ${
                 active === link.href.slice(1) ? "text-accent" : "text-foreground"
               }`}
             >
