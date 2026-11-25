@@ -27,7 +27,7 @@ export default function ExperienceCard({
     <GlassCard glowDelay={glowDelay} className="gap-6">
       {/* header */}
       <div className="relative flex items-start gap-4">
-        <ToolTile Icon={FaLaptopCode} accent className="w-14 shrink-0" />
+        <ToolTile Icon={FaLaptopCode} className="w-14 shrink-0" />
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <h3 className="font-display text-xl font-semibold leading-tight">
             {item.company}

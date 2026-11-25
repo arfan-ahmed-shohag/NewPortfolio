@@ -221,6 +221,7 @@ body {
     /* tile shadow on the card */
     0 16px 26px -10px var(--background),
     0 2px 6px -2px var(--background);
+  transition: border-color 0.3s ease;
 }
 
 /* highlighted (centre) tile: mint rim + inner glow rising from the bottom */

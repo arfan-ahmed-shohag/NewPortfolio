@@ -25,7 +25,7 @@ export default function ServiceCard({ service, index, glowDelay = "0s" }: Servic
   return (
     <GlassCard glowDelay={glowDelay} className="gap-6">
       <div className="relative flex items-start justify-between">
-        <ToolTile Icon={serviceIcon[id]} accent className="w-16" />
+        <ToolTile Icon={serviceIcon[id]} className="w-16" />
         <span className="font-display text-[40px] font-semibold leading-none text-foreground/10">
           {String(index).padStart(2, "0")}
         </span>
