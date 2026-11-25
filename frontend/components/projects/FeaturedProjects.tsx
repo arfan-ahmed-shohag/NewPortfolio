@@ -7,7 +7,13 @@ import ProjectCard from "./ProjectCard";
 /** Home-page teaser: the best three projects + a link to the full /projects page. */
 export default function FeaturedProjects() {
   return (
-    <section id="projects" className="relative overflow-hidden py-20 lg:py-28">
+    <section id="projects" className="relative isolate overflow-hidden py-20 lg:py-28">
+      {/* top glow, same as the Skills section */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_45%_at_50%_0%,color-mix(in_srgb,var(--accent-deep)_35%,transparent),transparent_70%)]"
+      />
+
       <Container className="flex flex-col items-center gap-12">
         <div className="flex flex-col items-center gap-5 text-center">
           <SectionBadge>Selected Work</SectionBadge>
