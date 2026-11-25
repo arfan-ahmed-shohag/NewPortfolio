@@ -5,7 +5,7 @@ import ProfileCard from "./ProfileCard";
 
 export default function HeroPortrait() {
   return (
-    <div className="relative mx-auto flex w-full max-w-[560px] items-end justify-center lg:max-w-none lg:justify-end">
+    <div className="relative mx-auto flex w-full max-w-[560px] flex-col items-center lg:max-w-none lg:items-end">
       {/* soft mint glow behind the head */}
       <div
         aria-hidden
@@ -25,7 +25,8 @@ export default function HeroPortrait() {
         className="relative z-10 h-auto w-full max-w-[600px] lg:-mr-12 lg:w-[112%] lg:max-w-none [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
       />
 
-      <ProfileCard className="absolute -bottom-2 left-0 z-20 sm:bottom-6 lg:-left-8" />
+      {/* mobile: sits below the photo (never over the face); sm+: floats over the bottom-left */}
+      <ProfileCard className="relative z-20 -mt-[37%] self-start sm:absolute sm:bottom-6 sm:left-0 sm:mt-0 lg:-left-8" />
     </div>
   );
 }
