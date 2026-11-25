@@ -73,10 +73,19 @@ No raw hex in components. For gradients/transparency use `color-mix(in_srgb,var(
 - Education: B.Sc. Engg. CSE, Patuakhali Science and Technology University, 2022-02-12 → 2026-11-08.
 - Skills grouped: Frontend, Backend, Cloud & DevOps, CMS (full lists in `data/site.ts`).
 
+## Planned site structure (owner decision: MULTI-PAGE)
+- `/` Home: Hero, short About teaser, Skills, Experience teaser, 3 featured Projects, Services, CTA band, Footer.
+- `/about` full story, experience timeline, education, working process, resume download.
+- `/projects` grid with filters (Full stack / WordPress / Webflow) + `/projects/[slug]` case-study pages (data in `data/projects.ts`).
+- `/contact` form (Next.js route handler + Resend), contact info, socials, availability, FAQ.
+- Navbar/Footer move to `app/layout.tsx`; nav links become real routes and the active dot follows `usePathname()` (home sections can keep hash links). Navbar should become sticky.
+- Also planned: 404 page, SEO metadata/OG image/sitemap, favicon/logo, analytics, deploy to Vercel.
+
 ## Status
 **Done:** theme/tokens, fonts, Navbar (+mobile menu, scroll-spy dot), Hero, Container, Button, content data, About section (`components/about/`: text + `TechOrbit` skills graphic: 4 stacked "layered" discs (`.orbit-layer`), core, 6 skill cards, right-angle connectors with travelling signal, expanding rings, card glow on arrival; node list/geometry in `orbitNodes.ts`). The owner preferred this animated version over a static copy of their reference image, so keep it.
 Skills section "My Tech Toolbox" (`components/skills/`: bento grid of `SkillCard`s; Frontend + Databases diagrams, `FlowRow` for Backend / Cloud & DevOps / CMS; content = `skillGroups` in `data/site.ts`, tiles use `.tool-tile` in globals.css). **The Skills illustrations must stay static (no signal/line animations, owner's request); the ONLY motion allowed there is the mint light gliding around each card's border (`.card-glow-border`, rotating conic gradient via `@property --border-angle`, staggered with `glowDelay`).** Nav order now Home, About Me, Skills, Projects, Contact.
-**Next (in rough order):** Experience (timeline), Projects, Contact (form + footer), then SEO/metadata/OG image, favicon/logo, deploy (Vercel).
+Experience teaser (`components/experience/`: 2 `ExperienceCard`s from `experience` in `data/site.ts`, same glass card + `.card-glow-border` look as Skills; shared `ui/ChipList`, `lib/formatMonthYear`). Nav now: Home, About Me, Skills, Experience, Projects, Contact.
+**Next (in rough order):** multi-page restructure (see Planned site structure), full Experience timeline on /about, Projects, Contact (form + footer), then SEO/metadata/OG image, favicon/logo, deploy (Vercel).
 Navbar is `absolute` (scrolls away); consider making it sticky/fixed later.
 Owner will give project details later (name, description, role, stack, live/GitHub links, screenshots). Ask for them when building Projects.
 

@@ -1,3 +1,4 @@
+import ChipList from "@/components/ui/ChipList";
 import type { SkillGroup } from "@/data/site";
 
 type SkillCardProps = Pick<SkillGroup, "title" | "tagline" | "items"> & {
@@ -36,16 +37,7 @@ export default function SkillCard({
           {title}
         </h3>
 
-        <ul className="flex flex-wrap gap-1.5">
-          {items.map((item) => (
-            <li
-              key={item}
-              className="rounded-full border border-border bg-background/40 px-2.5 py-1 text-[13px] text-muted transition-colors group-hover:border-accent/25"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
+        <ChipList items={items} />
 
         <p className="font-serif text-[17px] italic leading-snug text-foreground/90">
           {tagline}
