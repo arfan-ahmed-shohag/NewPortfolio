@@ -16,7 +16,7 @@ const facts = [
 /** /about: portrait + longer story + quick facts. */
 export default function AboutIntro() {
   return (
-    <section className="relative py-12 lg:py-20">
+    <section className="relative section-y">
       <Container className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <GlassCard className="items-center overflow-visible px-6 pb-0 pt-10">
           <div

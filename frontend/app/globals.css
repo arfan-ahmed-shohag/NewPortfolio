@@ -39,6 +39,29 @@ body {
   background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
+/* ---------- Section rhythm ---------- */
+
+/* ONE value controls the vertical padding of every page section. Two stacked
+   sections are 2 x this apart (about 176px on desktop). Tune it here only. */
+:root {
+  --section-y: clamp(4rem, 7vw, 5.5rem);
+}
+
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* Soft glow that sits INSIDE a section: its top stays below the section edge and
+   it fades to transparent, so no hard line shows against a plain neighbour. */
+.section-glow {
+  background: radial-gradient(
+    ellipse 62% 36% at 50% 38%,
+    color-mix(in srgb, var(--accent-deep) 34%, transparent) 0%,
+    color-mix(in srgb, var(--accent-deep) 14%, transparent) 55%,
+    transparent 100%
+  );
+}
+
 /* ---------- Typography scale (desktop / tablet / mobile) ---------- */
 @utility heading-section {
   font-family: var(--font-space-grotesk);

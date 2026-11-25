@@ -8,7 +8,7 @@ import { formatMonthYear } from "@/lib/formatMonthYear";
 
 export default function Education() {
   return (
-    <section className="relative py-16 lg:py-24">
+    <section className="relative section-y">
       <Container className="flex flex-col items-center gap-12">
         <div className="flex flex-col items-center gap-5 text-center">
           <SectionBadge>Education</SectionBadge>

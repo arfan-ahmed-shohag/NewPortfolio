@@ -6,7 +6,7 @@ import { experience } from "@/data/site";
 /** /about#experience: every job with all of its highlights, joined by a vertical line. */
 export default function ExperienceTimeline() {
   return (
-    <section id="experience" className="relative scroll-mt-24 py-16 lg:py-24">
+    <section id="experience" className="relative scroll-mt-24 section-y">
       <Container className="flex flex-col items-center gap-12">
         <div className="flex flex-col items-center gap-5 text-center">
           <SectionBadge>Career</SectionBadge>

@@ -24,7 +24,7 @@ export default function ContactPage() {
         description="Have a project in mind or need a developer for your team? Send a message and I'll get back to you."
       />
 
-      <section className="relative py-12 lg:py-20">
+      <section className="relative section-y">
         <Container className="grid items-start gap-6 lg:grid-cols-[1fr_1.4fr]">
           <ContactInfo />
 

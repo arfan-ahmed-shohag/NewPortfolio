@@ -5,7 +5,7 @@ import ServiceCard from "./ServiceCard";
 
 export default function Services() {
   return (
-    <section id="services" className="relative overflow-hidden py-20 lg:py-28">
+    <section id="services" className="relative overflow-hidden section-y">
       <Container className="flex flex-col items-center gap-12">
         <div className="flex max-w-2xl flex-col items-center gap-5 text-center">
           <SectionBadge>Services</SectionBadge>

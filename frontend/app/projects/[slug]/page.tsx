@@ -44,7 +44,7 @@ async function ProjectContent({ params }: { params: Promise<{ slug: string }> })
     <>
       <PageHeader badge={category} title={title} description={summary} />
 
-      <section className="relative py-10 lg:py-16">
+      <section className="relative section-y">
         <Container className="flex flex-col gap-8">
           <Link
             href="/projects"

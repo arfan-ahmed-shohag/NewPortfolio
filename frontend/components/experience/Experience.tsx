@@ -7,7 +7,7 @@ import ExperienceCard from "./ExperienceCard";
 /** Home-page teaser: one card per job. The full timeline lives on /about (planned). */
 export default function Experience() {
   return (
-    <section id="experience" className="relative overflow-hidden py-20 lg:py-28">
+    <section id="experience" className="relative overflow-hidden section-y">
       <Container className="flex flex-col items-center gap-12">
         <div className="flex flex-col items-center gap-5 text-center">
           <SectionBadge>Work Experience</SectionBadge>

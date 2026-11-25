@@ -22,7 +22,7 @@ export default function ProjectsPage() {
         }
         description="Full stack apps and business websites I have built for real clients and teams."
       />
-      <section className="relative py-12 lg:py-16">
+      <section className="relative section-y">
         <Container>
           <ProjectsExplorer />
         </Container>

@@ -9,7 +9,7 @@ import { site } from "@/data/site";
 /** Closing call-to-action shown above the footer. */
 export default function CtaBand() {
   return (
-    <section id="cta" className="relative overflow-hidden py-12 lg:py-20">
+    <section id="cta" className="relative overflow-hidden section-y">
       <Container>
         <GlassCard className="items-center gap-6 px-6 py-14 text-center lg:py-20">
           {/* faint </> marks on both sides */}
