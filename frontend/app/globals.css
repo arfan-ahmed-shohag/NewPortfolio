@@ -122,11 +122,96 @@ body {
   animation: float-glow 7s ease-in-out infinite;
 }
 
+/* ---------- Tech orbit (About section) ---------- */
+
+/* glowing signal travelling along a line from the core into a skill card.
+   Colour comes from the parent's text colour. */
+.signal-line {
+  stroke: currentColor;
+  /* repeating dashes (8 long, period 50 of pathLength 100) flowing forever: every
+     line always carries signals from the core to its card, with no idle gap.
+     Widen the gap (2nd number + the offset below + node-glow peak) to thin them out. */
+  stroke-dasharray: 8 42;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 3px currentColor);
+  animation: signal-flow 3.2s linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes signal-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -50;
+  }
+}
+
+/* layered discs built up like a stepped dome: the outer disc is the lowest and
+   darkest, each disc inside it is placed on top of the previous one and is lighter,
+   so the centre is the highest point. Light comes from above (rim highlight on top,
+   soft shadow falling below onto the layer underneath).
+   --tone (set per layer) = how much accent tint the disc gets. */
+.orbit-layer {
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 50% 18%,
+    color-mix(in srgb, var(--accent) var(--tone), var(--surface)),
+    color-mix(in srgb, var(--accent) calc(var(--tone) * 0.35), var(--background)) 92%
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  box-shadow:
+    /* light catching the top rim */
+    inset 0 1px 0 color-mix(in srgb, var(--accent) 38%, transparent),
+    /* shadow this disc casts on the one below it */
+    0 18px 30px -12px var(--background);
+}
+
+/* the skill card lights up when the signal arrives */
+.node-card {
+  border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
+  /* same period as .signal-line; the glow peaks when a dash reaches the card (16%) */
+  animation: node-glow 3.2s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes node-glow {
+  0%,
+  100% {
+    border-color: color-mix(in srgb, var(--accent) 22%, transparent);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  16% {
+    border-color: color-mix(in srgb, var(--accent) 80%, transparent);
+    box-shadow: 0 0 20px -4px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+}
+
+.core-glow {
+  animation: core-glow 4s ease-in-out infinite;
+}
+
+@keyframes core-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 18px -6px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 34px -4px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
-  .animate-float-glow {
+  .animate-float-glow,
+  .node-card,
+  .core-glow {
     animation: none;
     opacity: 1;
+  }
+  .signal-line {
+    animation: none;
+    display: none;
   }
   html {
     scroll-behavior: auto;

@@ -15,7 +15,7 @@ export default function Hero() {
       {/* background: top glow + masked dot grid */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_55%_at_50%_-10%,#1f6f6499,transparent_70%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_55%_at_50%_-10%,color-mix(in_srgb,var(--accent-deep)_60%,transparent),transparent_70%)]"
       />
       <div
         aria-hidden

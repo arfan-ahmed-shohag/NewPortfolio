@@ -1,0 +1,95 @@
+# Arfan Ahmed – Portfolio
+
+Personal portfolio for **Arfan Ahmed**, Full Stack Developer (MERN, Next.js, WordPress, Webflow) from Dhaka, Bangladesh.
+Goal: land remote jobs / freelance clients. Dark teal, developer-style, premium feel.
+
+> The owner chats in Banglish (Bangla in English letters). Reply in Banglish, keep answers short, use English for code/UI text.
+> Only commit when asked. Commit messages: `feat:`/`fix:` style, end with the Co-Authored-By line from the session.
+
+## ⚠️ Golden rule: colors and fonts ALWAYS come from the global theme
+- **Never** use static/hardcoded colors or fonts anywhere: no hex/rgb/hsl values, no default Tailwind palette colors (`bg-zinc-900`, `text-gray-400`, `bg-black`, `text-white`...), no `font-[...]`, no inline `style` colors, no extra `next/font` imports in components.
+- **Always** use the global tokens defined in `frontend/app/globals.css`: colors via `bg-background`, `bg-surface`, `border-border`, `text-foreground`, `text-muted`, `text-accent`, `bg-accent`, `bg-accent-deep` (and `/opacity` or `color-mix(in_srgb,var(--token)_X%,transparent)` for shades); fonts via `font-sans` (default, Space Grotesk), `font-display`, `font-serif` (Instrument Serif, accent words only).
+- Need a new color, font or size? **Add a token/utility in `globals.css` first**, then use it. Changing a token there must restyle the whole site.
+- Before finishing any task, grep `frontend/components` and `frontend/app` for `#[0-9a-fA-F]{3,8}`, `rgb(`, `font-[` and default palette colors; there must be zero hits outside `globals.css`.
+
+## Stack
+- Repo root has `frontend/` only (Next.js **16.4**, React 19, Tailwind **4**, TypeScript, pnpm). No backend yet.
+- `next.config.ts` has `cacheComponents: true` → don't call `Date.now()`, `Math.random()` etc. during server render (that's why hero stats are static).
+- **This Next.js has breaking changes.** Before using unfamiliar Next APIs read `frontend/node_modules/next/dist/docs/` (see `frontend/AGENTS.md`).
+- Icons: `react-icons` (`fa6`). No Framer Motion yet (animations are CSS: `animate-fade-up`, `animate-float-glow`).
+- Path alias: `@/*` → `frontend/*`.
+
+## Run
+- Dev: `pnpm --dir frontend dev` (or the `frontend` entry in `.claude/launch.json` for the in-app preview).
+- Check: `pnpm exec tsc --noEmit` and `pnpm lint` inside `frontend/`.
+- **If styles/fonts look stale in dev** (Turbopack CSS cache bug, happens often after editing `globals.css`): stop server, `rm -rf frontend/.next`, restart. Verify new CSS in the browser before trusting a screenshot.
+
+## Project structure (frontend/)
+```
+app/            layout.tsx (fonts, metadata), page.tsx (composes sections), globals.css (ALL design tokens)
+data/site.ts    ALL content: site info, contact, social, experience, skills, education, navLinks, heroStats
+components/
+  ui/           Button, Container (shared building blocks)
+  layout/       Navbar, NavLinks (scroll-spy dot), MobileMenu, Logo, useActiveSection
+  hero/         Hero + its small parts (Headline, Stats, SocialRail, Portrait, ProfileCard, CodeGlyph, AvailabilityBadge)
+public/images/  arfan.webp (transparent-background portrait)
+public/resume/  put arfan-ahmed-resume.pdf here (Download CV points to /resume/arfan-ahmed-resume.pdf)
+```
+Convention for new sections: `components/<section>/<Section>.tsx` + small child components, content read from `data/site.ts`, wrapped in `<Container>`, section `id` matching `navLinks` (`home`, `projects`, `about`, `contact`).
+
+## Design system (use globally, never hardcode)
+**Colors** – tokens in `app/globals.css` (`:root` + `@theme inline`), used as Tailwind classes:
+| token | hex | class |
+|---|---|---|
+| background | `#070b0a` | `bg-background` |
+| surface | `#0e1c1a` | `bg-surface` |
+| border | `#1f3a36` | `border-border` |
+| accent (mint) | `#7fe8cf` | `text-accent` / `bg-accent` |
+| accent-deep | `#1f6f64` | `bg-accent-deep` |
+| foreground | `#eaf5f2` | `text-foreground` |
+| muted | `#9db5b0` | `text-muted` |
+
+No raw hex in components. For gradients/transparency use `color-mix(in_srgb,var(--token)_X%,transparent)` or `/opacity` classes. Dark theme only for now (light toggle is an optional later task).
+
+**Fonts** – loaded once in `app/layout.tsx`, exposed as CSS vars, mapped in `@theme`:
+- Space Grotesk → body AND headings (`font-sans` default, `font-display`)
+- Instrument Serif (italic) → accent words only (`font-serif`), e.g. *Idea* / *Imagine*
+- Inter/Geist were removed on purpose. Do not re-add.
+
+**Type scale** (desktop ≥1024 / tablet ≥768 / mobile):
+- Hero heading 64/48/36, weight 600; italic accent 76/56/44
+- Section heading 48/36/30 → utility `heading-section`
+- Subheading 24 → `subheading`; description 18/16/16 → `description`
+- Nav 15/500, buttons 15/600, stats 52(40 mobile)/600, small labels 13
+- Profile card text 15, name 18
+
+**Layout** – every section and the navbar use `<Container>`: `max-w-[1440px]`, centered, `px-5` (20px). Social rail is the one exception: pinned `left-6` to the viewport edge.
+**Effects** – `.glass`, `.bg-dot-grid`, `animate-fade-up` (use `--delay` style var), `animate-float-glow`.
+**Buttons** – `ui/Button`: primary (mint bg; hover → deep teal bg + off-white text, no glow) and ghost. Active nav item = mint text + small dot below.
+
+## Content facts (source of truth is `data/site.ts`)
+- Exprovia – Web Developer, on-site, since 2026-02-14 (Next.js, NestJS, Express, Supabase, TS; e-learning platform, Zero Olympiad educational site, real estate site; WordPress + Webflow client sites: car repair, face beauty products, e-commerce, real estate; QC work).
+- CDSER – Full Stack Developer, remote, 2025-06-01 → 2026-02-10 (Met Club site for Save the Children; React/Tailwind, Express/Prisma/PostgreSQL, TS; maintained VPS, CI/CD, Docker, big load-speed win; QC work).
+- Education: B.Sc. Engg. CSE, Patuakhali Science and Technology University, 2022-02-12 → 2026-11-08.
+- Skills grouped: Frontend, Backend, Cloud & DevOps, CMS (full lists in `data/site.ts`).
+
+## Status
+**Done:** theme/tokens, fonts, Navbar (+mobile menu, scroll-spy dot), Hero, Container, Button, content data, About section (`components/about/`: text + `TechOrbit` skills graphic: 4 stacked "layered" discs (`.orbit-layer`), core, 6 skill cards, right-angle connectors with travelling signal, expanding rings, card glow on arrival; node list/geometry in `orbitNodes.ts`). The owner preferred this animated version over a static copy of their reference image, so keep it.
+**Next (in rough order):** Experience (timeline), Skills, Projects, Contact (form + footer), then SEO/metadata/OG image, favicon/logo, deploy (Vercel).
+Navbar is `absolute` (scrolls away); consider making it sticky/fixed later.
+Owner will give project details later (name, description, role, stack, live/GitHub links, screenshots). Ask for them when building Projects.
+
+## Open placeholders / things to confirm with the owner
+- `heroStats`: "10+ Projects Completed" is a placeholder number; "1+ Years" static.
+- Email in `data/site.ts` assumed `arfan.exprovia@gmail.com` – confirm domain.
+- CDSER start date assumed 2025-06-01 (owner typed "1 jun 2026").
+- "Available for freelance & remote work" badge text is not confirmed.
+- Resume PDF not added yet; logo is just "AA" text.
+- Zero Olympiad has only a generic description; get a real one.
+- Contact form backend undecided (suggested: Next.js route handler + Resend).
+- Light-mode toggle undecided.
+
+## Don'ts
+- Don't invent achievements/numbers/testimonials; ask the owner.
+- Don't hardcode colors or fonts in components (see the Golden rule at the top); add/modify tokens in `globals.css`.
+- Don't make one giant component; split into small ones in the section folder.
