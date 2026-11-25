@@ -1,4 +1,5 @@
 import ChipList from "@/components/ui/ChipList";
+import GlassCard from "@/components/ui/GlassCard";
 import type { SkillGroup } from "@/data/site";
 
 type SkillCardProps = Pick<SkillGroup, "title" | "tagline" | "items"> & {
@@ -18,16 +19,7 @@ export default function SkillCard({
   glowDelay = "0s",
 }: SkillCardProps) {
   return (
-    <article
-      style={{ "--delay": glowDelay } as React.CSSProperties}
-      className={`skill-card card-glow-border group relative flex flex-col gap-7 overflow-hidden rounded-2xl border border-foreground/10 bg-linear-to-b from-surface/80 to-background/70 p-7 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--foreground)_9%,transparent)] backdrop-blur transition-colors duration-300 hover:border-accent/35 ${className}`}
-    >
-      {/* soft light pooling behind the illustration */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_65%_80%_at_50%_0%,color-mix(in_srgb,var(--accent-deep)_38%,transparent),transparent_75%)]"
-      />
-
+    <GlassCard glowDelay={glowDelay} className={`gap-7 ${className}`}>
       <div className="relative flex min-h-[170px] items-center justify-center py-2">
         {visual}
       </div>
@@ -43,6 +35,6 @@ export default function SkillCard({
           {tagline}
         </p>
       </div>
-    </article>
+    </GlassCard>
   );
 }

@@ -1,5 +1,6 @@
 import { FaCheck, FaLaptopCode, FaRegCalendar } from "react-icons/fa6";
 import ChipList from "@/components/ui/ChipList";
+import GlassCard from "@/components/ui/GlassCard";
 import type { Experience } from "@/data/site";
 import { formatMonthYear } from "@/lib/formatMonthYear";
 import ToolTile from "@/components/skills/ToolTile";
@@ -23,16 +24,7 @@ export default function ExperienceCard({
   }`;
 
   return (
-    <article
-      style={{ "--delay": glowDelay } as React.CSSProperties}
-      className="skill-card card-glow-border group relative flex flex-col gap-6 overflow-hidden rounded-2xl border border-foreground/10 bg-linear-to-b from-surface/80 to-background/70 p-7 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--foreground)_9%,transparent)] backdrop-blur transition-colors duration-300 hover:border-accent/35"
-    >
-      {/* soft light pooling behind the header */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-[radial-gradient(ellipse_65%_80%_at_50%_0%,color-mix(in_srgb,var(--accent-deep)_38%,transparent),transparent_75%)]"
-      />
-
+    <GlassCard glowDelay={glowDelay} className="gap-6">
       {/* header */}
       <div className="relative flex items-start gap-4">
         <ToolTile Icon={FaLaptopCode} accent className="w-14 shrink-0" />
@@ -80,6 +72,6 @@ export default function ExperienceCard({
       <div className="relative mt-auto">
         <ChipList items={item.stack} />
       </div>
-    </article>
+    </GlassCard>
   );
 }
