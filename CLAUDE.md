@@ -75,7 +75,8 @@ No raw hex in components. For gradients/transparency use `color-mix(in_srgb,var(
 
 ## Status
 **Done:** theme/tokens, fonts, Navbar (+mobile menu, scroll-spy dot), Hero, Container, Button, content data, About section (`components/about/`: text + `TechOrbit` skills graphic: 4 stacked "layered" discs (`.orbit-layer`), core, 6 skill cards, right-angle connectors with travelling signal, expanding rings, card glow on arrival; node list/geometry in `orbitNodes.ts`). The owner preferred this animated version over a static copy of their reference image, so keep it.
-**Next (in rough order):** Experience (timeline), Skills, Projects, Contact (form + footer), then SEO/metadata/OG image, favicon/logo, deploy (Vercel).
+Skills section "My Tech Toolbox" (`components/skills/`: bento grid of `SkillCard`s; Frontend + Databases diagrams, `FlowRow` for Backend / Cloud & DevOps / CMS; content = `skillGroups` in `data/site.ts`, tiles use `.tool-tile` in globals.css). **The Skills illustrations must stay static (no signal/line animations, owner's request); the ONLY motion allowed there is the mint light gliding around each card's border (`.card-glow-border`, rotating conic gradient via `@property --border-angle`, staggered with `glowDelay`).** Nav order now Home, About Me, Skills, Projects, Contact.
+**Next (in rough order):** Experience (timeline), Projects, Contact (form + footer), then SEO/metadata/OG image, favicon/logo, deploy (Vercel).
 Navbar is `absolute` (scrolls away); consider making it sticky/fixed later.
 Owner will give project details later (name, description, role, stack, live/GitHub links, screenshots). Ask for them when building Projects.
 

@@ -72,53 +72,69 @@ export const experience: Experience[] = [
   },
 ];
 
-export const skills = {
-  Frontend: [
-    "React",
-    "Next.js (App Router)",
-    "TypeScript",
-    "JavaScript (ES6+)",
-    "Redux / Toolkit",
-    "HTML5 / CSS3",
-    "Tailwind CSS",
-    "Webflow (No-Code)",
-    "Framer Motion",
-    "Bootstrap",
-    "Shadcn UI",
-    "Ant Design",
-    "TanStack Query",
-  ],
-  Backend: [
-    "Node.js",
-    "Express.js",
-    "MongoDB",
-    "PostgreSQL",
-    "Mongoose",
-    "Prisma ORM",
-    "REST APIs",
-  ],
-  "Cloud & DevOps": [
-    "Firebase",
-    "Supabase",
-    "VPS Deployment (Linux)",
-    "Vercel / Netlify",
-    "Git / GitHub Actions",
-    "Docker",
-  ],
-  CMS: [
-    "WordPress (Custom Dev)",
-    "Webflow",
-    "Custom WP Theme Dev",
-    "Custom Plugin Dev",
-    "WooCommerce",
-    "Elementor Pro",
-    "REST API & Headless WP",
-    "SEO & Speed Optimization",
-    "JetEngine",
-    "ACF",
-    "JetSmartFilters",
-  ],
-} as const;
+export type SkillGroup = {
+  id: "frontend" | "databases" | "backend" | "cloud" | "cms";
+  title: string;
+  tagline: string;
+  items: string[];
+};
+
+export const skillGroups: SkillGroup[] = [
+  {
+    id: "frontend",
+    title: "Frontend",
+    tagline: "Building sleek, responsive and accessible user interfaces.",
+    items: [
+      "React",
+      "Next.js (App Router)",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Redux Toolkit",
+      "TanStack Query",
+      "Tailwind CSS",
+      "HTML5 / CSS3",
+      "Framer Motion",
+      "Shadcn UI",
+      "Ant Design",
+      "Bootstrap",
+    ],
+  },
+  {
+    id: "databases",
+    title: "Databases",
+    tagline: "Modelling structured and unstructured data with reliability.",
+    items: ["MongoDB", "PostgreSQL", "Mongoose", "Prisma ORM", "Supabase", "Firebase"],
+  },
+  {
+    id: "backend",
+    title: "Backend",
+    tagline: "Creating APIs and server-side logic that scale.",
+    items: ["Node.js", "Express.js", "NestJS", "REST APIs"],
+  },
+  {
+    id: "cloud",
+    title: "Cloud & DevOps",
+    tagline: "Shipping and running apps reliably in production.",
+    items: ["Docker", "GitHub Actions (CI/CD)", "VPS Deployment (Linux)", "Vercel / Netlify", "Git / GitHub"],
+  },
+  {
+    id: "cms",
+    title: "CMS & No-code",
+    tagline: "Fast, easy-to-manage business sites and stores.",
+    items: [
+      "WordPress (Custom Dev)",
+      "Custom Theme & Plugin Dev",
+      "WooCommerce",
+      "Elementor Pro",
+      "Webflow",
+      "ACF",
+      "JetEngine",
+      "JetSmartFilters",
+      "Headless WP",
+      "SEO & Speed Optimization",
+    ],
+  },
+];
 
 export const education = [
   {
@@ -131,8 +147,9 @@ export const education = [
 
 export const navLinks = [
   { label: "Home", href: "#home" },
-  { label: "Projects", href: "#projects" },
   { label: "About Me", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
