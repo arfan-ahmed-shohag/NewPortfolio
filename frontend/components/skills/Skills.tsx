@@ -87,7 +87,7 @@ export default function Skills() {
                 right={{ Icon: SiWebflow, label: "Webflow" }}
               />
             }
-            className="md:col-span-2 lg:col-span-2"
+            className="lg:col-span-2"
           />
         </div>
       </Container>
