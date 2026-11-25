@@ -32,7 +32,7 @@ export default function MobileMenu() {
       </button>
 
       {open && (
-        <nav className="glass absolute inset-x-4 top-20 z-50 flex flex-col gap-1 rounded-2xl p-3">
+        <nav className="glass absolute inset-x-5 top-20 z-50 flex flex-col gap-1 rounded-2xl p-3">
           {navLinks.map((link) => (
             <Link
               key={link.href}

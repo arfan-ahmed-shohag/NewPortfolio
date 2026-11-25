@@ -13,7 +13,7 @@ const base =
 
 const variants = {
   primary:
-    "bg-accent text-background hover:bg-[color-mix(in_srgb,var(--accent)_78%,black)]",
+    "bg-accent text-background border border-transparent hover:border-accent/50 hover:bg-accent-deep hover:text-foreground",
   ghost:
     "border border-border text-foreground hover:border-accent/60 hover:bg-accent/5 hover:text-accent",
 };

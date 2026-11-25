@@ -1,4 +1,5 @@
 import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
 import AvailabilityBadge from "./AvailabilityBadge";
 import HeroHeadline from "./HeroHeadline";
 import HeroPortrait from "./HeroPortrait";
@@ -21,9 +22,11 @@ export default function Hero() {
         className="bg-dot-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]"
       />
 
+      {/* pinned to the far left of the viewport, outside the container */}
       <SocialRail />
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pl-24">
+      {/* extra left padding only where the rail would overlap the content */}
+      <Container className="grid items-center gap-12 pb-16 pt-28 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pl-24 2xl:pl-5">
         <div className="flex flex-col items-start gap-7">
           <div className="animate-fade-up" style={{ "--delay": "0.05s" } as React.CSSProperties}>
             <AvailabilityBadge />
@@ -59,7 +62,7 @@ export default function Hero() {
         <div className="animate-fade-up" style={{ "--delay": "0.3s" } as React.CSSProperties}>
           <HeroPortrait />
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
