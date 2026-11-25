@@ -6,6 +6,7 @@ import Experience from "@/components/experience/Experience";
 import FeaturedProjects from "@/components/projects/FeaturedProjects";
 import Services from "@/components/services/Services";
 import CtaBand from "@/components/cta/CtaBand";
+import Footer from "@/components/footer/Footer";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
         <Services />
         <CtaBand />
       </main>
+      <Footer />
     </>
   );
 }

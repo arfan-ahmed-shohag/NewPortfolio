@@ -3,6 +3,8 @@ export const site = {
   title: "Full Stack Developer",
   tagline: "Full Stack Developer | MERN | WordPress & Webflow",
   location: "Dhaka, Bangladesh",
+  // static on purpose: Date during render is not allowed with cacheComponents
+  copyrightYear: 2026,
   photo: "/images/arfan.webp",
   // Put the PDF at public/resume/arfan-ahmed-resume.pdf
   resume: "/resume/arfan-ahmed-resume.pdf",

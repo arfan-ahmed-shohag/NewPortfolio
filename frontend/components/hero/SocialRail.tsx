@@ -1,22 +1,5 @@
-import {
-  FaArrowDown,
-  FaFacebookF,
-  FaGithub,
-  FaLinkedinIn,
-  FaWhatsapp,
-} from "react-icons/fa6";
-import { site } from "@/data/site";
-
-const socials = [
-  { label: "GitHub", href: site.social.github, Icon: FaGithub },
-  { label: "LinkedIn", href: site.social.linkedin, Icon: FaLinkedinIn },
-  { label: "Facebook", href: site.social.facebook, Icon: FaFacebookF },
-  {
-    label: "WhatsApp",
-    href: `https://wa.me/${site.contact.whatsapp}`,
-    Icon: FaWhatsapp,
-  },
-];
+import { FaArrowDown } from "react-icons/fa6";
+import { socials } from "@/components/ui/socials";
 
 export default function SocialRail() {
   return (

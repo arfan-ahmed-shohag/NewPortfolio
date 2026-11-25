@@ -88,7 +88,8 @@ Experience teaser (`components/experience/`: 2 `ExperienceCard`s from `experienc
 Featured Projects teaser (`components/projects/`: `ProjectCard` + `ProjectPreview` browser-frame placeholder until `image` is set; data in `data/projects.ts`, stacks/links/screenshots are PLACEHOLDERS to confirm). Every card must use `ui/GlassCard` so all cards match.
 Services "What I Do" (`components/services/`: 4 `ServiceCard`s from `services` in `data/site.ts`; 4 columns xl, 2x2 tablet).
 CTA band "Let's work together" (`components/cta/CtaBand.tsx`, buttons to `/contact` and the CV; badge text "Open to new projects" is unconfirmed).
-**Next (in rough order):** Footer, then multi-page restructure (see Planned site structure), full Experience timeline on /about, Projects, Contact (form + footer), then SEO/metadata/OG image, favicon/logo, deploy (Vercel).
+Footer (`components/footer/Footer.tsx`: brand + socials, Explore links, contact + CV, copyright; socials shared via `ui/socials.ts`; copyright year is static `site.copyrightYear`). Footer is currently rendered in `app/page.tsx` and must move to `app/layout.tsx` with the multi-page restructure.
+**Next (in rough order):** multi-page restructure (see Planned site structure), full Experience timeline on /about, Projects, Contact (form + footer), then SEO/metadata/OG image, favicon/logo, deploy (Vercel).
 Navbar is `absolute` (scrolls away); consider making it sticky/fixed later.
 Owner will give project details later (name, description, role, stack, live/GitHub links, screenshots). Ask for them when building Projects.
 
