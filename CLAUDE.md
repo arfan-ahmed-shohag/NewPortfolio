@@ -73,13 +73,13 @@ No raw hex in components. For gradients/transparency use `color-mix(in_srgb,var(
 - Education: B.Sc. Engg. CSE, Patuakhali Science and Technology University, 2022-02-12 → 2026-11-08.
 - Skills grouped: Frontend, Backend, Cloud & DevOps, CMS (full lists in `data/site.ts`).
 
-## Planned site structure (owner decision: MULTI-PAGE)
-- `/` Home: Hero, short About teaser, Skills, Experience teaser, 3 featured Projects, Services, CTA band, Footer.
-- `/about` full story, experience timeline, education, working process, resume download.
-- `/projects` grid with filters (Full stack / WordPress / Webflow) + `/projects/[slug]` case-study pages (data in `data/projects.ts`).
-- `/contact` form (Next.js route handler + Resend), contact info, socials, availability, FAQ.
-- Navbar/Footer move to `app/layout.tsx`; nav links become real routes and the active dot follows `usePathname()` (home sections can keep hash links). Navbar should become sticky.
-- Also planned: 404 page, SEO metadata/OG image/sitemap, favicon/logo, analytics, deploy to Vercel.
+## Site structure (multi-page, BUILT)
+- `/` Home: Hero, About teaser, Skills, Experience teaser, Featured Projects, Services, CTA band (Navbar + Footer live in `app/layout.tsx`).
+- `/about` PageHeader, AboutIntro, ExperienceTimeline (`#experience`), Education, WorkProcess, CTA.
+- `/projects` filterable `ProjectsExplorer` + `/projects/[slug]` detail (statically generated from `data/projects.ts`; params awaited inside `<Suspense>`).
+- `/contact` `ContactInfo` + `ContactForm` posting to `app/api/contact/route.ts` (Resend REST API; needs `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, optional `CONTACT_FROM_EMAIL` in `.env.local`, see `.env.example`; without them it returns 503 and the form shows a "email me directly" message; honeypot field + server validation).
+- `app/not-found.tsx` 404 page. Navbar is fixed and blurs on scroll; nav active state follows `usePathname()` (`isActiveRoute`). Nav = Home, About, Projects, Contact (`navLinks` in `data/site.ts`).
+- Inner pages start with `layout/PageHeader` (use `<Em>` for the italic mint word) and usually end with `<CtaBand />`.
 
 ## Status
 **Done:** theme/tokens, fonts, Navbar (+mobile menu, scroll-spy dot), Hero, Container, Button, content data, About section (`components/about/`: text + `TechOrbit` skills graphic: 4 stacked "layered" discs (`.orbit-layer`), core, 6 skill cards, right-angle connectors with travelling signal, expanding rings, card glow on arrival; node list/geometry in `orbitNodes.ts`). The owner preferred this animated version over a static copy of their reference image, so keep it.
@@ -88,8 +88,8 @@ Experience teaser (`components/experience/`: 2 `ExperienceCard`s from `experienc
 Featured Projects teaser (`components/projects/`: `ProjectCard` + `ProjectPreview` browser-frame placeholder until `image` is set; data in `data/projects.ts`, stacks/links/screenshots are PLACEHOLDERS to confirm). Every card must use `ui/GlassCard` so all cards match.
 Services "What I Do" (`components/services/`: 4 `ServiceCard`s from `services` in `data/site.ts`; 4 columns xl, 2x2 tablet).
 CTA band "Let's work together" (`components/cta/CtaBand.tsx`, buttons to `/contact` and the CV; badge text "Open to new projects" is unconfirmed).
-Footer (`components/footer/Footer.tsx`: brand + socials, Explore links, contact + CV, copyright; socials shared via `ui/socials.ts`; copyright year is static `site.copyrightYear`). Footer is currently rendered in `app/page.tsx` and must move to `app/layout.tsx` with the multi-page restructure.
-**Next (in rough order):** multi-page restructure (see Planned site structure), full Experience timeline on /about, Projects, Contact (form + footer), then SEO/metadata/OG image, favicon/logo, deploy (Vercel).
+Footer (`components/footer/Footer.tsx`: brand + socials, Explore links, contact + CV, copyright; socials shared via `ui/socials.ts`; copyright year is static `site.copyrightYear`). Footer is rendered in `app/layout.tsx`.
+**Next (in rough order):** real project data/screenshots (`data/projects.ts` is placeholder), configure Resend env vars, SEO (OG image, sitemap, robots, favicon/logo), analytics, deploy to Vercel + domain, optional light mode.
 Navbar is `absolute` (scrolls away); consider making it sticky/fixed later.
 Owner will give project details later (name, description, role, stack, live/GitHub links, screenshots). Ask for them when building Projects.
 

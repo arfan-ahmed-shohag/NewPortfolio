@@ -11,7 +11,7 @@ export default function ProfileCard({ className = "" }: { className?: string }) 
         , a developer who pairs clean frontends with scalable backends to ship
         real digital products.
       </p>
-      <Button href="#projects" size="sm" className="mt-4 w-full">
+      <Button href="/projects" size="sm" className="mt-4 w-full">
         View Projects
       </Button>
     </div>

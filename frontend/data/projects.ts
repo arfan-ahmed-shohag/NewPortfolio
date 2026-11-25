@@ -53,6 +53,45 @@ export const projects: Project[] = [
     stack: ["Next.js", "NestJS", "TypeScript"],
     featured: true,
   },
+  {
+    slug: "real-estate-website",
+    title: "Real Estate Website",
+    category: "Full Stack",
+    summary:
+      "A real estate website built at Exprovia, with property listings and a modern, responsive interface.",
+    role: "Web Developer at Exprovia",
+    // confirm stack
+    stack: ["Next.js", "NestJS", "TypeScript"],
+    featured: false,
+  },
+  {
+    slug: "car-repair-website",
+    title: "Car Repair Business Website",
+    category: "WordPress",
+    summary:
+      "A custom WordPress website for a car repair business, designed to present services clearly and bring in enquiries.",
+    role: "Web Developer at Exprovia",
+    // confirm stack
+    stack: ["WordPress", "Elementor Pro", "ACF"],
+    featured: false,
+  },
+  {
+    slug: "beauty-products-store",
+    title: "Beauty Products Store",
+    category: "WordPress",
+    summary:
+      "An e-commerce website for a face-care and beauty brand, with a WooCommerce shop that is easy to manage.",
+    role: "Web Developer at Exprovia",
+    // confirm stack
+    stack: ["WordPress", "WooCommerce", "Elementor Pro"],
+    featured: false,
+  },
 ];
+
+export const projectCategories = Array.from(new Set(projects.map((p) => p.category)));
+
+export function getProject(slug: string) {
+  return projects.find((p) => p.slug === slug);
+}
 
 export const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);

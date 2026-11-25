@@ -48,7 +48,7 @@ export default function Hero() {
             className="animate-fade-up flex flex-wrap items-center gap-3"
             style={{ "--delay": "0.35s" } as React.CSSProperties}
           >
-            <Button href="#projects">View Projects</Button>
+            <Button href="/projects">View Projects</Button>
             <Button href="/resume/arfan-ahmed-resume.pdf" variant="ghost" arrow={false} download>
               Download CV
             </Button>

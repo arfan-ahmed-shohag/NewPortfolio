@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaArrowUpRightFromSquare, FaGithub } from "react-icons/fa6";
+import { FaArrowRight, FaArrowUpRightFromSquare, FaGithub } from "react-icons/fa6";
 import ChipList from "@/components/ui/ChipList";
 import GlassCard from "@/components/ui/GlassCard";
 import type { Project } from "@/data/projects";
@@ -19,13 +19,13 @@ export default function ProjectCard({
   className = "",
   glowDelay = "0s",
 }: ProjectCardProps) {
-  const { title, category, summary, role, stack, liveUrl, githubUrl } = project;
+  const { slug, title, category, summary, role, stack, liveUrl, githubUrl } = project;
 
   return (
     <GlassCard glowDelay={glowDelay} className={`gap-6 ${className}`}>
-      <div className="relative">
+      <Link href={`/projects/${slug}`} aria-label={`${title}: view details`} className="relative block">
         <ProjectPreview project={project} />
-      </div>
+      </Link>
 
       <div className="relative flex flex-1 flex-col gap-4">
         <div className="flex flex-col gap-2">
@@ -33,7 +33,9 @@ export default function ProjectCard({
             {category}
           </span>
           <h3 className="font-serif text-[26px] italic leading-tight text-accent">
-            {title}
+            <Link href={`/projects/${slug}`} className="transition-colors hover:text-foreground">
+              {title}
+            </Link>
           </h3>
           <p className="text-[13px] text-muted">{role}</p>
         </div>
@@ -42,22 +44,27 @@ export default function ProjectCard({
 
         <ChipList items={stack} />
 
-        {(liveUrl || githubUrl) && (
-          <div className="mt-auto flex flex-wrap gap-3 pt-2">
-            {liveUrl && (
-              <Link href={liveUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                Live demo
-                <FaArrowUpRightFromSquare className="size-3" />
-              </Link>
-            )}
-            {githubUrl && (
-              <Link href={githubUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                <FaGithub className="size-4" />
-                Code
-              </Link>
-            )}
-          </div>
-        )}
+        <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
+          <Link
+            href={`/projects/${slug}`}
+            className="group/link inline-flex items-center gap-2 text-[14px] font-semibold text-accent"
+          >
+            View details
+            <FaArrowRight className="size-3 transition-transform duration-300 group-hover/link:translate-x-1" />
+          </Link>
+          {liveUrl && (
+            <Link href={liveUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              Live demo
+              <FaArrowUpRightFromSquare className="size-3" />
+            </Link>
+          )}
+          {githubUrl && (
+            <Link href={githubUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              <FaGithub className="size-4" />
+              Code
+            </Link>
+          )}
+        </div>
       </div>
     </GlassCard>
   );

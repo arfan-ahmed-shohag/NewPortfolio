@@ -49,10 +49,10 @@ export default function AboutContent() {
       </div>
 
       <Link
-        href="#contact"
+        href="/about"
         className="group inline-flex items-center gap-2 text-[15px] font-semibold uppercase tracking-wide text-accent"
       >
-        Let&apos;s work together
+        More about me
         <FaArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
       </Link>
     </div>

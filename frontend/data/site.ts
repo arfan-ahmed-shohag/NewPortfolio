@@ -148,12 +148,10 @@ export const education = [
 ];
 
 export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About Me", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 // Keep these honest; update as you grow. Years are static on purpose
@@ -219,3 +217,26 @@ export const services: Service[] = [
     ],
   },
 ];
+
+export const processSteps = [
+  {
+    title: "Discover",
+    description:
+      "We talk through your goals, users and constraints so the project starts with a clear scope.",
+  },
+  {
+    title: "Design",
+    description:
+      "I plan the structure, data and interface so everything is agreed before code is written.",
+  },
+  {
+    title: "Build",
+    description:
+      "Clean, maintainable code with regular check-ins, plus careful testing before anything ships.",
+  },
+  {
+    title: "Launch & support",
+    description:
+      "Deployment, speed checks and follow-up support so the site keeps running smoothly.",
+  },
+] as const;

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Instrument_Serif } from "next/font/google";
+import Footer from "@/components/footer/Footer";
+import Navbar from "@/components/layout/Navbar";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -15,7 +17,10 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Arfan Ahmed | Full Stack Developer",
+  title: {
+    default: "Arfan Ahmed | Full Stack Developer",
+    template: "%s | Arfan Ahmed",
+  },
   description:
     "Arfan Ahmed is a full stack developer from Dhaka, Bangladesh, building with MERN, Next.js, WordPress and Webflow.",
 };
@@ -26,7 +31,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${spaceGrotesk.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }

@@ -2,14 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { navLinks } from "@/data/site";
-import useActiveSection from "./useActiveSection";
-
-const ids = navLinks.map((l) => l.href.slice(1));
+import { isActiveRoute } from "./isActiveRoute";
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
-  const active = useActiveSection(ids);
+  const pathname = usePathname();
 
   return (
     <div className="md:hidden">
@@ -32,22 +31,27 @@ export default function MobileMenu() {
       </button>
 
       {open && (
-        <nav className="glass absolute inset-x-5 top-20 z-50 flex flex-col gap-1 rounded-2xl p-3">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className={`flex items-center justify-between rounded-lg px-4 py-3 text-[15px] font-medium transition-colors hover:bg-accent/10 hover:text-accent ${
-                active === link.href.slice(1) ? "text-accent" : "text-foreground"
-              }`}
-            >
-              {link.label}
-              {active === link.href.slice(1) && (
-                <span aria-hidden className="size-1.5 rounded-full bg-accent" />
-              )}
-            </Link>
-          ))}
+        <nav
+          aria-label="Mobile"
+          className="glass absolute inset-x-5 top-20 z-50 flex flex-col gap-1 rounded-2xl p-3"
+        >
+          {navLinks.map((link) => {
+            const isActive = isActiveRoute(pathname, link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex items-center justify-between rounded-lg px-4 py-3 text-[15px] font-medium transition-colors hover:bg-accent/10 hover:text-accent ${
+                  isActive ? "text-accent" : "text-foreground"
+                }`}
+              >
+                {link.label}
+                {isActive && <span aria-hidden className="size-1.5 rounded-full bg-accent" />}
+              </Link>
+            );
+          })}
         </nav>
       )}
     </div>

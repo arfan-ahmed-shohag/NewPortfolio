@@ -1,3 +1,4 @@
+import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import SectionBadge from "@/components/ui/SectionBadge";
 import { experience } from "@/data/site";
@@ -27,6 +28,10 @@ export default function Experience() {
             />
           ))}
         </div>
+
+        <Button href="/about#experience" variant="ghost">
+          View full timeline
+        </Button>
       </Container>
     </section>
   );
