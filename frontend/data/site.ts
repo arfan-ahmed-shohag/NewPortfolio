@@ -161,3 +161,59 @@ export const heroStats = [
   { value: "10+", label: "Projects Completed" },
   { value: "1+", label: "Years Of Experience" },
 ] as const;
+
+export type Service = {
+  id: "fullstack" | "wordpress" | "webflow" | "performance";
+  title: string;
+  description: string;
+  /** what the client gets */
+  includes: string[];
+};
+
+export const services: Service[] = [
+  {
+    id: "fullstack",
+    title: "Full Stack Development",
+    description:
+      "End-to-end web apps, from the database and APIs to a polished, responsive UI.",
+    includes: [
+      "React, Next.js and TypeScript frontends",
+      "REST APIs with Node.js, Express and NestJS",
+      "PostgreSQL, MongoDB and Prisma",
+      "Docker, CI/CD and VPS deployment",
+    ],
+  },
+  {
+    id: "wordpress",
+    title: "Custom WordPress",
+    description: "Fast, easy-to-manage business websites and online stores.",
+    includes: [
+      "Custom themes and plugins",
+      "WooCommerce stores",
+      "Elementor Pro, ACF and JetEngine builds",
+      "Headless WordPress with REST API",
+    ],
+  },
+  {
+    id: "webflow",
+    title: "Webflow Sites",
+    description: "Pixel-perfect marketing sites that you can edit yourself.",
+    includes: [
+      "Responsive, custom-designed layouts",
+      "CMS collections for easy updates",
+      "SEO-ready structure",
+      "Clean handoff so you stay in control",
+    ],
+  },
+  {
+    id: "performance",
+    title: "Performance & SEO",
+    description: "Faster load times, better search visibility and fewer surprises.",
+    includes: [
+      "Speed and Core Web Vitals optimization",
+      "Technical SEO set-up",
+      "Quality checks before every release",
+      "Ongoing site maintenance",
+    ],
+  },
+];
