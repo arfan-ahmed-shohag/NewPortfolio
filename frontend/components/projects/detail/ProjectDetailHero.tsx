@@ -20,13 +20,8 @@ export default function ProjectDetailHero({ project }: { project: Project }) {
   const accent = words.length > 1 ? words.pop() : undefined;
 
   return (
-    // its own tinted panel with a lit bottom edge, so it reads apart from the content
-    <section className="relative isolate overflow-hidden border-b border-foreground/10 bg-surface/60 pb-14 pt-28 lg:pb-20 lg:pt-36">
+    <section className="relative isolate overflow-hidden pb-12 pt-32 lg:pb-16 lg:pt-44">
       <HeroBackdrop />
-      <div
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,color-mix(in_srgb,var(--accent)_70%,transparent),transparent)]"
-      />
 
       <Container className="flex flex-col gap-8 lg:gap-12">
         <nav aria-label="Breadcrumb" className="animate-fade-up" style={delay(0.05)}>
