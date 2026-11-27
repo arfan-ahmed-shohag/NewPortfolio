@@ -1,20 +1,16 @@
 import { FaArrowDown, FaCheck } from "react-icons/fa6";
 import Button, { buttonClasses } from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
+import HeroBackdrop from "@/components/ui/HeroBackdrop";
 import SectionBadge from "@/components/ui/SectionBadge";
 import { services } from "@/data/site";
-import ProjectsHeroBackdrop from "./ProjectsHeroBackdrop";
 import ProjectsStats from "./ProjectsStats";
 
 /** Top of /projects: headline and actions on the left, real numbers on the right. */
 export default function ProjectsHero() {
   return (
     <section className="relative isolate overflow-hidden pb-12 pt-32 lg:pb-16 lg:pt-44">
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_70%_at_20%_20%,color-mix(in_srgb,var(--accent-deep)_38%,transparent),transparent_70%)]"
-      />
-      <ProjectsHeroBackdrop />
+      <HeroBackdrop />
 
       <Container className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div className="flex flex-col items-start gap-6">

@@ -1,5 +1,6 @@
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
+import HeroBackdrop from "@/components/ui/HeroBackdrop";
 import AvailabilityBadge from "./AvailabilityBadge";
 import HeroHeadline from "./HeroHeadline";
 import HeroPortrait from "./HeroPortrait";
@@ -12,15 +13,7 @@ export default function Hero() {
       id="home"
       className="relative isolate flex min-h-svh items-center overflow-hidden"
     >
-      {/* background: top glow + masked dot grid */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_55%_at_50%_-10%,color-mix(in_srgb,var(--accent-deep)_60%,transparent),transparent_70%)]"
-      />
-      <div
-        aria-hidden
-        className="bg-dot-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]"
-      />
+      <HeroBackdrop />
 
       {/* pinned to the far left of the viewport, outside the container */}
       <SocialRail />
