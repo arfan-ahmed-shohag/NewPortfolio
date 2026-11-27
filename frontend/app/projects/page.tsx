@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/cta/CtaBand";
-import ProjectsExplorer from "@/components/projects/ProjectsExplorer";
 import ProjectsHero from "@/components/projects/ProjectsHero";
-import Container from "@/components/ui/Container";
+import ProjectsList from "@/components/projects/ProjectsList";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -14,11 +13,7 @@ export default function ProjectsPage() {
   return (
     <>
       <ProjectsHero />
-      <section id="all-projects" className="relative scroll-mt-20 section-y">
-        <Container>
-          <ProjectsExplorer />
-        </Container>
-      </section>
+      <ProjectsList />
       <CtaBand />
     </>
   );

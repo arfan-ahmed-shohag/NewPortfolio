@@ -1,0 +1,26 @@
+import { Em } from "@/components/layout/PageHeader";
+import Container from "@/components/ui/Container";
+import SectionBadge from "@/components/ui/SectionBadge";
+import ProjectsExplorer from "./ProjectsExplorer";
+
+/** /projects#all-projects: section heading followed by the filterable project grid. */
+export default function ProjectsList() {
+  return (
+    <section id="all-projects" className="relative scroll-mt-20 section-y">
+      <Container className="flex flex-col items-center gap-12">
+        <div className="flex max-w-2xl flex-col items-center gap-5 text-center">
+          <SectionBadge>All Projects</SectionBadge>
+          <h2 className="heading-section uppercase">
+            Explore My <Em>Work</Em>
+          </h2>
+          <p className="description text-muted">
+            Filter by category, hover over a card to scroll through the page, and open any
+            project to see the details.
+          </p>
+        </div>
+
+        <ProjectsExplorer />
+      </Container>
+    </section>
+  );
+}
