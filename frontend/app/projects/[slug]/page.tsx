@@ -5,7 +5,7 @@ import CtaBand from "@/components/cta/CtaBand";
 import DetailSection from "@/components/projects/detail/DetailSection";
 import ProjectCaseStudy from "@/components/projects/detail/ProjectCaseStudy";
 import ProjectDetailHero from "@/components/projects/detail/ProjectDetailHero";
-import ProjectPager from "@/components/projects/detail/ProjectPager";
+import MoreProjects from "@/components/projects/detail/MoreProjects";
 import ProjectShowcase from "@/components/projects/detail/ProjectShowcase";
 import { getProject, projects } from "@/data/projects";
 
@@ -65,9 +65,9 @@ async function ProjectContent({ params }: { params: Promise<{ slug: string }> })
         badge="More work"
         title="Explore More"
         accent="Projects"
-        subtitle="Keep looking around: here are the projects next to this one."
+        subtitle="Two more projects to look at: hover a card to scroll through its page."
       >
-        <ProjectPager slug={slug} />
+        <MoreProjects slug={slug} />
       </DetailSection>
 
       <CtaBand />
