@@ -7,7 +7,6 @@ const stroke = {
 /**
  * Brand mark "<A>": Arfan's initial inside code brackets, echoing the </> motif used
  * across the site. The brackets open a little when the logo (`group`) is hovered.
- * app/icon.svg (favicon) uses the same geometry: change them together.
  */
 export default function LogoMark({ className = "" }: { className?: string }) {
   return (
