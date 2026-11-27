@@ -1,15 +1,7 @@
 import Image from "next/image";
-import type { IconType } from "react-icons";
-import { FaLaptopCode } from "react-icons/fa6";
-import { SiWebflow, SiWordpress } from "react-icons/si";
-import type { Project, ProjectCategory } from "@/data/projects";
+import type { Project } from "@/data/projects";
+import { categoryIcon } from "./categoryIcon";
 import ProjectPlaceholder from "./ProjectPlaceholder";
-
-const categoryIcon: Record<ProjectCategory, IconType> = {
-  "Full Stack": FaLaptopCode,
-  WordPress: SiWordpress,
-  Webflow: SiWebflow,
-};
 
 type ProjectPreviewProps = {
   project: Pick<Project, "title" | "category" | "image">;

@@ -17,6 +17,15 @@ export type Project = {
   liveUrl?: string;
   githubUrl?: string;
   featured: boolean;
+
+  /* ---- detail page (/projects/[slug]); a block is hidden when its field is missing ---- */
+  overview?: string;
+  challenge?: string;
+  solution?: string;
+  /** short ticked points: what was built or handled */
+  features?: string[];
+  /** TALL screenshots of several pages; shown as tabs in the browser window */
+  gallery?: { label: string; image: string }[];
 };
 
 /**
@@ -33,6 +42,21 @@ export const projects: Project[] = [
     role: "Full Stack Developer at CDSER",
     stack: ["React", "Tailwind CSS", "Express", "Prisma", "PostgreSQL", "TypeScript", "Docker"],
     featured: true,
+    overview:
+      "The website for the Met Club under Save the Children, built remotely at CDSER with TypeScript on both the frontend and the backend.",
+    // confirm: challenge/solution drafted from the work experience notes
+    challenge:
+      "One build had to be owned end to end: the interface, the API and database behind it, and the server it runs on.",
+    solution:
+      "A React and Tailwind CSS frontend talks to an Express API with Prisma and PostgreSQL. The app is dockerized, released through CI/CD to a VPS, and its loading speed was significantly improved.",
+    features: [
+      "Frontend built with React and Tailwind CSS",
+      "Backend with Express, Prisma and PostgreSQL",
+      "Dockerized app with a CI/CD pipeline",
+      "VPS server maintenance",
+      "Significantly faster page loading",
+      "Product quality assurance (QC)",
+    ],
   },
   {
     slug: "e-learning-platform",
@@ -44,6 +68,9 @@ export const projects: Project[] = [
     // confirm stack
     stack: ["Express", "Supabase", "TypeScript"],
     featured: true,
+    overview:
+      "An e-learning platform developed at Exprovia as a full stack TypeScript project.",
+    features: ["TypeScript on the frontend and the backend", "Express backend", "Supabase integration"],
   },
   {
     slug: "zero-olympiad",
@@ -55,6 +82,9 @@ export const projects: Project[] = [
     // confirm stack
     stack: ["Next.js", "NestJS", "TypeScript"],
     featured: true,
+    overview:
+      "Zero Olympiad is an educational website developed at Exprovia.",
+    features: ["Next.js frontend", "NestJS backend", "TypeScript end to end"],
   },
   {
     slug: "real-estate-website",
@@ -66,6 +96,8 @@ export const projects: Project[] = [
     // confirm stack
     stack: ["Next.js", "NestJS", "TypeScript"],
     featured: true,
+    overview: "A real estate website developed at Exprovia.",
+    features: ["Property listings", "Modern, responsive interface"],
   },
   {
     slug: "car-repair-website",
@@ -77,6 +109,8 @@ export const projects: Project[] = [
     // confirm stack
     stack: ["WordPress", "Elementor Pro", "ACF"],
     featured: false,
+    overview: "A WordPress website for a car repair business, delivered at Exprovia.",
+    features: ["Custom WordPress website", "Clear presentation of services", "Built to bring in enquiries"],
   },
   {
     slug: "beauty-products-store",
@@ -88,6 +122,8 @@ export const projects: Project[] = [
     // confirm stack
     stack: ["WordPress", "WooCommerce", "Elementor Pro"],
     featured: false,
+    overview: "An online store for a face-care and beauty brand, delivered at Exprovia.",
+    features: ["E-commerce website", "WooCommerce shop", "Easy to manage"],
   },
 ];
 

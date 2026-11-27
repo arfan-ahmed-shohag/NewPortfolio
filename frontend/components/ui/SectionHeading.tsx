@@ -1,4 +1,4 @@
-import { Em } from "@/components/layout/PageHeader";
+import Em from "@/components/ui/Em";
 import SectionBadge from "./SectionBadge";
 
 type SectionHeadingProps = {

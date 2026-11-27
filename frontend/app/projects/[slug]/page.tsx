@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { FaArrowLeft, FaArrowUpRightFromSquare, FaGithub } from "react-icons/fa6";
 import CtaBand from "@/components/cta/CtaBand";
-import PageHeader from "@/components/layout/PageHeader";
-import ProjectPreview from "@/components/projects/ProjectPreview";
-import ChipList from "@/components/ui/ChipList";
+import ProjectDetailHero from "@/components/projects/detail/ProjectDetailHero";
+import ProjectPager from "@/components/projects/detail/ProjectPager";
+import ProjectShowcase from "@/components/projects/detail/ProjectShowcase";
+import ProjectSidebar from "@/components/projects/detail/ProjectSidebar";
+import ProjectStory from "@/components/projects/detail/ProjectStory";
 import Container from "@/components/ui/Container";
-import GlassCard from "@/components/ui/GlassCard";
 import { getProject, projects } from "@/data/projects";
-import { buttonClasses } from "@/components/ui/Button";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -38,77 +36,23 @@ async function ProjectContent({ params }: { params: Promise<{ slug: string }> })
   const project = getProject(slug);
   if (!project) notFound();
 
-  const { title, category, summary, role, stack, liveUrl, githubUrl } = project;
+  const { title, category, image, gallery, liveUrl } = project;
 
   return (
     <>
-      <PageHeader badge={category} title={title} description={summary} />
+      <ProjectDetailHero project={project} />
 
-      <section className="relative section-y">
-        <Container className="flex flex-col gap-8">
-          <Link
-            href="/projects"
-            className="group inline-flex w-fit items-center gap-2 text-[14px] font-semibold text-accent"
-          >
-            <FaArrowLeft className="size-3 transition-transform duration-300 group-hover:-translate-x-1" />
-            All projects
-          </Link>
+      <section className="relative pb-(--section-y)">
+        <Container className="flex flex-col gap-6">
+          {/* keyed so the open tab resets when moving to another project */}
+          <ProjectShowcase key={slug} project={{ title, category, image, gallery, liveUrl }} />
 
-          <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-            <GlassCard padded={false} className="self-start">
-              <ProjectPreview project={project} />
-            </GlassCard>
-
-            <GlassCard className="gap-6">
-              <h2 className="relative font-serif text-[26px] italic leading-none text-accent">
-                Project info
-              </h2>
-
-              <dl className="relative flex flex-col gap-4">
-                <div>
-                  <dt className="text-[13px] text-muted">Role</dt>
-                  <dd className="mt-1 text-[16px] text-foreground/90">{role}</dd>
-                </div>
-                <div>
-                  <dt className="text-[13px] text-muted">Category</dt>
-                  <dd className="mt-1 text-[16px] text-foreground/90">{category}</dd>
-                </div>
-                <div>
-                  <dt className="mb-2 text-[13px] text-muted">Tech stack</dt>
-                  <dd>
-                    <ChipList items={stack} />
-                  </dd>
-                </div>
-              </dl>
-
-              {(liveUrl || githubUrl) && (
-                <div className="relative mt-auto flex flex-wrap gap-3">
-                  {liveUrl && (
-                    <Link
-                      href={liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={buttonClasses("primary", "md")}
-                    >
-                      Live demo
-                      <FaArrowUpRightFromSquare className="size-3" />
-                    </Link>
-                  )}
-                  {githubUrl && (
-                    <Link
-                      href={githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={buttonClasses("ghost", "md")}
-                    >
-                      <FaGithub className="size-4" />
-                      Source code
-                    </Link>
-                  )}
-                </div>
-              )}
-            </GlassCard>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <ProjectStory project={project} />
+            <ProjectSidebar project={project} />
           </div>
+
+          <ProjectPager slug={slug} />
         </Container>
       </section>
 

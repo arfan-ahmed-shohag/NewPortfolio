@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 /** delay between items that appear together, and the length of the transition */
 const STAGGER_MS = 110;
 const DURATION_MS = 900;
+/** wait after a page appears before hiding what is below the fold */
+const SETTLE_MS = 500;
 
 /**
  * What animates in: cards, section headings (with their badge and subtitle) and
@@ -63,8 +65,7 @@ export default function ScrollEffects() {
       { rootMargin: "0px 0px -8% 0px" },
     );
 
-    // wait a frame so the new page is laid out and scrolled into place
-    const frame = window.requestAnimationFrame(() => {
+    const prepare = () => {
       const main = document.querySelector("main");
       if (!main) return;
       findTargets(main).forEach((el) => {
@@ -75,10 +76,14 @@ export default function ScrollEffects() {
         hidden.push(el);
         observer.observe(el);
       });
-    });
+    };
+
+    // wait so the new page is laid out, scrolled into place and any <Suspense> content
+    // is revealed and hydrated (touching it earlier causes a hydration mismatch)
+    const start = window.setTimeout(prepare, SETTLE_MS);
 
     return () => {
-      window.cancelAnimationFrame(frame);
+      window.clearTimeout(start);
       timers.forEach(window.clearTimeout);
       observer.disconnect();
       hidden.forEach(reset);

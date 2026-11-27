@@ -1,4 +1,4 @@
-import { Em } from "@/components/layout/PageHeader";
+import Em from "@/components/ui/Em";
 import Container from "@/components/ui/Container";
 import SectionBadge from "@/components/ui/SectionBadge";
 import ProjectsExplorer from "./ProjectsExplorer";
