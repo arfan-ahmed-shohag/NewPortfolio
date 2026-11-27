@@ -4,6 +4,7 @@ import { Space_Grotesk, Instrument_Serif } from "next/font/google";
 import Footer from "@/components/footer/Footer";
 import Navbar from "@/components/layout/Navbar";
 import PageTransition from "@/components/layout/PageTransition";
+import ScrollEffects from "@/components/layout/ScrollEffects";
 import SocialRail from "@/components/layout/SocialRail";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import "./globals.css";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppButton />
         <Suspense fallback={null}>
           <PageTransition />
+          <ScrollEffects />
         </Suspense>
       </body>
     </html>
