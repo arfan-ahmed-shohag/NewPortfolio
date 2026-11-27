@@ -63,6 +63,7 @@ No raw hex in components. For gradients/transparency use `color-mix(in_srgb,var(
 - Nav 15/500, buttons 15/600, stats 52(40 mobile)/600, small labels 13
 - Profile card text 15, name 18
 
+**Brand logo** – `layout/LogoMark` (folded "A": mint + deep-teal legs, cursor-like crossbar) + `layout/Logo` lockup ("Arfan" display bold, "Ahmed" serif italic mint), used in navbar and footer. Favicon `app/icon.svg` uses the same geometry with literal theme hex values (static asset, the only allowed exception to the colour rule); change both together.
 **Layout** – every section and the navbar use `<Container>`: `max-w-[1440px]`, centered, `px-5` (20px), widened to 72px only between lg and 2xl to clear the social rail. `layout/SocialRail` is `fixed` at the left screen edge on every page (lg+), rendered in `app/layout.tsx`. `layout/WhatsAppButton` is a fixed bottom-right button on every page (all sizes); the footer bottom bar keeps extra padding for it below 1600px.
 **Page switch** – `layout/PageTransition` (in the root layout) animates only `<main>`: it holds internal link clicks for 350ms (`.page-leave`: fade, blur, zoom 1.07) then `router.push`es; `.page-enter` (from blur, 0.94) plays on every pathname change. Modelled on disan.com. Reduced motion disables it.
 **Scroll animations** – `layout/ScrollEffects` (root layout; no progress bar, owner removed it): IntersectionObserver reveal of below-the-fold cards (`article`), section heading blocks and `.reveal` elements via the temporary `data-sr` attribute (styles in `globals.css`). Add class `reveal` to animate anything else; no per-component JS.
@@ -96,7 +97,7 @@ About page sections (polished): `AboutIntro` (`StoryPortrait` layered discs + fl
 Services "What I Do" (`components/services/`: 4 `ServiceCard`s from `services` in `data/site.ts`; 4 columns xl, 2x2 tablet).
 CTA band "Let's work together" (`components/cta/CtaBand.tsx`, buttons to `/contact` and the CV; badge text "Open to new projects" is unconfirmed).
 Footer (`components/footer/Footer.tsx`: brand + socials, Explore links, contact + CV, copyright; socials shared via `ui/socials.ts`; copyright year is static `site.copyrightYear`). Footer is rendered in `app/layout.tsx`.
-**Next (in rough order):** real project data/screenshots (`data/projects.ts` is placeholder), configure Resend env vars, SEO (OG image, sitemap, robots, favicon/logo), analytics, deploy to Vercel + domain, optional light mode.
+**Next (in rough order):** real project data/screenshots (`data/projects.ts` is placeholder), configure Resend env vars, SEO (OG image, sitemap, robots, OG image), analytics, deploy to Vercel + domain, optional light mode.
 Navbar is `absolute` (scrolls away); consider making it sticky/fixed later.
 Owner will give project details later (name, description, role, stack, live/GitHub links, screenshots). Ask for them when building Projects.
 
@@ -105,7 +106,7 @@ Owner will give project details later (name, description, role, stack, live/GitH
 - Email in `data/site.ts` assumed `arfan.exprovia@gmail.com` – confirm domain.
 - CDSER start date assumed 2025-06-01 (owner typed "1 jun 2026").
 - "Available for freelance & remote work" badge text is not confirmed.
-- Resume PDF not added yet; logo is just "AA" text.
+- Resume PDF not added yet.
 - Zero Olympiad has only a generic description; get a real one.
 - Contact form backend undecided (suggested: Next.js route handler + Resend).
 - Light-mode toggle undecided.
