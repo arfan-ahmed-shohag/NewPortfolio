@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
+import ContactHero from "@/components/contact/ContactHero";
 import ContactInfo from "@/components/contact/ContactInfo";
-import PageHeader, { Em } from "@/components/layout/PageHeader";
 import Container from "@/components/ui/Container";
 import GlassCard from "@/components/ui/GlassCard";
 
@@ -14,17 +14,9 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHeader
-        badge="Contact"
-        title={
-          <>
-            Let&apos;s <Em>talk</Em>
-          </>
-        }
-        description="Have a project in mind or need a developer for your team? Send a message and I'll get back to you."
-      />
+      <ContactHero />
 
-      <section className="relative section-y">
+      <section id="contact-form" className="relative scroll-mt-20 section-y">
         <Container className="grid items-start gap-6 lg:grid-cols-[1fr_1.4fr]">
           <ContactInfo />
 

@@ -23,6 +23,8 @@
   --font-sans: var(--font-space-grotesk);
   --font-display: var(--font-space-grotesk);
   --font-serif: var(--font-instrument-serif);
+  /* code snippets only (system fonts, nothing extra to load) */
+  --font-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
 }
 
 html {
