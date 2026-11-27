@@ -1,7 +1,7 @@
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { site } from "@/data/site";
+import { site, whatsappUrl } from "@/data/site";
 import StoryHighlights from "./StoryHighlights";
 import StoryPortrait from "./StoryPortrait";
 
@@ -30,7 +30,7 @@ export default function AboutIntro() {
           <StoryHighlights />
 
           <div className="flex flex-wrap gap-3 pt-2">
-            <Button href="/contact">Let&apos;s Talk</Button>
+            <Button href={whatsappUrl}>Let&apos;s Talk</Button>
             <Button href={site.resume} variant="ghost" arrow={false} download>
               Download CV
             </Button>

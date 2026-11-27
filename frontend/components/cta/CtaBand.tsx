@@ -4,7 +4,7 @@ import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import GlassCard from "@/components/ui/GlassCard";
 import SectionBadge from "@/components/ui/SectionBadge";
-import { site } from "@/data/site";
+import { site, whatsappUrl } from "@/data/site";
 
 type CtaBandProps = {
   badge?: string;
@@ -22,7 +22,7 @@ export default function CtaBand({
   title = "Let's work",
   accent = "together",
   text = "Have a project in mind, or need a developer for your team? Tell me about it and let's build something great.",
-  action = { label: "Let's Talk", href: "/contact" },
+  action = { label: "Let's Talk", href: whatsappUrl },
 }: CtaBandProps) {
   return (
     <section id="cta" className="relative overflow-hidden section-y">

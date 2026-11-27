@@ -39,8 +39,15 @@ export default function Button({
   children,
   ...props
 }: ButtonProps) {
+  // links to other sites (e.g. WhatsApp) open in a new tab
+  const external = typeof props.href === "string" && props.href.startsWith("http");
+
   return (
-    <Link className={`${buttonClasses(variant, size)} ${className}`} {...props}>
+    <Link
+      className={`${buttonClasses(variant, size)} ${className}`}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      {...props}
+    >
       {children}
       {arrow && (
         <FaArrowRight className="size-3 transition-transform duration-300 group-hover:translate-x-1" />

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
+import { whatsappUrl } from "@/data/site";
 import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import NavbarShell from "./NavbarShell";
@@ -17,7 +18,7 @@ export default function Navbar() {
         </Suspense>
 
         <div className="flex items-center gap-3">
-          <Button href="/contact" size="sm" className="hidden sm:inline-flex">
+          <Button href={whatsappUrl} size="sm" className="hidden sm:inline-flex">
             Let&apos;s Talk
           </Button>
           <Suspense fallback={null}>

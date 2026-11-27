@@ -65,8 +65,9 @@ No raw hex in components. For gradients/transparency use `color-mix(in_srgb,var(
 
 **Layout** – every section and the navbar use `<Container>`: `max-w-[1440px]`, centered, `px-5` (20px), widened to 72px only between lg and 2xl to clear the social rail. `layout/SocialRail` is `fixed` at the left screen edge on every page (lg+), rendered in `app/layout.tsx`. `layout/WhatsAppButton` is a fixed bottom-right button on every page (all sizes); the footer bottom bar keeps extra padding for it below 1600px.
 **Page switch** – `layout/PageTransition` (in the root layout) animates only `<main>`: it holds internal link clicks for 350ms (`.page-leave`: fade, blur, zoom 1.07) then `router.push`es; `.page-enter` (from blur, 0.94) plays on every pathname change. Modelled on disan.com. Reduced motion disables it.
-**Scroll animations** – `layout/ScrollEffects` (root layout): progress bar plus IntersectionObserver reveal of below-the-fold cards (`article`), section heading blocks and `.reveal` elements via the temporary `data-sr` attribute (styles in `globals.css`). Add class `reveal` to animate anything else; no per-component JS.
+**Scroll animations** – `layout/ScrollEffects` (root layout; no progress bar, owner removed it): IntersectionObserver reveal of below-the-fold cards (`article`), section heading blocks and `.reveal` elements via the temporary `data-sr` attribute (styles in `globals.css`). Add class `reveal` to animate anything else; no per-component JS.
 **Effects** – `.glass`, `.bg-dot-grid`, `animate-fade-up` (use `--delay` style var), `animate-float-glow`.
+**"Let's Talk"** buttons (navbar, CTA band default, About story) open WhatsApp (`whatsappUrl` in `data/site.ts`), not `/contact`; `Button` opens http links in a new tab.
 **Buttons** – `ui/Button`: primary (mint bg; hover → deep teal bg + off-white text, no glow) and ghost. Active nav item = mint text + small dot below.
 
 ## Content facts (source of truth is `data/site.ts`)

@@ -147,6 +147,9 @@ export const education = [
   },
 ];
 
+/** direct chat link used by every "Let's Talk" button */
+export const whatsappUrl = `https://wa.me/${site.contact.whatsapp}`;
+
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },

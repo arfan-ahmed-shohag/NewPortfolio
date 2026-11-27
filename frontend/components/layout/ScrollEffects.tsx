@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 /** delay between items that appear together, and the length of the transition */
@@ -29,33 +29,10 @@ function findTargets(root: Element) {
 
 /**
  * Site-wide scroll animations: content below the fold fades, rises and sharpens as it
- * scrolls into view, plus a reading progress bar along the top.
+ * scrolls into view.
  */
 export default function ScrollEffects() {
   const pathname = usePathname();
-  const bar = useRef<HTMLDivElement>(null);
-
-  // progress bar
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
-      if (bar.current) bar.current.style.transform = `scaleX(${progress})`;
-    };
-    const onScroll = () => {
-      frame ||= window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [pathname]);
 
   // reveal on scroll
   useEffect(() => {
@@ -108,12 +85,5 @@ export default function ScrollEffects() {
     };
   }, [pathname]);
 
-  return (
-    <div
-      ref={bar}
-      aria-hidden
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] origin-left bg-linear-to-r from-accent-deep to-accent shadow-[0_0_12px_var(--accent)]"
-      style={{ transform: "scaleX(0)" }}
-    />
-  );
+  return null;
 }
