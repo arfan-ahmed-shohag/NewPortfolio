@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- favicon: same mark as components/layout/LogoMark.tsx; static file, so theme colours are literal here -->
+  <!-- favicon: the "<A>" mark of components/layout/LogoMark.tsx, drawn dark and bold on a
+       mint tile so it stays readable at 16px. Static file, so theme colours are literal. -->
   <defs>
-    <linearGradient id="r" x1="24" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#7fe8cf"/>
-      <stop offset="1" stop-color="#1f6f64"/>
+    <linearGradient id="t" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a6f5df"/>
+      <stop offset="1" stop-color="#4cc7ad"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="15" fill="#0e1c1a"/>
-  <g transform="translate(8 8)">
-    <path d="M19 6H29L44 42H33.5L19 6Z" fill="url(#r)"/>
-    <path d="M19 6H29L14.5 42H4L19 6Z" fill="#7fe8cf"/>
-    <rect x="17.5" y="29" width="13" height="6" rx="1.5" fill="#eaf5f2"/>
+  <rect width="64" height="64" rx="15" fill="url(#t)"/>
+  <g transform="translate(-1.6 -1.6) scale(1.4)" fill="none" stroke="#070b0a" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 15.5 4.8 24l6.2 8.5M37 15.5 43.2 24 37 32.5" stroke-width="4.4"/>
+    <path d="M17.5 35.5 24 12.5l6.5 23M20.6 27.5h6.8" stroke-width="5"/>
   </g>
 </svg>

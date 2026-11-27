@@ -1,7 +1,7 @@
 import Link from "next/link";
 import LogoMark from "./LogoMark";
 
-/** Brand lockup: folded-A mark + name set in the site's two heading fonts. */
+/** Brand lockup: "<A>" mark + name set in the site's two heading fonts. */
 export default function Logo() {
   return (
     <Link
