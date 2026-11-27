@@ -8,6 +8,7 @@ import ProjectShowcase from "@/components/projects/detail/ProjectShowcase";
 import ProjectSidebar from "@/components/projects/detail/ProjectSidebar";
 import ProjectStory from "@/components/projects/detail/ProjectStory";
 import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { getProject, projects } from "@/data/projects";
 
 export function generateStaticParams() {
@@ -42,8 +43,12 @@ async function ProjectContent({ params }: { params: Promise<{ slug: string }> })
     <>
       <ProjectDetailHero project={project} />
 
-      <section className="relative pb-(--section-y)">
+      <section className="relative section-y">
         <Container className="flex flex-col gap-6">
+          <div className="mb-4 flex justify-center">
+            <SectionHeading badge="Project gallery" title="Inside the" accent="project" />
+          </div>
+
           {/* keyed so the open tab resets when moving to another project */}
           <ProjectShowcase key={slug} project={{ title, category, image, gallery, liveUrl }} />
 
