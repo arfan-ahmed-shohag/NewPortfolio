@@ -4,7 +4,7 @@ Personal portfolio for **Arfan Ahmed**, Full Stack Developer (MERN, Next.js, Wor
 Goal: land remote jobs / freelance clients. Dark teal, developer-style, premium feel.
 
 > The owner chats in Banglish (Bangla in English letters). Reply in Banglish, keep answers short, use English for code/UI text.
-> Only commit when asked. Commit messages: `feat:`/`fix:` style, end with the Co-Authored-By line from the session.
+> Only commit when asked. Commit messages: `feat:`/`fix:` style. **Never add a `Co-Authored-By: Claude` line (or any AI attribution) to commits or PRs**: the owner does not want the Claude avatar on GitHub.
 
 ## ⚠️ Golden rule: colors and fonts ALWAYS come from the global theme
 - **Never** use static/hardcoded colors or fonts anywhere: no hex/rgb/hsl values, no default Tailwind palette colors (`bg-zinc-900`, `text-gray-400`, `bg-black`, `text-white`...), no `font-[...]`, no inline `style` colors, no extra `next/font` imports in components.
