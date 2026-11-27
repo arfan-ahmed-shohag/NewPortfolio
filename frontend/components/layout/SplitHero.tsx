@@ -24,6 +24,9 @@ export function HeroAccent({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** same staggered entrance as the home hero */
+const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as React.CSSProperties;
+
 /** Hero of the inner pages: copy and actions on the left, a visual on the right. */
 export default function SplitHero({
   badge,
@@ -39,13 +42,19 @@ export default function SplitHero({
 
       <Container className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div className="flex min-w-0 flex-col items-start gap-6">
-          <SectionBadge>{badge}</SectionBadge>
+          <div className="animate-fade-up" style={delay(0.05)}>
+            <SectionBadge>{badge}</SectionBadge>
+          </div>
 
-          <h1 className="heading-page uppercase">{title}</h1>
+          <h1 className="animate-fade-up heading-page uppercase" style={delay(0.15)}>
+            {title}
+          </h1>
 
-          <p className="description max-w-xl text-muted">{description}</p>
+          <p className="animate-fade-up description max-w-xl text-muted" style={delay(0.25)}>
+            {description}
+          </p>
 
-          <ul className="flex flex-wrap gap-x-6 gap-y-3">
+          <ul className="animate-fade-up flex flex-wrap gap-x-6 gap-y-3" style={delay(0.35)}>
             {points.map((point) => (
               <li
                 key={point}
@@ -59,10 +68,19 @@ export default function SplitHero({
             ))}
           </ul>
 
-          <div className="flex flex-wrap gap-3 pt-2">{actions}</div>
+          <div className="animate-fade-up flex flex-wrap gap-3 pt-2" style={delay(0.45)}>
+            {actions}
+          </div>
         </div>
 
-        <div className="min-w-0">{aside}</div>
+        <div className="animate-fade-up relative min-w-0" style={delay(0.3)}>
+          {/* soft floating glow, like the one behind the home portrait */}
+          <div
+            aria-hidden
+            className="animate-float-glow absolute left-1/2 top-1/2 size-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-deep/40 blur-[100px]"
+          />
+          <div className="relative">{aside}</div>
+        </div>
       </Container>
     </section>
   );
