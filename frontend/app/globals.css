@@ -327,6 +327,31 @@ body {
   }
 }
 
+/* ---------- Pointer spotlight (project page feature tiles) ---------- */
+
+/* soft mint light under the pointer; --x / --y are set by the element's pointer handler */
+.spotlight {
+  position: relative;
+}
+
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--x, 50%) var(--y, 0%),
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.spotlight:hover::after {
+  opacity: 1;
+}
+
 /* ---------- Scroll reveal (components/layout/ScrollEffects.tsx) ---------- */
 
 /* the attribute only exists while an element waits for / plays its entrance */

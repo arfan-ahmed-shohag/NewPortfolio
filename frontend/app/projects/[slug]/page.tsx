@@ -3,11 +3,10 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import CtaBand from "@/components/cta/CtaBand";
 import DetailSection from "@/components/projects/detail/DetailSection";
+import ProjectCaseStudy from "@/components/projects/detail/ProjectCaseStudy";
 import ProjectDetailHero from "@/components/projects/detail/ProjectDetailHero";
 import ProjectPager from "@/components/projects/detail/ProjectPager";
 import ProjectShowcase from "@/components/projects/detail/ProjectShowcase";
-import ProjectSidebar from "@/components/projects/detail/ProjectSidebar";
-import ProjectStory from "@/components/projects/detail/ProjectStory";
 import { getProject, projects } from "@/data/projects";
 
 export function generateStaticParams() {
@@ -59,10 +58,7 @@ async function ProjectContent({ params }: { params: Promise<{ slug: string }> })
         subtitle="What the project is, what I delivered and the tools I used to build it."
         glow
       >
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <ProjectStory project={project} />
-          <ProjectSidebar project={project} />
-        </div>
+        <ProjectCaseStudy key={slug} project={project} />
       </DetailSection>
 
       <DetailSection
