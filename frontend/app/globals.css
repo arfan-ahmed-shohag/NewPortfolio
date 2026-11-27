@@ -77,6 +77,21 @@ body {
   }
 }
 
+/* large heading of an inner page hero (same scale as the home hero) */
+@utility heading-page {
+  font-family: var(--font-space-grotesk);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-size: 36px;
+  @media (min-width: 768px) {
+    font-size: 48px;
+  }
+  @media (min-width: 1024px) {
+    font-size: 60px;
+  }
+}
+
 @utility subheading {
   font-family: var(--font-space-grotesk);
   font-weight: 500;
