@@ -99,7 +99,8 @@ export default function Footer() {
       </Container>
 
       <div className="border-t border-foreground/10">
-        <Container className="flex flex-col items-center justify-between gap-2 py-6 text-[13px] text-muted sm:flex-row">
+        {/* extra bottom room so the floating WhatsApp button never covers this text */}
+        <Container className="flex flex-col items-center justify-between gap-2 pb-24 pt-6 text-[13px] text-muted sm:flex-row min-[1600px]:pb-6">
           <p>
             &copy; {site.copyrightYear} {site.name}. All rights reserved.
           </p>

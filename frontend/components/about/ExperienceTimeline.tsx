@@ -17,7 +17,7 @@ export default function ExperienceTimeline() {
           subtitle="Where I have worked, what I built there and the tools I used."
         />
 
-        <ol className="flex w-full max-w-6xl flex-col">
+        <ol className="flex w-full flex-col">
           {experience.map((item, i) => (
             <TimelineItem key={item.company} item={item} glowDelay={`-${i * 3.5}s`} />
           ))}

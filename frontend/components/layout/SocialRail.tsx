@@ -1,11 +1,12 @@
 import { FaArrowDown } from "react-icons/fa6";
 import { socials } from "@/components/ui/socials";
 
+/** Social links pinned to the left edge of the screen on every page (lg and up). */
 export default function SocialRail() {
   return (
     <aside
       aria-label="Social links"
-      className="absolute left-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-5 lg:flex"
+      className="fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-5 lg:flex 2xl:left-6"
     >
       <div className="flex flex-col items-center gap-2 text-accent/80">
         <span className="h-20 w-px bg-linear-to-b from-transparent to-accent/70" />

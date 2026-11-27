@@ -51,15 +51,19 @@ export default function StoryPortrait() {
         />
       ))}
 
-      <Image
-        src={site.photo}
-        alt={`Portrait of ${site.name}`}
-        width={1305}
-        height={1205}
-        sizes="(min-width: 1024px) 520px, 90vw"
-        loading="eager"
-        className="absolute bottom-[8%] left-1/2 h-auto w-[88%] -translate-x-1/2 [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
-      />
+      {/* the photo stays fully opaque (so ring lines never show through it) and the
+          circle crops its lower edge */}
+      <div className="absolute inset-px overflow-hidden rounded-full">
+        <Image
+          src={site.photo}
+          alt={`Portrait of ${site.name}`}
+          width={1305}
+          height={1205}
+          sizes="(min-width: 1024px) 520px, 90vw"
+          loading="eager"
+          className="absolute bottom-0 left-1/2 h-auto w-[92%] -translate-x-1/2"
+        />
+      </div>
 
       {chips.map(({ Icon, label, value, position, delay }) => (
         <div

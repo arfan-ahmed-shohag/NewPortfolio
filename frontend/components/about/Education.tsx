@@ -24,7 +24,7 @@ export default function Education() {
           subtitle="The foundation behind how I design and build software."
         />
 
-        <div className="flex w-full max-w-6xl flex-col gap-4">
+        <div className="flex w-full flex-col gap-4">
           {education.map((item, i) => (
             <div key={item.degree} className="reveal">
               <GlassCard

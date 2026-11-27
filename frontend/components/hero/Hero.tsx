@@ -5,7 +5,6 @@ import AvailabilityBadge from "./AvailabilityBadge";
 import HeroHeadline from "./HeroHeadline";
 import HeroPortrait from "./HeroPortrait";
 import HeroStats from "./HeroStats";
-import SocialRail from "./SocialRail";
 
 export default function Hero() {
   return (
@@ -15,11 +14,7 @@ export default function Hero() {
     >
       <HeroBackdrop />
 
-      {/* pinned to the far left of the viewport, outside the container */}
-      <SocialRail />
-
-      {/* extra left padding only where the rail would overlap the content */}
-      <Container className="grid items-center gap-12 pb-16 pt-28 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pl-24 2xl:pl-5">
+      <Container className="grid items-center gap-12 pb-16 pt-28 lg:grid-cols-[1.05fr_1fr] lg:gap-6">
         <div className="flex flex-col items-start gap-7">
           <div className="animate-fade-up" style={{ "--delay": "0.05s" } as React.CSSProperties}>
             <AvailabilityBadge />

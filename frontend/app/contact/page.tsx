@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
 import ContactHero from "@/components/contact/ContactHero";
 import ContactInfo from "@/components/contact/ContactInfo";
+import Faq from "@/components/contact/Faq";
+import CtaBand from "@/components/cta/CtaBand";
 import Container from "@/components/ui/Container";
 import GlassCard from "@/components/ui/GlassCard";
 
@@ -28,6 +30,16 @@ export default function ContactPage() {
           </GlassCard>
         </Container>
       </section>
+
+      <Faq />
+
+      <CtaBand
+        badge="Before you go"
+        title="See my"
+        accent="work first"
+        text="Take a look at the projects I have built, or download my CV to learn more about my experience."
+        action={{ label: "View Projects", href: "/projects" }}
+      />
     </>
   );
 }

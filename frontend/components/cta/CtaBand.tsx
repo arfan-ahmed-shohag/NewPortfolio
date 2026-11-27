@@ -6,8 +6,24 @@ import GlassCard from "@/components/ui/GlassCard";
 import SectionBadge from "@/components/ui/SectionBadge";
 import { site } from "@/data/site";
 
-/** Closing call-to-action shown above the footer. */
-export default function CtaBand() {
+type CtaBandProps = {
+  badge?: string;
+  title?: string;
+  /** italic mint word(s) after the title */
+  accent?: string;
+  text?: string;
+  /** main button; the CV button is always shown next to it */
+  action?: { label: string; href: string };
+};
+
+/** Closing call-to-action shown above the footer. Defaults suit every page but /contact. */
+export default function CtaBand({
+  badge = "Open to new projects",
+  title = "Let's work",
+  accent = "together",
+  text = "Have a project in mind, or need a developer for your team? Tell me about it and let's build something great.",
+  action = { label: "Let's Talk", href: "/contact" },
+}: CtaBandProps) {
   return (
     <section id="cta" className="relative overflow-hidden section-y">
       <Container>
@@ -17,23 +33,20 @@ export default function CtaBand() {
           <CodeGlyph className="pointer-events-none absolute -right-16 top-1/2 hidden w-72 -translate-y-1/2 rotate-12 text-accent/10 lg:block" />
 
           <div className="relative">
-            <SectionBadge>Open to new projects</SectionBadge>
+            <SectionBadge>{badge}</SectionBadge>
           </div>
 
           <h2 className="heading-section relative max-w-3xl uppercase">
-            Let&apos;s work{" "}
+            {title}{" "}
             <span className="font-serif font-normal normal-case italic text-accent">
-              together
+              {accent}
             </span>
           </h2>
 
-          <p className="description relative max-w-xl text-muted">
-            Have a project in mind, or need a developer for your team? Tell me about it and
-            let&apos;s build something great.
-          </p>
+          <p className="description relative max-w-xl text-muted">{text}</p>
 
           <div className="relative flex flex-wrap items-center justify-center gap-3 pt-2">
-            <Button href="/contact">Let&apos;s Talk</Button>
+            <Button href={action.href}>{action.label}</Button>
             <Button href={site.resume} variant="ghost" arrow={false} download>
               Download CV
             </Button>

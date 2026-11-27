@@ -240,3 +240,37 @@ export const processSteps = [
       "Deployment, speed checks and follow-up support so the site keeps running smoothly.",
   },
 ] as const;
+
+/** Contact page FAQ. TODO(owner): confirm or adjust these answers. */
+export const faqs = [
+  {
+    question: "What kind of projects do you take on?",
+    answer:
+      "Full stack web apps, custom WordPress websites and WooCommerce stores, Webflow sites, and performance and SEO improvements.",
+  },
+  {
+    question: "Which technologies do you work with?",
+    answer:
+      "React, Next.js, TypeScript, Node.js, Express, NestJS, PostgreSQL and MongoDB, along with WordPress and Webflow. I also handle Docker, CI/CD and VPS deployment.",
+  },
+  {
+    question: "How long does a project take?",
+    answer:
+      "It depends on the scope. Once we have talked through what you need, I share a realistic timeline before any work starts.",
+  },
+  {
+    question: "Are you available for remote roles or freelance work?",
+    answer:
+      "Yes. I am open to freelance projects and remote opportunities, and I have worked with a team remotely before.",
+  },
+  {
+    question: "How do pricing and payment work?",
+    answer:
+      "Every project is different, so I send a quote after understanding the scope. We agree on the price and payment terms before starting.",
+  },
+  {
+    question: "Do you offer support after launch?",
+    answer:
+      "Yes. I can help with fixes, updates and speed checks after launch. We agree on the details for each project.",
+  },
+] as const;

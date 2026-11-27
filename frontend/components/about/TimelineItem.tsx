@@ -16,9 +16,9 @@ export default function TimelineItem({ item, glowDelay = "0s" }: TimelineItemPro
   const end = item.end ? formatMonthYear(item.end) : "Present";
 
   return (
-    <li className="reveal group/item grid gap-4 pb-10 last:pb-0 lg:grid-cols-[260px_48px_1fr] lg:gap-6">
-      {/* date column */}
-      <div className="flex flex-wrap items-center gap-3 lg:flex-col lg:items-end lg:pt-4 lg:text-right">
+    <li className="reveal group/item grid gap-4 pb-10 last:pb-0 lg:grid-cols-[190px_24px_1fr] lg:gap-5">
+      {/* date column: left aligned so it starts at the container edge */}
+      <div className="flex flex-wrap items-center gap-3 lg:flex-col lg:items-start lg:pt-4">
         <span className="font-display text-[48px] font-semibold leading-none text-accent lg:text-[72px]">
           {item.start.slice(0, 4)}
         </span>
