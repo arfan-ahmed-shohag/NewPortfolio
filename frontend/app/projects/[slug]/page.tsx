@@ -55,10 +55,8 @@ async function ProjectContent({ params }: { params: Promise<{ slug: string }> })
           </Link>
 
           <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-            <GlassCard className="p-4 sm:p-6">
-              <div className="relative">
-                <ProjectPreview project={project} />
-              </div>
+            <GlassCard padded={false} className="self-start">
+              <ProjectPreview project={project} />
             </GlassCard>
 
             <GlassCard className="gap-6">

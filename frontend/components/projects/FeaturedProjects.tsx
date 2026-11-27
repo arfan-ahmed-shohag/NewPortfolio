@@ -4,7 +4,7 @@ import SectionBadge from "@/components/ui/SectionBadge";
 import { featuredProjects } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 
-/** Home-page teaser: the best three projects + a link to the full /projects page. */
+/** Home-page teaser: the best four projects + a link to the full /projects page. */
 export default function FeaturedProjects() {
   return (
     <section id="projects" className="relative isolate overflow-hidden section-y">
@@ -25,15 +25,9 @@ export default function FeaturedProjects() {
           </h2>
         </div>
 
-        {/* on tablet (2 columns) a lone last card spans both so there is never an empty cell */}
-        <div className="grid w-full gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid w-full gap-6 md:grid-cols-2 lg:gap-8">
           {featuredProjects.map((project, i) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              glowDelay={`-${i * 2.3}s`}
-              className="md:max-lg:last:odd:col-span-2"
-            />
+            <ProjectCard key={project.slug} project={project} glowDelay={`-${i * 2.3}s`} />
           ))}
         </div>
 

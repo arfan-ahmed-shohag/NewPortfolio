@@ -282,6 +282,8 @@ body {
   border-radius: inherit;
   padding: 1.5px;
   pointer-events: none;
+  /* stay above edge-to-edge content such as project screenshots */
+  z-index: 20;
   background: conic-gradient(
     from var(--border-angle),
     transparent 0deg,

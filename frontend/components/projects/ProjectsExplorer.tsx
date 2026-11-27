@@ -37,15 +37,9 @@ export default function ProjectsExplorer() {
         })}
       </div>
 
-      {/* on tablet (2 columns) a lone last card spans both so there is never an empty cell */}
-      <div className="grid w-full gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid w-full gap-6 md:grid-cols-2 lg:gap-8">
         {visible.map((project, i) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            glowDelay={`-${i * 2.3}s`}
-            className="md:max-lg:last:odd:col-span-2"
-          />
+          <ProjectCard key={project.slug} project={project} glowDelay={`-${i * 2.3}s`} />
         ))}
       </div>
     </div>

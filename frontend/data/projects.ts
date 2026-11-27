@@ -9,7 +9,10 @@ export type Project = {
   /** e.g. "Full Stack Developer at CDSER" */
   role: string;
   stack: string[];
-  /** path under /public, e.g. "/images/projects/met-club.webp". Placeholder is shown when missing. */
+  /**
+   * TALL full-page screenshot under /public, e.g. "/images/projects/met-club.webp";
+   * it scrolls on card hover. A placeholder page is shown when missing.
+   */
   image?: string;
   liveUrl?: string;
   githubUrl?: string;
@@ -62,7 +65,7 @@ export const projects: Project[] = [
     role: "Web Developer at Exprovia",
     // confirm stack
     stack: ["Next.js", "NestJS", "TypeScript"],
-    featured: false,
+    featured: true,
   },
   {
     slug: "car-repair-website",
@@ -94,4 +97,4 @@ export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
 
-export const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
+export const featuredProjects = projects.filter((p) => p.featured).slice(0, 4);
