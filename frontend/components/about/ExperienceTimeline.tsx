@@ -1,38 +1,25 @@
-import ExperienceCard from "@/components/experience/ExperienceCard";
 import Container from "@/components/ui/Container";
-import SectionBadge from "@/components/ui/SectionBadge";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { experience } from "@/data/site";
+import TimelineItem from "./TimelineItem";
 
-/** /about#experience: every job with all of its highlights, joined by a vertical line. */
+/** /about#experience: every job with all of its highlights on a glowing timeline. */
 export default function ExperienceTimeline() {
   return (
-    <section id="experience" className="relative scroll-mt-24 section-y">
-      <Container className="flex flex-col items-center gap-12">
-        <div className="flex flex-col items-center gap-5 text-center">
-          <SectionBadge>Career</SectionBadge>
-          <h2 className="heading-section uppercase">
-            Work{" "}
-            <span className="font-serif font-normal normal-case italic text-accent">
-              Experience
-            </span>
-          </h2>
-        </div>
+    <section id="experience" className="relative isolate scroll-mt-24 overflow-hidden section-y">
+      <div aria-hidden className="section-glow absolute inset-0 -z-10" />
 
-        <ol className="relative flex w-full max-w-4xl flex-col gap-8 pl-8 md:pl-12">
-          {/* the line */}
-          <span
-            aria-hidden
-            className="absolute bottom-0 left-[7px] top-2 w-px bg-linear-to-b from-accent/70 via-accent/25 to-transparent md:left-[15px]"
-          />
+      <Container className="flex flex-col items-center gap-14">
+        <SectionHeading
+          badge="Career"
+          title="Work"
+          accent="Experience"
+          subtitle="Where I have worked, what I built there and the tools I used."
+        />
+
+        <ol className="flex w-full max-w-6xl flex-col">
           {experience.map((item, i) => (
-            <li key={item.company} className="relative">
-              {/* the dot */}
-              <span
-                aria-hidden
-                className="absolute -left-8 top-9 size-3.5 rounded-full border-2 border-accent bg-background shadow-[0_0_12px_var(--accent)] md:-left-12 md:size-4"
-              />
-              <ExperienceCard item={item} glowDelay={`-${i * 3.5}s`} highlightCount={item.highlights.length} />
-            </li>
+            <TimelineItem key={item.company} item={item} glowDelay={`-${i * 3.5}s`} />
           ))}
         </ol>
       </Container>

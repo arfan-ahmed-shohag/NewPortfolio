@@ -327,6 +327,29 @@ body {
   }
 }
 
+/* reveal on scroll (progressive enhancement: browsers without scroll-driven
+   animations simply show the content) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* project cards entering after the filter changes (staggered with --delay) */
 .animate-card-in {
   animation: card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
