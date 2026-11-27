@@ -13,7 +13,7 @@ function follow(event: React.PointerEvent<HTMLLIElement>) {
 /** "What I delivered": numbered tiles that light up where the pointer is. */
 export default function FeatureGrid({ features }: { features: string[] }) {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-1 flex-col gap-6">
       <h3 className="reveal flex items-center gap-4 subheading">
         What I delivered
         <span aria-hidden className="h-px flex-1 bg-linear-to-r from-accent/50 to-transparent" />
@@ -22,7 +22,7 @@ export default function FeatureGrid({ features }: { features: string[] }) {
         </span>
       </h3>
 
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid flex-1 auto-rows-fr gap-4 sm:grid-cols-2">
         {features.map((feature, i) => (
           <li
             key={feature}

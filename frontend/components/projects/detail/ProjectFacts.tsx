@@ -4,7 +4,7 @@ import GlassCard from "@/components/ui/GlassCard";
 import type { Project } from "@/data/projects";
 import { experience } from "@/data/site";
 
-/** 2x2 tiles: role, company, category and how the work was done. */
+/** 2x2 tiles: role, client, category and how the work was done. */
 export default function ProjectFacts({ project }: { project: Project }) {
   // "Web Developer at Exprovia" -> ["Web Developer", "Exprovia"]
   const [role, company] = project.role.split(" at ");
@@ -12,7 +12,7 @@ export default function ProjectFacts({ project }: { project: Project }) {
 
   const facts: { label: string; value?: string; Icon: IconType }[] = [
     { label: "My role", value: role, Icon: FaUserTie },
-    { label: "Company", value: company, Icon: FaBuilding },
+    { label: "Client", value: company, Icon: FaBuilding },
     { label: "Category", value: project.category, Icon: FaLayerGroup },
     { label: "Work type", value: job?.type, Icon: FaLocationDot },
   ];

@@ -4,7 +4,10 @@ import SimilarProjectCard from "./SimilarProjectCard";
 import StackPanel from "./StackPanel";
 import StoryTabs, { type Chapter } from "./StoryTabs";
 
-/** The case study: story steps, what was delivered, then the stack and a contact card. */
+/**
+ * The case study in two columns: story steps and what was delivered on the left (2/3),
+ * the tech stack and a contact card on the right (1/3), which stays in view on scroll.
+ */
 export default function ProjectCaseStudy({ project }: { project: Project }) {
   const { overview, summary, challenge, solution, features, stack } = project;
 
@@ -15,12 +18,13 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
   ].filter((chapter) => chapter.text);
 
   return (
-    <div className="flex flex-col gap-12">
-      <StoryTabs chapters={chapters} />
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="flex min-w-0 flex-col gap-8">
+        <StoryTabs chapters={chapters} />
+        {features && features.length > 0 && <FeatureGrid features={features} />}
+      </div>
 
-      {features && features.length > 0 && <FeatureGrid features={features} />}
-
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <div className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
         <StackPanel stack={stack} />
         <SimilarProjectCard />
       </div>

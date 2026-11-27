@@ -19,7 +19,8 @@ export default function DetailSection({
   ...heading
 }: DetailSectionProps) {
   return (
-    <section className="relative isolate overflow-hidden section-y">
+    // no overflow-hidden here: it would stop the case study side column from sticking
+    <section className="relative isolate section-y">
       {glow && <div aria-hidden className="section-glow absolute inset-0 -z-10" />}
 
       <Container className="flex flex-col items-center gap-12">

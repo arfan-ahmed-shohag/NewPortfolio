@@ -30,9 +30,9 @@ export default function StoryTabs({ chapters }: { chapters: Chapter[] }) {
 
   return (
     <GlassCard padded={false}>
-      <div className={`relative grid ${many ? "lg:grid-cols-[320px_1fr]" : ""}`}>
+      <div className={`relative grid ${many ? "xl:grid-cols-[280px_1fr]" : ""}`}>
         {many && (
-          <ol className="flex flex-col gap-2 border-b border-foreground/10 p-4 sm:p-6 lg:justify-center lg:border-b-0 lg:border-r">
+          <ol className="flex flex-col gap-2 border-b border-foreground/10 p-4 sm:p-5 xl:justify-center xl:border-b-0 xl:border-r">
             {chapters.map((chapter, i) => {
               const Icon = icons[chapter.id];
               const on = i === active;
@@ -51,7 +51,7 @@ export default function StoryTabs({ chapters }: { chapters: Chapter[] }) {
                     type="button"
                     aria-pressed={on}
                     onClick={() => setActive(i)}
-                    className={`group/step flex w-full items-center gap-4 rounded-xl border p-3 text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-accent ${
+                    className={`group/step flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-accent ${
                       on
                         ? "border-accent/50 bg-accent/10"
                         : "border-transparent hover:border-foreground/10 hover:bg-foreground/5"
@@ -70,7 +70,7 @@ export default function StoryTabs({ chapters }: { chapters: Chapter[] }) {
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="font-mono text-[12px] text-accent/70">{number(i)}</span>
                       <span
-                        className={`text-[16px] font-semibold transition-colors ${on ? "text-foreground" : "text-muted"}`}
+                        className={`whitespace-nowrap text-[15px] font-semibold transition-colors ${on ? "text-foreground" : "text-muted"}`}
                       >
                         {chapter.title}
                       </span>
@@ -92,21 +92,21 @@ export default function StoryTabs({ chapters }: { chapters: Chapter[] }) {
           {chapters.map((chapter, i) => (
             <div
               key={chapter.id}
-              className={`relative col-start-1 row-start-1 flex min-h-[300px] flex-col justify-center gap-5 overflow-hidden p-7 transition-all duration-500 motion-reduce:transition-none sm:p-10 lg:p-14 ${
+              className={`relative col-start-1 row-start-1 flex min-h-[300px] flex-col justify-center gap-5 overflow-hidden p-7 transition-all duration-500 motion-reduce:transition-none sm:p-10 ${
                 i === active ? "visible translate-y-0 opacity-100" : "invisible translate-y-5 opacity-0"
               }`}
             >
               {/* huge faded step number */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute -bottom-8 right-4 select-none font-serif text-[180px] italic leading-none text-accent/10 sm:text-[240px]"
+                className="pointer-events-none absolute -bottom-8 right-4 select-none font-serif text-[160px] italic leading-none text-accent/10 sm:text-[200px]"
               >
                 {number(i)}
               </span>
               <h3 className="relative font-serif text-[36px] italic leading-tight text-accent sm:text-[44px]">
                 {chapter.title}
               </h3>
-              <p className="relative max-w-3xl text-[18px] leading-relaxed text-foreground/90 sm:text-[22px]">
+              <p className="relative max-w-3xl text-[18px] leading-relaxed text-foreground/90 sm:text-[20px]">
                 {chapter.text}
               </p>
               {many && (
