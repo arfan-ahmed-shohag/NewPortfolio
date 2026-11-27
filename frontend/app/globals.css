@@ -350,6 +350,41 @@ body {
   }
 }
 
+/* ---------- Page switch (components/layout/PageTransition.tsx) ---------- */
+
+/* the old page zooms in a touch while it blurs away */
+main.page-leave {
+  animation: page-leave 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+/* the new page sharpens and settles from slightly smaller */
+main.page-enter {
+  animation: page-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* the zoom must never create a sideways scrollbar */
+html.page-transitioning,
+html.page-transitioning body {
+  overflow-x: clip;
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+    filter: blur(8px);
+    scale: 1.07;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    scale: 0.94;
+  }
+}
+
 /* project cards entering after the filter changes (staggered with --delay) */
 .animate-card-in {
   animation: card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;

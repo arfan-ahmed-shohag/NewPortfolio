@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Space_Grotesk, Instrument_Serif } from "next/font/google";
 import Footer from "@/components/footer/Footer";
 import Navbar from "@/components/layout/Navbar";
+import PageTransition from "@/components/layout/PageTransition";
 import SocialRail from "@/components/layout/SocialRail";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import "./globals.css";
@@ -31,6 +33,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // lets Next skip smooth scrolling while it switches pages
+      data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
@@ -39,6 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <Suspense fallback={null}>
+          <PageTransition />
+        </Suspense>
       </body>
     </html>
   );
