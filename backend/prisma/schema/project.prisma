@@ -1,7 +1,35 @@
 model Project {
-    id          String   @id @default(uuid())
-    title       String
-    description String
-    image       String
-    link        String
+    id String @id @default(uuid())
+    title String
+    slug String @unique
+    categoryId String
+    category Category @relation(fields: [categoryId], references: [id])
+    companyId String?
+    company Company? @relation(fields: [companyId], references: [id])
+    summary String
+    role ProjectRole @default(FULLSTACK_DEVELOPER)
+    client String
+    workType WorkType @default(REMOTE)
+    overview String? @db.Text
+    challenge String? @db.Text
+    solution String? @db.Text
+    features String[]
+    coverImageUrl String?
+    coverImageId String?
+    liveUrl String?
+    githubUrl String?
+    isFeatured Boolean @default(false)
+    sortOrder Int @default(0)
+    status ProjectStatus @default(DRAFT)
+
+    projectGallery ProjectImage[]
+    projectTechnologies ProjectTechnology[]
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([categoryId])
+    @@index([status, isFeatured])
+
+    @@map("projects")
 }

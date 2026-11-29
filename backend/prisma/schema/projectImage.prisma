@@ -1,0 +1,15 @@
+model ProjectImage {
+    id String @id @default(uuid())
+    projectId String
+    project Project @relation(fields: [projectId], references: [id])
+    label String
+    url String
+    sortOrder Int @default(0)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([projectId])
+
+    @@map("project_images")
+}

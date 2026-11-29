@@ -11,3 +11,27 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum UserRole {
+    ADMIN
+}
+
+enum ProjectRole {
+    FRONTEND_DEVELOPER
+    BACKEND_DEVELOPER
+    FULLSTACK_DEVELOPER
+    PROJECT_MANAGER
+}
+
+enum WorkType {
+    REMOTE
+    ONSITE
+    HYBRID
+    FREELANCE
+}
+
+enum ProjectStatus {
+    DRAFT
+    PUBLISHED
+    ARCHIVED
+}
