@@ -12,4 +12,6 @@ async function bootstrap() {
   );
   await app.listen(process.env.PORT ?? 3000);
 }
-await bootstrap();
+// No top-level await: Vercel captures app.listen() inside bootstrap() and the
+// promise never settles there, so awaiting it would hang the function.
+void bootstrap();
