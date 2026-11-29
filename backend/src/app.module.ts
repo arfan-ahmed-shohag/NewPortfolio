@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import { ProjectsModule } from './projects/projects.module.js';
 
 const appKey = process.env.OBSERVE_APP_KEY;
 const appSecret = process.env.OBSERVE_APP_SECRET;
@@ -14,16 +13,6 @@ export const observeEnabled = Boolean(appKey && appSecret);
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
-  imports: observeEnabled
-    ? [
-        ObserveModule.forRoot({
-          appKey: appKey!,
-          appSecret: appSecret!,
-          serviceId: 'backend',
-        }),
-      ]
-    : [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [ProjectsModule],
 })
-export class AppModule {}
+export class AppModule { }
