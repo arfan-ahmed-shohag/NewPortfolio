@@ -9,6 +9,7 @@ async function bootstrap() {
   );
 
   app.setGlobalPrefix('api');
+  app.enableShutdownHooks();
   
   await app.listen(process.env.PORT ?? 3000);
 }

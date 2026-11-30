@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { ProjectsModule } from './projects/projects.module.js';
+import { PrismaModule } from './prisma/prisma.module.js';
+import { ConfigModule } from '@nestjs/config';
 
 const appKey = process.env.OBSERVE_APP_KEY;
 const appSecret = process.env.OBSERVE_APP_SECRET;
@@ -13,6 +15,12 @@ export const observeEnabled = Boolean(appKey && appSecret);
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
-  imports: [ProjectsModule],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    ProjectsModule, 
+    PrismaModule
+  ],
 })
 export class AppModule { }
