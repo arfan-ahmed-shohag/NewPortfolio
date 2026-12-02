@@ -6,7 +6,9 @@ export type Project = {
   category: ProjectCategory;
   /** one or two sentences for the card */
   summary: string;
-  /** e.g. "Full Stack Developer at CDSER" */
+  /** who the project was built for */
+  client: string;
+  /** role and employer, e.g. "Full Stack Developer at CDSER" */
   role: string;
   stack: string[];
   /**
@@ -35,6 +37,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "met-club-e-learning-platform",
+    client: "Save the Children",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220766/met-club-e-learning-platform.webp",
     title: "Met Club E-Learning Platform — Gamified Disaster Preparedness Learning App",
     category: "Full Stack",
@@ -70,6 +73,7 @@ export const projects: Project[] = [
   },
   {
     slug: "omli-trading",
+    client: "OMLI Trading",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220768/omli-trading.webp",
     title: "OMLI Trading — Global Minerals Trading Website",
     category: "WordPress",
@@ -98,6 +102,7 @@ export const projects: Project[] = [
   },
   {
     slug: "amilli-financial",
+    client: "Amilli Financial",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220749/amilli-financial.webp",
     title: "Amilli Financial — Insurance Agency Website",
     category: "WordPress",
@@ -124,6 +129,7 @@ export const projects: Project[] = [
   },
   {
     slug: "st-patricks-gfc",
+    client: "St Patrick's GFC",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220772/st-patricks-gfc.webp",
     title: "St Patrick's GFC GAA Club Website with Live Fixtures Integration",
     category: "WordPress",
@@ -158,6 +164,7 @@ export const projects: Project[] = [
   },
   {
     slug: "calm-aba-therapy",
+    client: "CALM ABA Therapy",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220752/calm-aba-therapy.webp",
     title: "CALM ABA Therapy — Healthcare Website Redesign",
     category: "WordPress",
@@ -185,6 +192,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nature-sunnah",
+    client: "Nature Sunnah",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220767/nature-sunnah.webp",
     title: "Nature Sunnah — Holistic Wellness & Adventure Booking Platform",
     category: "WordPress",
@@ -215,6 +223,7 @@ export const projects: Project[] = [
   },
   {
     slug: "storage-shelter-solutions",
+    client: "Storage Shelter Solutions",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220773/storage-shelter-solutions.webp",
     title: "Storage Shelter Solutions — Industrial Storage Website Rebuild",
     category: "WordPress",
@@ -242,6 +251,7 @@ export const projects: Project[] = [
   },
   {
     slug: "kimoto-nyc",
+    client: "Kimoto NYC",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220759/kimoto-nyc.webp",
     title: "Kimoto NYC — Southeast Asian Rooftop Restaurant Website",
     category: "WordPress",
@@ -270,6 +280,7 @@ export const projects: Project[] = [
   },
   {
     slug: "africa-rising-conference",
+    client: "Kingdom Business Leadership Global",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220743/africa-rising-conference.webp",
     title: "Africa Rising Conference — Event Landing Page & Website",
     category: "WordPress",
@@ -296,6 +307,7 @@ export const projects: Project[] = [
   },
   {
     slug: "igb-entertainment",
+    client: "I.G.B. Entertainment",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220758/igb-entertainment.webp",
     title: "I.G.B. Entertainment — Wedding DJ Website SEO & Performance Optimization",
     category: "WordPress",
@@ -324,6 +336,7 @@ export const projects: Project[] = [
   },
   {
     slug: "swiftride",
+    client: "SwiftRide",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220774/swiftride.webp",
     title: "SwiftRide — Executive Chauffeur & Airport Transfer Website",
     category: "WordPress",
@@ -352,6 +365,7 @@ export const projects: Project[] = [
   },
   {
     slug: "blink-ess",
+    client: "Blink ESS",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220751/blink-ess.webp",
     title: "Blink ESS — Energy Storage Company Website Redesign",
     category: "Webflow",
@@ -376,6 +390,7 @@ export const projects: Project[] = [
   },
   {
     slug: "liva-stays",
+    client: "LIVA Stays",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220760/liva-stays.webp",
     title: "LIVA Stays — Short-Term Rental Booking Platform with Guesty Integration",
     category: "WordPress",
@@ -405,6 +420,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fresh-start-awareness",
+    client: "Fresh Start Awareness",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220757/fresh-start-awareness.webp",
     title: "Fresh Start Awareness — Nonprofit HTML to WordPress Conversion",
     category: "WordPress",
@@ -431,6 +447,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ontario-live-scan",
+    client: "Ontario Live Scan",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220769/ontario-live-scan.webp",
     title: "Ontario Live Scan — Fingerprinting & Background Check Website",
     category: "WordPress",
@@ -460,6 +477,7 @@ export const projects: Project[] = [
   },
   {
     slug: "clear-progress-aba",
+    client: "Clear Progress ABA",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220753/clear-progress-aba.webp",
     title: "Clear Progress ABA WordPress Website Build",
     category: "WordPress",
@@ -488,6 +506,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ppfs",
+    client: "PPFS",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220770/ppfs.webp",
     title: "PPFS — Financial Advisory Website Redesign & Client Portal Integration",
     category: "WordPress",
@@ -523,6 +542,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dockbridge-logistics",
+    client: "Dockbridge Logistics",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220756/dockbridge-logistics.webp",
     title: "Dockbridge Logistics — Truck Dispatch Website Redesign & Lead Generation",
     category: "WordPress",
@@ -552,6 +572,7 @@ export const projects: Project[] = [
   },
   {
     slug: "seraphin-solutions-group",
+    client: "Seraphin Solutions Group",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220772/seraphin-solutions-group.webp",
     title: "Seraphin Solutions Group — Construction & Real Estate Advisory Website Redesign",
     category: "WordPress",
@@ -583,6 +604,7 @@ export const projects: Project[] = [
   },
   {
     slug: "martel",
+    client: "MARTEL",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220765/martel.webp",
     title: "MARTEL — Experience Packages & Venue Discovery Platform",
     category: "WordPress",
@@ -614,6 +636,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rollz-for-days",
+    client: "Rollz For Days",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220771/rollz-for-days.webp",
     title: "Rollz For Days — Toilet Roll Subscription Store with Local Delivery",
     category: "WordPress",
@@ -645,6 +668,7 @@ export const projects: Project[] = [
   },
   {
     slug: "designa",
+    client: "Designa",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220754/designa.webp",
     title: "Designa — Live Website Clone & Dynamic Agency Portfolio",
     category: "WordPress",
@@ -680,6 +704,7 @@ export const projects: Project[] = [
   },
   {
     slug: "livingston-pro-wash",
+    client: "Livingston Pro Wash",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220763/livingston-pro-wash.webp",
     title: "Livingston Pro Wash — Multifamily Cleaning Website & Property Quote Forms",
     category: "WordPress",
@@ -712,6 +737,7 @@ export const projects: Project[] = [
   },
   {
     slug: "livingston-pro-seal",
+    client: "Livingston Pro Seal",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220762/livingston-pro-seal.webp",
     title: "Livingston Pro Seal — Surface Care Website & Photo Estimate Enquiries",
     category: "WordPress",
@@ -742,6 +768,7 @@ export const projects: Project[] = [
   },
   {
     slug: "livingston-junk-pros",
+    client: "Livingston Junk Pros",
     image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220761/livingston-junk-pros.webp",
     title: "Livingston Junk Pros — Commercial Cleanout Website & Pickup Estimates",
     category: "WordPress",
