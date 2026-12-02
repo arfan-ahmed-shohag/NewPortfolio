@@ -6,6 +6,12 @@ import { usePathname } from "next/navigation";
 /** delay between items that appear together, and the length of the transition */
 const STAGGER_MS = 110;
 const DURATION_MS = 900;
+const EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
+/** from waiting below the fold to in place */
+const ENTRANCE: Keyframe[] = [
+  { opacity: 0, translate: "0 48px", scale: "0.96", filter: "blur(8px)" },
+  { opacity: 1, translate: "0 0", scale: "1", filter: "blur(0px)" },
+];
 /** wait after a page appears before hiding what is below the fold */
 const SETTLE_MS = 500;
 
@@ -31,7 +37,8 @@ function findTargets(root: Element) {
 
 /**
  * Site-wide scroll animations: content below the fold fades, rises and sharpens as it
- * scrolls into view.
+ * scrolls into view. Uses the Web Animations API, which leaves the markup alone: streamed
+ * <Suspense> content may not be hydrated yet, and a changed attribute would not match.
  */
 export default function ScrollEffects() {
   const pathname = usePathname();
@@ -40,26 +47,21 @@ export default function ScrollEffects() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const hidden: HTMLElement[] = [];
-    const timers: number[] = [];
-
-    const reset = (el: HTMLElement) => {
-      delete el.dataset.sr;
-      el.style.transitionDelay = "";
-    };
+    // paused on the first keyframe until the element scrolls into view; once finished the
+    // element is back on its own styles (hover effects etc.)
+    const waiting = new Map<Element, Animation>();
+    const animations: Animation[] = [];
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries
           .filter((entry) => entry.isIntersecting)
           .forEach((entry, i) => {
-            const el = entry.target as HTMLElement;
-            const delay = i * STAGGER_MS;
-            observer.unobserve(el);
-            el.style.transitionDelay = `${delay}ms`;
-            el.dataset.sr = "shown";
-            // hand the element back to its own styles (hover effects etc.)
-            timers.push(window.setTimeout(() => reset(el), delay + DURATION_MS));
+            const animation = waiting.get(entry.target);
+            observer.unobserve(entry.target);
+            waiting.delete(entry.target);
+            animation?.effect?.updateTiming({ delay: i * STAGGER_MS });
+            animation?.play();
           });
       },
       { rootMargin: "0px 0px -8% 0px" },
@@ -72,21 +74,25 @@ export default function ScrollEffects() {
         // skip hidden routes and whatever is already on screen (no flashing)
         if (el.getClientRects().length === 0) return;
         if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
-        el.dataset.sr = "hidden";
-        hidden.push(el);
+        const animation = el.animate(ENTRANCE, {
+          duration: DURATION_MS,
+          easing: EASING,
+          fill: "backwards",
+        });
+        animation.pause();
+        animations.push(animation);
+        waiting.set(el, animation);
         observer.observe(el);
       });
     };
 
-    // wait so the new page is laid out, scrolled into place and any <Suspense> content
-    // is revealed and hydrated (touching it earlier causes a hydration mismatch)
+    // wait so the new page is laid out, scrolled into place and <Suspense> content is shown
     const start = window.setTimeout(prepare, SETTLE_MS);
 
     return () => {
       window.clearTimeout(start);
-      timers.forEach(window.clearTimeout);
       observer.disconnect();
-      hidden.forEach(reset);
+      animations.forEach((animation) => animation.cancel());
     };
   }, [pathname]);
 

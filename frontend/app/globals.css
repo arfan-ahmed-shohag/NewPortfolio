@@ -352,24 +352,6 @@ body {
   opacity: 1;
 }
 
-/* ---------- Scroll reveal (components/layout/ScrollEffects.tsx) ---------- */
-
-/* the attribute only exists while an element waits for / plays its entrance */
-[data-sr="hidden"] {
-  opacity: 0;
-  translate: 0 48px;
-  scale: 0.96;
-  filter: blur(8px);
-}
-
-[data-sr="shown"] {
-  transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    translate 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    scale 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-
 /* ---------- Page switch (components/layout/PageTransition.tsx) ---------- */
 
 /* the old page zooms in a touch while it blurs away */
