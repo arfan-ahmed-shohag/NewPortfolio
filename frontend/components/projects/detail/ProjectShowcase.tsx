@@ -14,8 +14,8 @@ type ProjectShowcaseProps = {
 const windowSize = "relative aspect-[4/5] bg-background sm:aspect-[16/10] lg:aspect-[16/9]";
 
 /**
- * Large browser window with the project's screenshots: scroll inside it to see a whole
- * page; with a `gallery` each page gets a tab. Shows the placeholder page until then.
+ * Large browser window with the project's screenshots: hover it and the page scrolls
+ * down by itself (`.shot-window`; touch screens scroll it by hand); with a `gallery` each page gets a tab. Shows the placeholder page until then.
  */
 export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
   const { title, category, image, gallery, liveUrl } = project;
@@ -37,7 +37,14 @@ export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
           {address}
         </span>
         <span className="hidden shrink-0 text-[13px] text-muted sm:block">
-          {page ? "Scroll to explore" : "Screenshots coming soon"}
+          {page ? (
+            <>
+              <span className="pointer-coarse:hidden">Hover to explore</span>
+              <span className="hidden pointer-coarse:inline">Scroll to explore</span>
+            </>
+          ) : (
+            "Screenshots coming soon"
+          )}
         </span>
       </div>
 
@@ -66,13 +73,13 @@ export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
       )}
 
       {page ? (
-        // the key restarts the scroll position when the tab changes
+        // the key restarts from the top when the tab changes
         <div
           key={page.image}
           tabIndex={0}
           role="region"
           aria-label={`${title}: ${page.label} page screenshot`}
-          className={`${windowSize} overflow-y-auto [scrollbar-color:var(--accent-deep)_transparent] [scrollbar-width:thin]`}
+          className={`${windowSize} shot-window focus-visible:outline-2 focus-visible:outline-accent`}
         >
           <Image
             src={page.image}

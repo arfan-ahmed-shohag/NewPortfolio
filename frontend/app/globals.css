@@ -352,6 +352,36 @@ body {
   opacity: 1;
 }
 
+/* ---------- Screenshot window (components/projects/detail/ProjectShowcase.tsx) ---------- */
+
+/* hover or focus glides the page to its bottom; a short screenshot stays where it is */
+.shot-window {
+  container-type: size;
+  overflow: hidden;
+}
+
+.shot-window > img {
+  transition: translate 1.5s ease-in-out;
+}
+
+.shot-window:is(:hover, :focus-visible) > img {
+  translate: 0 min(0px, 100cqh - 100%);
+  transition-duration: 9s;
+}
+
+/* no hover (touch) or reduced motion: scroll it by hand instead */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .shot-window {
+    overflow-y: auto;
+    scrollbar-color: var(--accent-deep) transparent;
+    scrollbar-width: thin;
+  }
+
+  .shot-window > img {
+    translate: none !important;
+  }
+}
+
 /* ---------- Page switch (components/layout/PageTransition.tsx) ---------- */
 
 /* the old page zooms in a touch while it blurs away */
