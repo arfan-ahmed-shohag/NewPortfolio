@@ -1,16 +1,26 @@
 import type { IconType } from "react-icons";
-import { FaCode } from "react-icons/fa6";
+import {
+  FaCode } from "react-icons/fa6";
 import {
   SiDocker,
+  SiCalendly,
+  SiCloudways,
   SiElementor,
   SiExpress,
+  SiFramer,
+  SiGofundme,
+  SiGoogleforms,
+  SiGsap,
   SiNestjs,
   SiNextdotjs,
+  SiNodedotjs,
   SiPostgresql,
   SiPrisma,
   SiReact,
+  SiStripe,
   SiSupabase,
   SiTailwindcss,
+  SiThreedotjs,
   SiTypescript,
   SiWebflow,
   SiWoocommerce,
@@ -19,6 +29,16 @@ import {
 
 /** icon per name used in a project's `stack` */
 const icons: Record<string, IconType> = {
+  Calendly: SiCalendly,
+  Cloudways: SiCloudways,
+  "Framer Motion": SiFramer,
+  GoFundMe: SiGofundme,
+  "Google Forms": SiGoogleforms,
+  GSAP: SiGsap,
+  "Hello Elementor": SiElementor,
+  "Node.js": SiNodedotjs,
+  Stripe: SiStripe,
+  "Three.js": SiThreedotjs,
   Docker: SiDocker,
   "Elementor Pro": SiElementor,
   Express: SiExpress,
