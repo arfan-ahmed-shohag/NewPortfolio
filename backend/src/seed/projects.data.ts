@@ -8,6 +8,8 @@ export const categories = [
 export const projects = [
   {
     "slug": "met-club-e-learning-platform",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220766/met-club-e-learning-platform.webp",
+    "coverImageId": "met-club-e-learning-platform",
     "title": "Met Club E-Learning Platform — Gamified Disaster Preparedness Learning App",
     "category": "Full Stack",
     "client": "Save the Children",
@@ -46,6 +48,8 @@ export const projects = [
   },
   {
     "slug": "omli-trading",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220768/omli-trading.webp",
+    "coverImageId": "omli-trading",
     "title": "OMLI Trading — Global Minerals Trading Website",
     "category": "WordPress",
     "client": "OMLI Trading",
@@ -77,6 +81,8 @@ export const projects = [
   },
   {
     "slug": "amilli-financial",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220749/amilli-financial.webp",
+    "coverImageId": "amilli-financial",
     "title": "Amilli Financial — Insurance Agency Website",
     "category": "WordPress",
     "client": "Amilli Financial",
@@ -106,6 +112,8 @@ export const projects = [
   },
   {
     "slug": "st-patricks-gfc",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220772/st-patricks-gfc.webp",
+    "coverImageId": "st-patricks-gfc",
     "title": "St Patrick's GFC GAA Club Website with Live Fixtures Integration",
     "category": "WordPress",
     "client": "St Patrick's GFC",
@@ -143,6 +151,8 @@ export const projects = [
   },
   {
     "slug": "calm-aba-therapy",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220752/calm-aba-therapy.webp",
+    "coverImageId": "calm-aba-therapy",
     "title": "CALM ABA Therapy — Healthcare Website Redesign",
     "category": "WordPress",
     "client": "CALM ABA Therapy",
@@ -173,6 +183,8 @@ export const projects = [
   },
   {
     "slug": "nature-sunnah",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220767/nature-sunnah.webp",
+    "coverImageId": "nature-sunnah",
     "title": "Nature Sunnah — Holistic Wellness & Adventure Booking Platform",
     "category": "WordPress",
     "client": "Nature Sunnah",
@@ -206,6 +218,8 @@ export const projects = [
   },
   {
     "slug": "storage-shelter-solutions",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220773/storage-shelter-solutions.webp",
+    "coverImageId": "storage-shelter-solutions",
     "title": "Storage Shelter Solutions — Industrial Storage Website Rebuild",
     "category": "WordPress",
     "client": "Storage Shelter Solutions",
@@ -236,6 +250,8 @@ export const projects = [
   },
   {
     "slug": "kimoto-nyc",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220759/kimoto-nyc.webp",
+    "coverImageId": "kimoto-nyc",
     "title": "Kimoto NYC — Southeast Asian Rooftop Restaurant Website",
     "category": "WordPress",
     "client": "Kimoto NYC",
@@ -267,6 +283,8 @@ export const projects = [
   },
   {
     "slug": "africa-rising-conference",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220743/africa-rising-conference.webp",
+    "coverImageId": "africa-rising-conference",
     "title": "Africa Rising Conference — Event Landing Page & Website",
     "category": "WordPress",
     "client": "Kingdom Business Leadership Global",
@@ -296,6 +314,8 @@ export const projects = [
   },
   {
     "slug": "igb-entertainment",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220758/igb-entertainment.webp",
+    "coverImageId": "igb-entertainment",
     "title": "I.G.B. Entertainment — Wedding DJ Website SEO & Performance Optimization",
     "category": "WordPress",
     "client": "I.G.B. Entertainment",
@@ -327,6 +347,8 @@ export const projects = [
   },
   {
     "slug": "swiftride",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220774/swiftride.webp",
+    "coverImageId": "swiftride",
     "title": "SwiftRide — Executive Chauffeur & Airport Transfer Website",
     "category": "WordPress",
     "client": "SwiftRide",
@@ -358,6 +380,8 @@ export const projects = [
   },
   {
     "slug": "blink-ess",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220751/blink-ess.webp",
+    "coverImageId": "blink-ess",
     "title": "Blink ESS — Energy Storage Company Website Redesign",
     "category": "Webflow",
     "client": "Blink ESS",
@@ -385,6 +409,8 @@ export const projects = [
   },
   {
     "slug": "liva-stays",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220760/liva-stays.webp",
+    "coverImageId": "liva-stays",
     "title": "LIVA Stays — Short-Term Rental Booking Platform with Guesty Integration",
     "category": "WordPress",
     "client": "LIVA Stays",
@@ -417,6 +443,8 @@ export const projects = [
   },
   {
     "slug": "fresh-start-awareness",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220757/fresh-start-awareness.webp",
+    "coverImageId": "fresh-start-awareness",
     "title": "Fresh Start Awareness — Nonprofit HTML to WordPress Conversion",
     "category": "WordPress",
     "client": "Fresh Start Awareness",
@@ -446,6 +474,8 @@ export const projects = [
   },
   {
     "slug": "ontario-live-scan",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220769/ontario-live-scan.webp",
+    "coverImageId": "ontario-live-scan",
     "title": "Ontario Live Scan — Fingerprinting & Background Check Website",
     "category": "WordPress",
     "client": "Ontario Live Scan",
@@ -478,6 +508,8 @@ export const projects = [
   },
   {
     "slug": "clear-progress-aba",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220753/clear-progress-aba.webp",
+    "coverImageId": "clear-progress-aba",
     "title": "Clear Progress ABA WordPress Website Build",
     "category": "WordPress",
     "client": "Clear Progress ABA",
@@ -509,6 +541,8 @@ export const projects = [
   },
   {
     "slug": "ppfs",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220770/ppfs.webp",
+    "coverImageId": "ppfs",
     "title": "PPFS — Financial Advisory Website Redesign & Client Portal Integration",
     "category": "WordPress",
     "client": "PPFS",
@@ -547,6 +581,8 @@ export const projects = [
   },
   {
     "slug": "dockbridge-logistics",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220756/dockbridge-logistics.webp",
+    "coverImageId": "dockbridge-logistics",
     "title": "Dockbridge Logistics — Truck Dispatch Website Redesign & Lead Generation",
     "category": "WordPress",
     "client": "Dockbridge Logistics",
@@ -579,6 +615,8 @@ export const projects = [
   },
   {
     "slug": "seraphin-solutions-group",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220772/seraphin-solutions-group.webp",
+    "coverImageId": "seraphin-solutions-group",
     "title": "Seraphin Solutions Group — Construction & Real Estate Advisory Website Redesign",
     "category": "WordPress",
     "client": "Seraphin Solutions Group",
@@ -613,6 +651,8 @@ export const projects = [
   },
   {
     "slug": "martel",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220765/martel.webp",
+    "coverImageId": "martel",
     "title": "MARTEL — Experience Packages & Venue Discovery Platform",
     "category": "WordPress",
     "client": "MARTEL",
@@ -647,6 +687,8 @@ export const projects = [
   },
   {
     "slug": "rollz-for-days",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220771/rollz-for-days.webp",
+    "coverImageId": "rollz-for-days",
     "title": "Rollz For Days — Toilet Roll Subscription Store with Local Delivery",
     "category": "WordPress",
     "client": "Rollz For Days",
@@ -681,6 +723,8 @@ export const projects = [
   },
   {
     "slug": "designa",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220754/designa.webp",
+    "coverImageId": "designa",
     "title": "Designa — Live Website Clone & Dynamic Agency Portfolio",
     "category": "WordPress",
     "client": "Designa",
@@ -719,6 +763,8 @@ export const projects = [
   },
   {
     "slug": "livingston-pro-wash",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220763/livingston-pro-wash.webp",
+    "coverImageId": "livingston-pro-wash",
     "title": "Livingston Pro Wash — Multifamily Cleaning Website & Property Quote Forms",
     "category": "WordPress",
     "client": "Livingston Pro Wash",
@@ -754,6 +800,8 @@ export const projects = [
   },
   {
     "slug": "livingston-pro-seal",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220762/livingston-pro-seal.webp",
+    "coverImageId": "livingston-pro-seal",
     "title": "Livingston Pro Seal — Surface Care Website & Photo Estimate Enquiries",
     "category": "WordPress",
     "client": "Livingston Pro Seal",
@@ -787,6 +835,8 @@ export const projects = [
   },
   {
     "slug": "livingston-junk-pros",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220761/livingston-junk-pros.webp",
+    "coverImageId": "livingston-junk-pros",
     "title": "Livingston Junk Pros — Commercial Cleanout Website & Pickup Estimates",
     "category": "WordPress",
     "client": "Livingston Junk Pros",

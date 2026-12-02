@@ -10,7 +10,7 @@ export type Project = {
   role: string;
   stack: string[];
   /**
-   * TALL full-page screenshot under /public, e.g. "/images/projects/met-club.webp";
+   * TALL full-page screenshot: a Cloudinary URL or a path under /public;
    * it scrolls on card hover. A placeholder page is shown when missing.
    */
   image?: string;
@@ -30,11 +30,12 @@ export type Project = {
 
 /**
  * Source: arfanahmed.tech/projects.
- * TODO(owner): add each cover `image` once the screenshots are on Cloudinary.
+ * Cover screenshots are hosted on the owner's Cloudinary.
  */
 export const projects: Project[] = [
   {
     slug: "met-club-e-learning-platform",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220766/met-club-e-learning-platform.webp",
     title: "Met Club E-Learning Platform — Gamified Disaster Preparedness Learning App",
     category: "Full Stack",
     summary: "A full-stack, story-driven e-learning web platform commissioned under Save the Children, built to teach children weather, climate, and disaster-preparedness concepts through interactive stories, animated illustrations, and gamified quizzes. The platform is now featured on the Bangladesh Meteorological Department (BMD) website as an official learning resource.",
@@ -69,6 +70,7 @@ export const projects: Project[] = [
   },
   {
     slug: "omli-trading",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220768/omli-trading.webp",
     title: "OMLI Trading — Global Minerals Trading Website",
     category: "WordPress",
     summary: "A corporate B2B website built for a U.S.-based international minerals trading company, designed to establish credibility, showcase global scale, and communicate their rock salt, rock phosphate, and sulfur trade operations to industrial buyers.",
@@ -96,6 +98,7 @@ export const projects: Project[] = [
   },
   {
     slug: "amilli-financial",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220749/amilli-financial.webp",
     title: "Amilli Financial — Insurance Agency Website",
     category: "WordPress",
     summary: "An 8-page independent insurance agency website built from a client-provided reference site, covering health, life, and annuity products, with lead forms integrated directly into GoHighLevel and Google Reviews for social proof.",
@@ -121,6 +124,7 @@ export const projects: Project[] = [
   },
   {
     slug: "st-patricks-gfc",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220772/st-patricks-gfc.webp",
     title: "St Patrick's GFC GAA Club Website with Live Fixtures Integration",
     category: "WordPress",
     summary: "A full multi page WordPress website built from scratch for an Irish GAA (Gaelic football) club, integrating live fixtures/results, online membership, club lotto, merchandise, and sponsorship management into one platform for club officials and the local community.",
@@ -154,6 +158,7 @@ export const projects: Project[] = [
   },
   {
     slug: "calm-aba-therapy",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220752/calm-aba-therapy.webp",
     title: "CALM ABA Therapy — Healthcare Website Redesign",
     category: "WordPress",
     summary: "A full homepage redesign and layout modernization for a Maryland-based ABA (Applied Behavior Analysis) therapy center, built to feel modern, trustworthy, and healthcare-grade while keeping the existing content intact.",
@@ -180,6 +185,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nature-sunnah",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220767/nature-sunnah.webp",
     title: "Nature Sunnah — Holistic Wellness & Adventure Booking Platform",
     category: "WordPress",
     summary: "A complete redesign of a Dutch holistic wellness e-commerce site, combining a WooCommerce webshop for raw honey, black seed oil, and natural supplements with a dynamic adventure-booking system for ice bath workshops, Morocco horse-riding trips, and Ardennes camping experiences.",
@@ -209,6 +215,7 @@ export const projects: Project[] = [
   },
   {
     slug: "storage-shelter-solutions",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220773/storage-shelter-solutions.webp",
     title: "Storage Shelter Solutions — Industrial Storage Website Rebuild",
     category: "WordPress",
     summary: "A phased WordPress rebuild for a UK-based industrial storage shelter company, recreating their existing site with a purchased premium theme (Industrie) matched to a client-approved demo, expanding from four core pages into a full multi-category product and project showcase.",
@@ -235,6 +242,7 @@ export const projects: Project[] = [
   },
   {
     slug: "kimoto-nyc",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220759/kimoto-nyc.webp",
     title: "Kimoto NYC — Southeast Asian Rooftop Restaurant Website",
     category: "WordPress",
     summary: "A full website redesign for Kimoto, a Southeast Asian-inspired rooftop restaurant and bar in Brooklyn, built from a Figma design and reference-site animations, including a custom off-canvas menu, animated hero and reserve interactions, and a branded 'Coming Soon' email-capture landing page for the pre-launch phase.",
@@ -262,6 +270,7 @@ export const projects: Project[] = [
   },
   {
     slug: "africa-rising-conference",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220743/africa-rising-conference.webp",
     title: "Africa Rising Conference — Event Landing Page & Website",
     category: "WordPress",
     summary: "A multi-tab conference website built for Kingdom Business Leadership Global, centered around 'Africa Rising — Igniting Innovation in the Marketplace,' a flagship leadership event in Kenya, with paid registration, sponsor/donate flows, speaker profiles, and book promotion.",
@@ -287,6 +296,7 @@ export const projects: Project[] = [
   },
   {
     slug: "igb-entertainment",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220758/igb-entertainment.webp",
     title: "I.G.B. Entertainment — Wedding DJ Website SEO & Performance Optimization",
     category: "WordPress",
     summary: "An ongoing SEO, performance, and accessibility overhaul for a Northern Virginia-based wedding DJ company's existing WordPress/Elementor site, focused on fixing technical debt, restructuring heading hierarchy, and building out local SEO foundations across multiple client revision cycles.",
@@ -314,6 +324,7 @@ export const projects: Project[] = [
   },
   {
     slug: "swiftride",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220774/swiftride.webp",
     title: "SwiftRide — Executive Chauffeur & Airport Transfer Website",
     category: "WordPress",
     summary: "A 5-page WordPress website for a Woking, Surrey-based executive chauffeur and airport transfer business, built with dedicated service, coverage-area and contact pages, an instant quote/booking system, and a floating WhatsApp button.",
@@ -341,6 +352,7 @@ export const projects: Project[] = [
   },
   {
     slug: "blink-ess",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220751/blink-ess.webp",
     title: "Blink ESS — Energy Storage Company Website Redesign",
     category: "Webflow",
     summary: "A full structural and content redesign for a Canadian commercial & industrial Battery Energy Storage Systems (BESS) company, transforming a basic corporate site into a multi-page platform with a dedicated media/press hub, an interactive lease-finance calculator, and a certified contractor directory.",
@@ -364,6 +376,7 @@ export const projects: Project[] = [
   },
   {
     slug: "liva-stays",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220760/liva-stays.webp",
     title: "LIVA Stays — Short-Term Rental Booking Platform with Guesty Integration",
     category: "WordPress",
     summary: "A conversion-focused, mobile-first WordPress + Elementor website for LIVA Stays, a German serviced-apartment and short-term rental brand, built around a clear booking funnel and a live Guesty PMS integration for real-time availability and direct bookings.",
@@ -392,6 +405,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fresh-start-awareness",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220757/fresh-start-awareness.webp",
     title: "Fresh Start Awareness — Nonprofit HTML to WordPress Conversion",
     category: "WordPress",
     summary: "Converted a static HTML site for a student-led (HOSA/West Boca Raton High School) hygiene-awareness nonprofit into a fully editable WordPress site, connecting live donation and contact channels and structuring content into distinct, client-manageable pages.",
@@ -417,6 +431,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ontario-live-scan",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220769/ontario-live-scan.webp",
     title: "Ontario Live Scan — Fingerprinting & Background Check Website",
     category: "WordPress",
     summary: "A 5-page WordPress website for a DOJ & FBI certified Live Scan fingerprinting facility in Ontario, California, built with dedicated services, process, about and contact pages targeting local biometric and background-check searches.",
@@ -445,6 +460,7 @@ export const projects: Project[] = [
   },
   {
     slug: "clear-progress-aba",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220753/clear-progress-aba.webp",
     title: "Clear Progress ABA WordPress Website Build",
     category: "WordPress",
     summary: "A full 8 page WordPress website built from scratch for a New Jersey based ABA (Applied Behavior Analysis) therapy provider, designed to feel trustworthy, healthcare grade, and conversion focused for parents seeking therapy services for their children.",
@@ -472,6 +488,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ppfs",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220770/ppfs.webp",
     title: "PPFS — Financial Advisory Website Redesign & Client Portal Integration",
     category: "WordPress",
     summary: "A complete WordPress website redesign and hosting migration for an Irish financial advisory firm, featuring interactive seven-tier Personal and Business planning pages, an embedded client portal, adviser booking links, and consultation forms connected to authenticated email delivery.",
@@ -506,6 +523,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dockbridge-logistics",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220756/dockbridge-logistics.webp",
     title: "Dockbridge Logistics — Truck Dispatch Website Redesign & Lead Generation",
     category: "WordPress",
     summary: "A WordPress website redesign for a US truck dispatch company, bringing equipment-specific services, percentage-based pricing, driver testimonials, and carrier enquiry forms into a clear customer journey, with optional SMS consent and dedicated privacy and terms pages.",
@@ -534,6 +552,7 @@ export const projects: Project[] = [
   },
   {
     slug: "seraphin-solutions-group",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220772/seraphin-solutions-group.webp",
     title: "Seraphin Solutions Group — Construction & Real Estate Advisory Website Redesign",
     category: "WordPress",
     summary: "A complete WordPress redesign for a real estate, construction, and facilities advisory firm, translating an approved design mockup into editable Elementor layouts with dedicated service pages, an Insights section, portfolio experience highlights, and business enquiry forms.",
@@ -564,6 +583,7 @@ export const projects: Project[] = [
   },
   {
     slug: "martel",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220765/martel.webp",
     title: "MARTEL — Experience Packages & Venue Discovery Platform",
     category: "WordPress",
     summary: "A dynamic WordPress experience discovery platform for curated London, Paris, and holiday packages, connecting searchable package listings with detailed venue information, budget and category filters, and concierge enquiries for tailored experiences.",
@@ -594,6 +614,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rollz-for-days",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220771/rollz-for-days.webp",
     title: "Rollz For Days — Toilet Roll Subscription Store with Local Delivery",
     category: "WordPress",
     summary: "A WordPress and WooCommerce subscription storefront for monthly toilet roll deliveries, offering two plans for 20 or 25 rolls, Stripe payment gateway integration, a defined local delivery area, and a local pickup option supported by clear pricing and subscription guidance.",
@@ -624,6 +645,7 @@ export const projects: Project[] = [
   },
   {
     slug: "designa",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220754/designa.webp",
     title: "Designa — Live Website Clone & Dynamic Agency Portfolio",
     category: "WordPress",
     summary: "A Lithuanian digital agency website recreated from an existing live reference and adapted into a dynamic WordPress platform, with reusable project listings, category-based portfolio browsing, animated visual sections, and project enquiry forms with service selection and file attachments.",
@@ -658,6 +680,7 @@ export const projects: Project[] = [
   },
   {
     slug: "livingston-pro-wash",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220763/livingston-pro-wash.webp",
     title: "Livingston Pro Wash — Multifamily Cleaning Website & Property Quote Forms",
     category: "WordPress",
     summary: "A WordPress rebrand for a multifamily exterior cleaning business, combining dedicated service and state coverage pages, property-specific quote enquiries, before-and-after comparisons, and downloadable preparation resources for property managers.",
@@ -689,6 +712,7 @@ export const projects: Project[] = [
   },
   {
     slug: "livingston-pro-seal",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220762/livingston-pro-seal.webp",
     title: "Livingston Pro Seal — Surface Care Website & Photo Estimate Enquiries",
     category: "WordPress",
     summary: "A dedicated WordPress website for residential and commercial surface cleaning and sealing, presenting material-specific services, property audience pages, an illustrative before-and-after comparison, and detailed estimate enquiries with optional project photos.",
@@ -718,6 +742,7 @@ export const projects: Project[] = [
   },
   {
     slug: "livingston-junk-pros",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220761/livingston-junk-pros.webp",
     title: "Livingston Junk Pros — Commercial Cleanout Website & Pickup Estimates",
     category: "WordPress",
     summary: "A WordPress junk removal and cleanout website for multifamily, commercial, and construction properties, with dedicated service pages, an item pickup guide, and detailed estimate enquiries covering photos, access, timing, and one-time or recurring needs.",
