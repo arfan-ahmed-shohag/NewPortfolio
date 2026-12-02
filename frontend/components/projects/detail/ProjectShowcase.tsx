@@ -6,10 +6,14 @@ import GlassCard from "@/components/ui/GlassCard";
 import type { Project } from "@/data/projects";
 import { categoryIcon } from "../categoryIcon";
 import ProjectPlaceholder from "../ProjectPlaceholder";
+import ShotWindow from "../ShotWindow";
 
 type ProjectShowcaseProps = {
   project: Pick<Project, "title" | "category" | "image" | "gallery" | "liveUrl">;
 };
+
+/** pixels per second; the large window can move a little faster than the cards */
+const PAGE_SPEED = 170;
 
 const windowSize = "relative aspect-[4/5] bg-background sm:aspect-[16/10] lg:aspect-[16/9]";
 
@@ -74,12 +78,13 @@ export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
 
       {page ? (
         // the key restarts from the top when the tab changes
-        <div
+        <ShotWindow
           key={page.image}
+          speed={PAGE_SPEED}
           tabIndex={0}
           role="region"
           aria-label={`${title}: ${page.label} page screenshot`}
-          className={`${windowSize} shot-window focus-visible:outline-2 focus-visible:outline-accent`}
+          className={`${windowSize} focus-visible:outline-2 focus-visible:outline-accent`}
         >
           <Image
             src={page.image}
@@ -89,7 +94,7 @@ export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
             sizes="(min-width: 1440px) 1400px, 100vw"
             className="h-auto w-full"
           />
-        </div>
+        </ShotWindow>
       ) : (
         // the placeholder scrolls on hover, like the cards
         <div className={`${windowSize} overflow-hidden`}>

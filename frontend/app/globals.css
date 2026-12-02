@@ -352,32 +352,41 @@ body {
   opacity: 1;
 }
 
-/* ---------- Screenshot window (components/projects/detail/ProjectShowcase.tsx) ---------- */
+/* ---------- Screenshot window (components/projects/ShotWindow.tsx) ---------- */
 
-/* hover or focus glides the page to its bottom; a short screenshot stays where it is */
+/* hover or focus glides the page to its bottom; a short screenshot stays where it is.
+   --shot-time is set from the page's length so every screenshot moves at one speed */
 .shot-window {
   container-type: size;
   overflow: hidden;
 }
 
 .shot-window > img {
-  transition: translate 1.5s ease-in-out;
+  transition: translate 2s cubic-bezier(0.45, 0, 0.25, 1);
 }
 
-.shot-window:is(:hover, :focus-visible) > img {
+/* the large window reacts to itself, a card's window to the whole card (.shot-card) */
+.shot-window:not(.shot-card):is(:hover, :focus-visible) > img,
+.group:is(:hover, :focus-within) .shot-card > img {
   translate: 0 min(0px, 100cqh - 100%);
-  transition-duration: 9s;
+  transition: translate var(--shot-time, 12s) linear;
 }
 
-/* no hover (touch) or reduced motion: scroll it by hand instead */
+/* no hover (touch) or reduced motion: the large window is scrolled by hand instead */
 @media (hover: none), (prefers-reduced-motion: reduce) {
-  .shot-window {
+  .shot-window:not(.shot-card) {
     overflow-y: auto;
     scrollbar-color: var(--accent-deep) transparent;
     scrollbar-width: thin;
   }
 
-  .shot-window > img {
+  .shot-window:not(.shot-card) > img {
+    translate: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot-card > img {
     translate: none !important;
   }
 }
