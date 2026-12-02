@@ -8,8 +8,8 @@ export const categories = [
 export const projects = [
   {
     "slug": "met-club-e-learning-platform",
-    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220766/met-club-e-learning-platform.webp",
-    "coverImageId": "met-club-e-learning-platform",
+    "coverImageUrl": "https://res.cloudinary.com/dwduymu1l/image/upload/v1796222558/met-club-e-learning-platform-home.webp",
+    "coverImageId": "met-club-e-learning-platform-home",
     "title": "Met Club E-Learning Platform — Gamified Disaster Preparedness Learning App",
     "category": "Full Stack",
     "client": "Save the Children",

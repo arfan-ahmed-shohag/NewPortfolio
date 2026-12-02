@@ -38,7 +38,7 @@ export const projects: Project[] = [
   {
     slug: "met-club-e-learning-platform",
     client: "Save the Children",
-    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796220766/met-club-e-learning-platform.webp",
+    image: "https://res.cloudinary.com/dwduymu1l/image/upload/v1796222558/met-club-e-learning-platform-home.webp",
     title: "Met Club E-Learning Platform — Gamified Disaster Preparedness Learning App",
     category: "Full Stack",
     summary: "A full-stack, story-driven e-learning web platform commissioned under Save the Children, built to teach children weather, climate, and disaster-preparedness concepts through interactive stories, animated illustrations, and gamified quizzes. The platform is now featured on the Bangladesh Meteorological Department (BMD) website as an official learning resource.",
