@@ -21,7 +21,8 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
 /**
  * The story as clickable steps: a numbered track on the left, the chosen chapter large
- * on the right. All chapters share one grid cell, so the card never jumps in height.
+ * on the right. Only the chosen chapter takes space, so the card is as tall as its text;
+ * steps and text both start at the top.
  */
 export default function StoryTabs({ chapters }: { chapters: Chapter[] }) {
   const [active, setActive] = useState(0);
@@ -32,7 +33,7 @@ export default function StoryTabs({ chapters }: { chapters: Chapter[] }) {
     <GlassCard padded={false}>
       <div className={`relative grid ${many ? "xl:grid-cols-[280px_1fr]" : ""}`}>
         {many && (
-          <ol className="flex flex-col gap-2 border-b border-foreground/10 p-4 sm:p-5 xl:justify-center xl:border-b-0 xl:border-r">
+          <ol className="flex flex-col gap-2 border-b border-foreground/10 p-4 sm:p-5 xl:border-b-0 xl:border-r xl:pt-9">
             {chapters.map((chapter, i) => {
               const Icon = icons[chapter.id];
               const on = i === active;
@@ -92,8 +93,8 @@ export default function StoryTabs({ chapters }: { chapters: Chapter[] }) {
           {chapters.map((chapter, i) => (
             <div
               key={chapter.id}
-              className={`relative col-start-1 row-start-1 flex min-h-[300px] flex-col justify-center gap-5 overflow-hidden p-7 transition-all duration-500 motion-reduce:transition-none sm:p-10 ${
-                i === active ? "visible translate-y-0 opacity-100" : "invisible translate-y-5 opacity-0"
+              className={`relative min-h-[300px] flex-col gap-5 overflow-hidden p-7 sm:p-10 ${
+                i === active ? "flex animate-card-in" : "hidden"
               }`}
             >
               {/* huge faded step number */}
