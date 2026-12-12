@@ -27,9 +27,9 @@
   --font-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* smooth scrolling (wheel and #links) comes from Lenis (components/layout/SmoothScroll).
+   No `scroll-behavior: smooth` here: it would animate the router's own scrolls and
+   fight Lenis. */
 
 body {
   background: var(--background);
@@ -502,8 +502,5 @@ html.page-transitioning body {
   }
   .card-glow-border {
     display: none;
-  }
-  html {
-    scroll-behavior: auto;
   }
 }

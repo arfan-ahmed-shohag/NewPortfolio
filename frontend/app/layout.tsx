@@ -5,8 +5,10 @@ import Footer from "@/components/footer/Footer";
 import Navbar from "@/components/layout/Navbar";
 import PageTransition from "@/components/layout/PageTransition";
 import ScrollEffects from "@/components/layout/ScrollEffects";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 import SocialRail from "@/components/layout/SocialRail";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -39,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${spaceGrotesk.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <SmoothScroll />
         <Navbar />
         <SocialRail />
         <main className="flex-1">{children}</main>
