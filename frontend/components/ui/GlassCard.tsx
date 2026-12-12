@@ -22,8 +22,12 @@ export default function GlassCard({
   return (
     <article
       style={{ "--delay": glowDelay } as React.CSSProperties}
-      className={`skill-card card-glow-border group relative flex flex-col overflow-hidden rounded-2xl border border-foreground/10 bg-linear-to-b from-surface/80 to-background/70 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--foreground)_9%,transparent)] backdrop-blur transition-colors duration-300 hover:border-accent/35 ${padded ? "p-7" : ""} ${className}`}
+      className={`skill-card group relative flex flex-col overflow-hidden rounded-2xl border border-foreground/10 bg-linear-to-b from-surface/80 to-background/70 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--foreground)_9%,transparent)] transition-colors duration-300 hover:border-accent/35 ${padded ? "p-7" : ""} ${className}`}
     >
+      {/* mint light gliding around the border (GPU-only rotation, see globals.css) */}
+      <span aria-hidden className="card-glow-border">
+        <span />
+      </span>
       {/* soft light pooling at the top of the card */}
       <div
         aria-hidden

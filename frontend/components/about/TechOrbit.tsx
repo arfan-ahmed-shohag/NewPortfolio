@@ -29,7 +29,7 @@ export default function TechOrbit() {
       {/* soft glow behind everything */}
       <div
         aria-hidden
-        className="absolute inset-[18%] rounded-full bg-accent-deep/30 blur-3xl"
+        className="soft-glow absolute inset-[6%] [--glow:30%]"
       />
 
       {/* layered discs */}

@@ -7,10 +7,13 @@ import { usePathname } from "next/navigation";
 const STAGGER_MS = 110;
 const DURATION_MS = 900;
 const EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
-/** from waiting below the fold to in place */
+/**
+ * from waiting below the fold to in place. Only opacity / translate / scale, which the
+ * GPU animates off the main thread; a blur() here made scrolling stutter.
+ */
 const ENTRANCE: Keyframe[] = [
-  { opacity: 0, translate: "0 48px", scale: "0.96", filter: "blur(8px)" },
-  { opacity: 1, translate: "0 0", scale: "1", filter: "blur(0px)" },
+  { opacity: 0, translate: "0 48px", scale: "0.96" },
+  { opacity: 1, translate: "0 0", scale: "1" },
 ];
 /** wait after a page appears before hiding what is below the fold */
 const SETTLE_MS = 500;

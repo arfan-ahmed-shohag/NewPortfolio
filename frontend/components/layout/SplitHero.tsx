@@ -77,7 +77,7 @@ export default function SplitHero({
           {/* soft floating glow, like the one behind the home portrait */}
           <div
             aria-hidden
-            className="animate-float-glow absolute left-1/2 top-1/2 size-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-deep/40 blur-[100px]"
+            className="soft-glow animate-float-glow absolute left-1/2 top-1/2 size-[100%] -translate-x-1/2 -translate-y-1/2 [--glow:40%]"
           />
           <div className="relative">{aside}</div>
         </div>
