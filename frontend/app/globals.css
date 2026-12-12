@@ -207,9 +207,21 @@ body {
     0 18px 30px -12px var(--background);
 }
 
-/* the skill card lights up when the signal arrives */
+/* the skill card lights up when the signal arrives. The bright rim + glow sit on a
+   ::after that only fades in and out (opacity runs on the GPU, no repaint per frame). */
 .node-card {
-  border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.node-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--accent) 80%, transparent);
+  box-shadow: 0 0 20px -4px color-mix(in srgb, var(--accent) 55%, transparent);
+  pointer-events: none;
+  opacity: 0;
   /* same period as .signal-line; the glow peaks when a dash reaches the card (16%) */
   animation: node-glow 3.2s ease-in-out infinite;
   animation-delay: var(--delay, 0s);
@@ -218,26 +230,32 @@ body {
 @keyframes node-glow {
   0%,
   100% {
-    border-color: color-mix(in srgb, var(--accent) 22%, transparent);
-    box-shadow: 0 0 0 0 transparent;
+    opacity: 0;
   }
   16% {
-    border-color: color-mix(in srgb, var(--accent) 80%, transparent);
-    box-shadow: 0 0 20px -4px color-mix(in srgb, var(--accent) 55%, transparent);
+    opacity: 1;
   }
 }
 
+/* the core breathes: a stronger glow on a ::after fades in and out over the base one */
 .core-glow {
+  box-shadow: 0 0 18px -6px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.core-glow::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 34px -4px color-mix(in srgb, var(--accent) 70%, transparent);
+  pointer-events: none;
+  opacity: 0;
   animation: core-glow 4s ease-in-out infinite;
 }
 
 @keyframes core-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 18px -6px color-mix(in srgb, var(--accent) 45%, transparent);
-  }
   50% {
-    box-shadow: 0 0 34px -4px color-mix(in srgb, var(--accent) 70%, transparent);
+    opacity: 1;
   }
 }
 
@@ -285,15 +303,11 @@ body {
 }
 
 /* a mint light that glides around the card's border, forever (same colour the
-   border turns on hover). Uses a rotating conic gradient clipped to a 1px ring. */
-@property --border-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-.card-glow-border::before {
-  content: "";
+   border turns on hover). Markup (ui/GlassCard): <span class="card-glow-border"><span /></span>.
+   The outer span is a 1.5px ring (mask); the inner square holds a static conic gradient
+   and only ROTATES, so the GPU runs it with no repaint per frame. (Animating the
+   gradient angle itself repainted every card on every frame: that was the scroll lag.) */
+.card-glow-border {
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -301,14 +315,8 @@ body {
   pointer-events: none;
   /* stay above edge-to-edge content such as project screenshots */
   z-index: 20;
-  background: conic-gradient(
-    from var(--border-angle),
-    transparent 0deg,
-    transparent 185deg,
-    color-mix(in srgb, var(--accent) 40%, transparent) 265deg,
-    var(--accent) 335deg,
-    transparent 360deg
-  );
+  overflow: hidden;
+  container-type: size;
   -webkit-mask:
     linear-gradient(black 0 0) content-box,
     linear-gradient(black 0 0);
@@ -316,15 +324,45 @@ body {
   mask:
     linear-gradient(black 0 0) content-box exclude,
     linear-gradient(black 0 0);
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 70%, transparent));
+}
+
+.card-glow-border > span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* a square bigger than the card's diagonal, so the corners are always covered */
+  width: 145cqmax;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    transparent 0deg,
+    transparent 185deg,
+    color-mix(in srgb, var(--accent) 40%, transparent) 265deg,
+    var(--accent) 335deg,
+    transparent 360deg
+  );
+  will-change: rotate;
   animation: border-spin 7s linear infinite;
   animation-delay: var(--delay, 0s);
 }
 
 @keyframes border-spin {
   to {
-    --border-angle: 360deg;
+    rotate: 360deg;
   }
+}
+
+/* soft round glow behind a portrait or graphic. A radial gradient instead of a huge
+   blur() filter: same look, but nothing to re-blur while it floats or the page
+   scrolls. --glow = strength at the centre. */
+.soft-glow {
+  border-radius: 9999px;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--accent-deep) var(--glow, 45%), transparent) 0%,
+    color-mix(in srgb, var(--accent-deep) calc(var(--glow, 45%) * 0.45), transparent) 55%,
+    transparent 100%
+  );
 }
 
 /* ---------- Pointer spotlight (project page feature tiles) ---------- */
@@ -450,18 +488,19 @@ html.page-transitioning body {
     animation: none;
   }
   .animate-fade-up,
-  .animate-float-glow,
-  .node-card,
-  .core-glow {
+  .animate-float-glow {
     animation: none;
     opacity: 1;
+  }
+  .node-card::after,
+  .core-glow::after {
+    animation: none;
   }
   .signal-line {
     animation: none;
     display: none;
   }
-  .card-glow-border::before {
-    animation: none;
+  .card-glow-border {
     display: none;
   }
   html {

@@ -9,7 +9,7 @@ export default function HeroPortrait() {
       {/* soft mint glow behind the head */}
       <div
         aria-hidden
-        className="animate-float-glow absolute left-1/2 top-[8%] size-[75%] -translate-x-1/2 rounded-full bg-accent-deep/50 blur-[110px]"
+        className="soft-glow animate-float-glow absolute left-1/2 top-[-4%] size-[100%] -translate-x-1/2 [--glow:50%]"
       />
 
       {/* outlined </> mark */}
