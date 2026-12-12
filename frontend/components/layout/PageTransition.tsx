@@ -2,6 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import type Lenis from "lenis";
+import { useLenis } from "lenis/react";
 
 /** must match the .page-leave duration in globals.css */
 const LEAVE_MS = 350;
@@ -18,6 +20,12 @@ function clear(el: HTMLElement) {
   el.classList.remove("page-leave", "page-enter");
   el.style.transformOrigin = "";
   document.documentElement.classList.remove("page-transitioning");
+}
+
+/** stop any smooth-scroll glide where it is and let the wheel move the page again */
+function releaseScroll(lenis: Lenis | undefined) {
+  lenis?.reset();
+  lenis?.unlock();
 }
 
 /** The link's destination if this click is a normal in-app navigation to another page. */
@@ -49,6 +57,13 @@ export default function PageTransition() {
   const lastPath = useRef(pathname);
   const timer = useRef<number | undefined>(undefined);
 
+  // smooth scroll (layout/SmoothScroll): no glide may drag the page while it switches
+  const lenis = useLenis();
+  const lenisRef = useRef(lenis);
+  useEffect(() => {
+    lenisRef.current = lenis;
+  }, [lenis]);
+
   // leave: hold the navigation until the old page has faded out
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -60,15 +75,22 @@ export default function PageTransition() {
       // stops <Link> from navigating immediately; its own onClick handlers still run
       event.preventDefault();
       window.clearTimeout(timer.current);
+      // freeze the scroll: the leave animation is centred on what is on screen now
+      lenisRef.current?.reset();
+      lenisRef.current?.lock();
       clear(main);
       centreOnViewport(main);
       document.documentElement.classList.add("page-transitioning");
       main.classList.add("page-leave");
 
       timer.current = window.setTimeout(() => {
+        lenisRef.current?.reset();
         router.push(href);
-        // safety net: never leave the page invisible if navigation stalls
-        timer.current = window.setTimeout(() => clear(main), 4000);
+        // safety net: never leave the page invisible (or the scroll locked) if navigation stalls
+        timer.current = window.setTimeout(() => {
+          clear(main);
+          releaseScroll(lenisRef.current);
+        }, 4000);
       }, LEAVE_MS);
     };
 
@@ -80,6 +102,7 @@ export default function PageTransition() {
   useLayoutEffect(() => {
     if (lastPath.current === pathname) return;
     lastPath.current = pathname;
+    releaseScroll(lenisRef.current);
 
     const main = document.querySelector("main");
     if (!main || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
