@@ -1,25 +1,39 @@
 "use client";
 
 import { useState } from "react";
-import { projectCategories, projects, type ProjectCategory } from "@/data/projects";
-import ProjectCard from "./ProjectCard";
+import type { ProjectCategory } from "@/data/projects";
 
 type Filter = "All" | ProjectCategory;
 
-const filters: Filter[] = ["All", ...projectCategories];
+export type ExplorerItem = {
+  slug: string;
+  category: ProjectCategory;
+  /** the project's card, rendered on the server */
+  card: React.ReactNode;
+};
 
-/** All projects with category filter chips. */
-export default function ProjectsExplorer() {
+type ProjectsExplorerProps = {
+  items: ExplorerItem[];
+  categories: readonly ProjectCategory[];
+};
+
+/**
+ * All projects with category filter chips. The cards come ready-made from the server
+ * (ProjectsList), so the project data itself never ships to the browser: this only
+ * knows each card's category.
+ */
+export default function ProjectsExplorer({ items, categories }: ProjectsExplorerProps) {
   const [filter, setFilter] = useState<Filter>("All");
   // cards only animate after the visitor has used the filter, not on first load
   const [hasFiltered, setHasFiltered] = useState(false);
-  const visible = filter === "All" ? projects : projects.filter((p) => p.category === filter);
+  const filters: Filter[] = ["All", ...categories];
+  const visible = filter === "All" ? items : items.filter((item) => item.category === filter);
 
   return (
     <div className="flex w-full flex-col items-center gap-10">
       <div role="group" aria-label="Filter projects" className="flex flex-wrap justify-center gap-2">
         {filters.map((f) => {
-          const count = f === "All" ? projects.length : projects.filter((p) => p.category === f).length;
+          const count = f === "All" ? items.length : items.filter((item) => item.category === f).length;
           const active = filter === f;
           return (
             <button
@@ -44,14 +58,14 @@ export default function ProjectsExplorer() {
       </div>
 
       <div className="grid w-full gap-6 md:grid-cols-2 lg:gap-8">
-        {visible.map((project, i) => (
+        {visible.map((item, i) => (
           // the filter is part of the key so every card re-enters on each change
           <div
-            key={`${filter}-${project.slug}`}
+            key={`${filter}-${item.slug}`}
             className={`grid ${hasFiltered ? "animate-card-in" : ""}`}
             style={{ "--delay": `${i * 0.1}s` } as React.CSSProperties}
           >
-            <ProjectCard project={project} glowDelay={`-${i * 2.3}s`} />
+            {item.card}
           </div>
         ))}
       </div>

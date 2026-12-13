@@ -72,7 +72,7 @@ export default function StoryPortrait() {
           style={{ animationDelay: delay }}
         >
           <span className="tool-tile tool-tile-accent flex size-9 items-center justify-center rounded-[28%] sm:size-10">
-            <Icon className="size-4 text-accent" />
+            <Icon aria-hidden className="size-4 text-accent" />
           </span>
           <span className="flex flex-col leading-tight">
             <span className="text-[13px] text-muted">{label}</span>

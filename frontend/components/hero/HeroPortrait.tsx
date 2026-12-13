@@ -20,7 +20,8 @@ export default function HeroPortrait() {
         alt={`Portrait of ${site.name}`}
         width={1305}
         height={1205}
-        priority
+        loading="eager"
+        fetchPriority="high"
         sizes="(min-width: 1024px) 720px, 90vw"
         className="relative z-10 h-auto w-full max-w-[600px] lg:-mr-12 lg:w-[112%] lg:max-w-none [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
       />

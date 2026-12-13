@@ -145,6 +145,19 @@ body {
   animation-delay: var(--delay, 0s);
 }
 
+/* entrance for the page's LCP image (hero portrait): it only rises into place and is
+   visible from the first paint, so the browser can count it as painted right away */
+@keyframes rise {
+  from {
+    translate: 0 24px;
+  }
+}
+
+.animate-rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--delay, 0s);
+}
+
 /* slow floating motion for the portrait glow */
 @keyframes float-glow {
   0%,
@@ -164,26 +177,40 @@ body {
 
 /* ---------- Tech orbit (About section) ---------- */
 
-/* glowing signal travelling along a line from the core into a skill card.
-   Colour comes from the parent's text colour. */
-.signal-line {
-  stroke: currentColor;
-  /* repeating dashes (8 long, period 50 of pathLength 100) flowing forever: every
-     line always carries signals from the core to its card, with no idle gap.
-     Widen the gap (2nd number + the offset below + node-glow peak) to thin them out. */
-  stroke-dasharray: 8 42;
-  stroke-dashoffset: 0;
-  filter: drop-shadow(0 0 3px currentColor);
-  animation: signal-flow 3.2s linear infinite;
-  animation-delay: var(--delay, 0s);
+/* glowing pulses travelling along the lines from the core into the skill cards
+   (about/SignalPulses). A strip lies on each straight piece of a line and clips its
+   pulse; the pulse only moves with `translate`, so the GPU runs it (the old SVG
+   stroke-dashoffset version repainted every frame). Colour = parent's text colour. */
+.signal-strip {
+  position: absolute;
+  height: 10px;
+  translate: 0 -50%;
+  transform-origin: 0 50%;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-@keyframes signal-flow {
+.signal-dash {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 9999px;
+  background: currentColor;
+  box-shadow: 0 0 4px currentColor;
+  animation-name: signal-travel;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* --from / --to: where the pulse enters and leaves this piece (set per pulse) */
+@keyframes signal-travel {
   from {
-    stroke-dashoffset: 0;
+    translate: var(--from) 0;
   }
   to {
-    stroke-dashoffset: -50;
+    translate: var(--to) 0;
   }
 }
 
@@ -222,7 +249,7 @@ body {
   box-shadow: 0 0 20px -4px color-mix(in srgb, var(--accent) 55%, transparent);
   pointer-events: none;
   opacity: 0;
-  /* same period as .signal-line; the glow peaks when a dash reaches the card (16%) */
+  /* half a pulse trip (SIGNAL_GAP in about/orbitNodes.ts); a pulse arrives at the peak (16%) */
   animation: node-glow 3.2s ease-in-out infinite;
   animation-delay: var(--delay, 0s);
 }
@@ -341,7 +368,6 @@ body {
     var(--accent) 335deg,
     transparent 360deg
   );
-  will-change: rotate;
   animation: border-spin 7s linear infinite;
   animation-delay: var(--delay, 0s);
 }
@@ -488,6 +514,7 @@ html.page-transitioning body {
     animation: none;
   }
   .animate-fade-up,
+  .animate-rise,
   .animate-float-glow {
     animation: none;
     opacity: 1;
@@ -496,7 +523,7 @@ html.page-transitioning body {
   .core-glow::after {
     animation: none;
   }
-  .signal-line {
+  .signal-dash {
     animation: none;
     display: none;
   }

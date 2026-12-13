@@ -1,6 +1,7 @@
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import HeroBackdrop from "@/components/ui/HeroBackdrop";
+import { site } from "@/data/site";
 import AvailabilityBadge from "./AvailabilityBadge";
 import HeroHeadline from "./HeroHeadline";
 import HeroPortrait from "./HeroPortrait";
@@ -37,7 +38,7 @@ export default function Hero() {
             style={{ "--delay": "0.35s" } as React.CSSProperties}
           >
             <Button href="/projects">View Projects</Button>
-            <Button href="/resume/arfan-ahmed-resume.pdf" variant="ghost" arrow={false} download>
+            <Button href={site.resume} variant="ghost" arrow={false} download>
               Download CV
             </Button>
           </div>
@@ -47,7 +48,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="animate-fade-up" style={{ "--delay": "0.3s" } as React.CSSProperties}>
+        {/* the portrait is the LCP image: it only rises, never starts invisible */}
+        <div className="animate-rise" style={{ "--delay": "0.3s" } as React.CSSProperties}>
           <HeroPortrait />
         </div>
       </Container>

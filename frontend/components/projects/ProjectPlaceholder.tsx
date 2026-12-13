@@ -26,7 +26,7 @@ export default function ProjectPlaceholder({ Icon }: { Icon: IconType }) {
       <div className="relative flex flex-[1.4] flex-col items-center justify-center gap-4 bg-[radial-gradient(circle_at_50%_35%,color-mix(in_srgb,var(--accent-deep)_60%,transparent),transparent_75%)]">
         <div className="bg-dot-grid absolute inset-0 opacity-60" />
         <div className="tool-tile tool-tile-accent relative flex size-16 items-center justify-center rounded-[22%]">
-          <Icon className="size-7 text-accent drop-shadow-[0_0_8px_var(--accent)]" />
+          <Icon aria-hidden className="size-7 text-accent drop-shadow-[0_0_8px_var(--accent)]" />
         </div>
         <span className="relative block h-4 w-1/2 rounded-full bg-foreground/20" />
         <span className={`${line} relative w-1/3`} />
