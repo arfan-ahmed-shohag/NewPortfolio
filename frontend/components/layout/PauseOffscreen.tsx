@@ -15,7 +15,10 @@ const ROOT_MARGIN = "120px 0px";
 /** a bit longer than ScrollEffects' SETTLE_MS (500) */
 const SETTLE_MS = 700;
 
-const isEndless = (animation: Animation) =>
+/** how long the page must be still before paused on-screen animations run again */
+const RESUME_MS = 150;
+
+const isEndless =(animation: Animation) =>
   animation.effect?.getComputedTiming().iterations === Infinity;
 
 /** reveal animations (layout/ScrollEffects) still waiting or running on the element's ancestors */
@@ -44,27 +47,53 @@ export default function PauseOffscreen() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const visible = new WeakSet<Element>();
+    const visible = new Set<Element>();
+    const endless = (target: Element) => target.getAnimations({ subtree: true }).filter(isEndless);
+
+    // While Lenis scrolls the page (.lenis-scrolling on <html>) the on-screen ones are
+    // paused too. Lenis moves the page from JS on every frame and each move makes the
+    // browser restyle first: every running decorative animation (orbit pulses, border
+    // lights, pings) added to that work on every frame and caused the dropped frames.
+    // Nobody watches a border light while flicking the page, so they wait for it to stop.
+    let scrolling = false;
+    let resumeTimer = 0;
+    const playVisible = () =>
+      visible.forEach((target) => {
+        if (!pendingReveals(target).length) endless(target).forEach((animation) => animation.play());
+      });
+    const html = document.documentElement;
+    const scrollWatch = new MutationObserver(() => {
+      const now = html.classList.contains("lenis-scrolling");
+      if (now === scrolling) return;
+      scrolling = now;
+      window.clearTimeout(resumeTimer);
+      if (now) visible.forEach((target) => endless(target).forEach((animation) => animation.pause()));
+      // a short wait, so the gaps between mouse-wheel notches do not restart them
+      else resumeTimer = window.setTimeout(playVisible, RESUME_MS);
+    });
+    scrollWatch.observe(html, { attributes: true, attributeFilter: ["class"] });
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach(async ({ target, isIntersecting }) => {
-          const endless = () => target.getAnimations({ subtree: true }).filter(isEndless);
           if (!isIntersecting) {
             visible.delete(target);
-            endless().forEach((animation) => animation.pause());
+            endless(target).forEach((animation) => animation.pause());
             return;
           }
 
           visible.add(target);
           const reveals = pendingReveals(target);
-          if (reveals.length) {
+          if (reveals.length || scrolling) {
             // stay still until the card is visible, then restart (a fresh start is
-            // what lets the browser move it to the GPU)
-            endless().forEach((animation) => animation.pause());
+            // what lets the browser move it to the GPU); during a scroll, the scroll's
+            // end restarts it
+            endless(target).forEach((animation) => animation.pause());
             await Promise.all(reveals);
           }
-          if (visible.has(target)) endless().forEach((animation) => animation.play());
+          if (visible.has(target) && !scrolling) {
+            endless(target).forEach((animation) => animation.play());
+          }
         });
       },
       { rootMargin: ROOT_MARGIN },
@@ -92,6 +121,8 @@ export default function PauseOffscreen() {
     mutations.observe(document.body, { childList: true, subtree: true });
 
     return () => {
+      scrollWatch.disconnect();
+      window.clearTimeout(resumeTimer);
       mutations.disconnect();
       observer.disconnect();
       timers.forEach((timer) => window.clearTimeout(timer));
