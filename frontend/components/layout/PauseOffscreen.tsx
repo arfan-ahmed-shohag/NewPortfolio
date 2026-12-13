@@ -2,8 +2,12 @@
 
 import { useEffect } from "react";
 
-/** elements whose never-ending animations (and their children's) only run on screen */
-const SELECTOR = ".pause-offscreen";
+/**
+ * elements whose never-ending animations (and their children's) only run on screen.
+ * Even GPU animations make Chrome restyle the element on every frame, so the small
+ * pulsing dots and floating glows are included too (they ran forever off screen).
+ */
+const SELECTOR = ".pause-offscreen, .animate-ping, .animate-float-glow";
 
 /** a little before an element scrolls in, so its motion is already running */
 const ROOT_MARGIN = "120px 0px";
@@ -29,8 +33,8 @@ function pendingReveals(el: Element) {
 }
 
 /**
- * Pauses the endless decorative animations (card border light, tech orbit) while they
- * are off screen, so they cost nothing then. When one scrolls in, it waits for the
+ * Pauses the endless decorative animations (card border light, tech orbit, pulsing dots,
+ * floating glows) while they are off screen, so they cost nothing then. When one scrolls in, it waits for the
  * element's scroll reveal to finish before it plays again: started inside an invisible
  * (opacity 0) card, Chrome cannot hand the animation to the GPU and runs it on the
  * main thread every frame, which made scrolling lag. Uses the Web Animations API only,

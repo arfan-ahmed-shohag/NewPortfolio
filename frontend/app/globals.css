@@ -399,13 +399,13 @@ body {
   overflow: hidden;
 }
 
-.shot-window > img {
+.shot-window img {
   transition: translate 2s cubic-bezier(0.45, 0, 0.25, 1);
 }
 
 /* the large window reacts to itself, a card's window to the whole card (.shot-card) */
-.shot-window:not(.shot-card):is(:hover, :focus-visible) > img,
-.group:is(:hover, :focus-within) .shot-card > img {
+.shot-window:not(.shot-card):is(:hover, :focus-visible) img,
+.group:is(:hover, :focus-within) .shot-card img {
   translate: 0 min(0px, 100cqh - 100%);
   transition: translate var(--shot-time, 12s) linear;
 }
@@ -418,13 +418,13 @@ body {
     scrollbar-width: thin;
   }
 
-  .shot-window:not(.shot-card) > img {
+  .shot-window:not(.shot-card) img {
     translate: none !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shot-card > img {
+  .shot-card img {
     translate: none !important;
   }
 }

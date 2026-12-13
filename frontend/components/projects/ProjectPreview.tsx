@@ -1,11 +1,39 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import type { Project } from "@/data/projects";
+import { cloudinaryTopCrop } from "@/lib/cloudinary";
 import { categoryIcon } from "./categoryIcon";
 import ProjectPlaceholder from "./ProjectPlaceholder";
 import ShotWindow from "./ShotWindow";
 
 /** pixels per second */
 const CARD_SPEED = 160;
+
+const SIZES = "(min-width: 768px) 50vw, 100vw";
+const IMAGE_CLASS = "h-auto min-h-full w-full object-cover object-top";
+
+/**
+ * Mouse devices get the full-page screenshot (it scrolls on hover); touch devices only
+ * the top of it, cropped to the card's 5:4 window, which is all they ever show.
+ */
+function Screenshot({ src, alt }: { src: string; alt: string }) {
+  const top = cloudinaryTopCrop(src, "5:4", 1000);
+  if (!top) {
+    return <Image src={src} alt={alt} width={1440} height={2400} sizes={SIZES} className={IMAGE_CLASS} />;
+  }
+
+  const {
+    props: { srcSet: full },
+  } = getImageProps({ src, alt, width: 1440, height: 2400, sizes: SIZES });
+  const { props } = getImageProps({ src: top, alt, width: 1000, height: 800, sizes: SIZES });
+
+  return (
+    <picture>
+      <source media="(hover: hover) and (pointer: fine)" srcSet={full} sizes={SIZES} />
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- built by getImageProps (art direction), alt is in props */}
+      <img {...props} className={IMAGE_CLASS} />
+    </picture>
+  );
+}
 
 type ProjectPreviewProps = {
   project: Pick<Project, "title" | "category" | "image">;
@@ -22,14 +50,7 @@ export default function ProjectPreview({ project, className = "" }: ProjectPrevi
     <div className={`relative aspect-[5/4] w-full overflow-hidden bg-background ${className}`}>
       {project.image ? (
         <ShotWindow speed={CARD_SPEED} className="shot-card absolute inset-0">
-          <Image
-            src={project.image}
-            alt={`${project.title} screenshot`}
-            width={1440}
-            height={2400}
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="h-auto min-h-full w-full object-cover object-top"
-          />
+          <Screenshot src={project.image} alt={`${project.title} screenshot`} />
         </ShotWindow>
       ) : (
         <ProjectPlaceholder Icon={categoryIcon[project.category]} />
