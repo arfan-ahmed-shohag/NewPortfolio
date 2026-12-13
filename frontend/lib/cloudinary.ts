@@ -10,3 +10,14 @@ export function cloudinaryTopCrop(url: string, aspect: string, width: number) {
   if (!url.startsWith("https://res.cloudinary.com/") || !url.includes(UPLOAD)) return null;
   return url.replace(UPLOAD, `${UPLOAD}c_fill,g_north,ar_${aspect},w_${width}/`);
 }
+
+/**
+ * The same Cloudinary image scaled down to at most `width` pixels wide (the height
+ * follows). Project screenshots are full pages up to 1920x10000: decoding one at full
+ * size for a ~640px card took ~50MB per card and made scrolling past them stutter.
+ * Returns null for images that are not on Cloudinary.
+ */
+export function cloudinaryScaled(url: string, width: number) {
+  if (!url.startsWith("https://res.cloudinary.com/") || !url.includes(UPLOAD)) return null;
+  return url.replace(UPLOAD, `${UPLOAD}c_limit,w_${width}/`);
+}

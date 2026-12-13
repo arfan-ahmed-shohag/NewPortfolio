@@ -429,9 +429,12 @@ body {
   transition: translate 2s cubic-bezier(0.45, 0, 0.25, 1);
 }
 
-/* the large window reacts to itself, a card's window to the whole card (.shot-card) */
+/* the large window reacts to itself, a card's window to the whole card (.shot-card).
+   A card does not start (or keep) its glide while Lenis is scrolling the page
+   (.lenis-scrolling on <html>): otherwise every card the resting cursor slid over began
+   gliding mid-scroll (new layer + re-raster of the tall screenshot = dropped frames) */
 .shot-window:not(.shot-card):is(:hover, :focus-visible) img,
-.group:is(:hover, :focus-within) .shot-card img {
+html:not(.lenis-scrolling) .group:is(:hover, :focus-within) .shot-card img {
   translate: 0 min(0px, 100cqh - 100%);
   transition: translate var(--shot-time, 12s) linear;
 }
