@@ -18,11 +18,14 @@ export default function ToolTile({
 }: ToolTileProps) {
   return (
     <div
+      role="img"
+      aria-label={label}
       title={label}
       style={style}
       className={`tool-tile ${accent ? "tool-tile-accent" : ""} flex aspect-square items-center justify-center rounded-[22%] ${className}`}
     >
       <Icon
+        aria-hidden
         className={`size-[44%] ${
           accent
             ? "text-accent drop-shadow-[0_0_8px_var(--accent)]"

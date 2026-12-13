@@ -51,7 +51,7 @@ export default function Footer() {
                   aria-label={label}
                   className="flex size-10 items-center justify-center rounded-lg border border-border bg-surface/50 text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent"
                 >
-                  <Icon className="size-4" />
+                  <Icon aria-hidden className="size-4" />
                 </a>
               </li>
             ))}
@@ -81,7 +81,7 @@ export default function Footer() {
           <ul className="flex flex-col gap-3 text-[15px]">
             {contactItems.map(({ Icon, label, ...rest }) => (
               <li key={label} className="flex items-center gap-3 text-muted">
-                <Icon className="size-3.5 shrink-0 text-accent" />
+                <Icon aria-hidden className="size-3.5 shrink-0 text-accent" />
                 {"href" in rest ? (
                   <a href={rest.href} className="transition-colors hover:text-accent">
                     {label}

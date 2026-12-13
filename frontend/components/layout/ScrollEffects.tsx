@@ -73,10 +73,15 @@ export default function ScrollEffects() {
     const prepare = () => {
       const main = document.querySelector("main");
       if (!main) return;
-      findTargets(main).forEach((el) => {
+      // read every position first, then start the animations: mixing the two made the
+      // browser redo style and layout once per element (a long task on phones)
+      const fold = window.innerHeight * 0.92;
+      const below = findTargets(main).filter((el) => {
         // skip hidden routes and whatever is already on screen (no flashing)
-        if (el.getClientRects().length === 0) return;
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+        const rect = el.getBoundingClientRect();
+        return (rect.width > 0 || rect.height > 0) && rect.top >= fold;
+      });
+      below.forEach((el) => {
         const animation = el.animate(ENTRANCE, {
           duration: DURATION_MS,
           easing: EASING,

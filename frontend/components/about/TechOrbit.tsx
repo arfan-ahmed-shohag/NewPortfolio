@@ -1,5 +1,6 @@
 import { FaCode } from "react-icons/fa6";
 import { connectorPath, orbitNodes } from "./orbitNodes";
+import SignalPulses, { NODE_STAGGER } from "./SignalPulses";
 
 /**
  * Stacked discs, listed outer -> inner (also the paint order: the outermost is laid
@@ -17,14 +18,14 @@ const layers = [
  * Skills graphic: stacked, layered discs (each one sits on top of the previous),
  * a "</>" core and skill cards joined by right-angled lines. Glowing pulses travel
  * from the core into every card. The background discs are static (no ring animation).
- * Pure CSS + SVG (see .orbit-layer / .signal-line / .node-card in globals.css).
+ * Pure CSS + SVG (see .orbit-layer / .signal-dash / .node-card in globals.css).
  */
 export default function TechOrbit() {
   return (
     <div
       role="img"
       aria-label="Skills: React, Next.js, Node.js, Express, PostgreSQL and WordPress"
-      className="pause-offscreen relative mx-auto aspect-square w-full max-w-[540px]"
+      className="pause-offscreen @container relative mx-auto aspect-square w-full max-w-[540px]"
     >
       {/* soft glow behind everything */}
       <div
@@ -54,36 +55,25 @@ export default function TechOrbit() {
         fill="none"
         className="absolute inset-0 size-full"
       >
-        {/* connectors: faint base line + travelling signal */}
-        {orbitNodes.map((node, i) => {
-          const d = connectorPath(node);
-          return (
-            <g key={node.id} className="text-accent">
-              <path
-                d={d}
-                strokeOpacity={0.3}
-                stroke="currentColor"
-                strokeWidth="1"
-                vectorEffect="non-scaling-stroke"
-              />
-              <path
-                d={d}
-                className="signal-line"
-                pathLength={100}
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                vectorEffect="non-scaling-stroke"
-                style={{ "--delay": `-${i * 0.7}s` } as React.CSSProperties}
-              />
-            </g>
-          );
-        })}
+        {/* connectors (faint lines); the travelling pulses are <SignalPulses /> */}
+        {orbitNodes.map((node) => (
+          <path
+            key={node.id}
+            d={connectorPath(node)}
+            className="text-accent"
+            strokeOpacity={0.3}
+            stroke="currentColor"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
       </svg>
+
+      <SignalPulses />
 
       {/* core */}
       <div className="core-glow absolute left-1/2 top-1/2 flex aspect-square w-[18%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl border border-accent/40 bg-surface">
-        <FaCode className="size-[46%] text-accent" />
+        <FaCode aria-hidden className="size-[46%] text-accent" />
       </div>
 
       {/* skill cards */}
@@ -93,10 +83,10 @@ export default function TechOrbit() {
           title={label}
           className="node-card absolute flex aspect-square w-[15%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-surface"
           style={
-            { left: `${x}%`, top: `${y}%`, "--delay": `-${i * 0.7}s` } as React.CSSProperties
+            { left: `${x}%`, top: `${y}%`, "--delay": `-${i * NODE_STAGGER}s` } as React.CSSProperties
           }
         >
-          <Icon className="size-[48%] text-foreground" />
+          <Icon aria-hidden className="size-[48%] text-foreground" />
         </div>
       ))}
     </div>

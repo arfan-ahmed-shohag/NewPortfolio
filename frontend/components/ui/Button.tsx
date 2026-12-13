@@ -39,19 +39,39 @@ export default function Button({
   children,
   ...props
 }: ButtonProps) {
+  const href = typeof props.href === "string" ? props.href : null;
   // links to other sites (e.g. WhatsApp) open in a new tab
-  const external = typeof props.href === "string" && props.href.startsWith("http");
+  const external = href?.startsWith("http") ?? false;
+  const classes = `${buttonClasses(variant, size)} ${className}`;
+  const content = (
+    <>
+      {children}
+      {arrow && (
+        <FaArrowRight
+          aria-hidden
+          className="size-3 transition-transform duration-300 group-hover:translate-x-1"
+        />
+      )}
+    </>
+  );
+
+  // files (e.g. the CV) are plain links: <Link> would prefetch them as pages (a 404
+  // in the console when the file is missing)
+  if (href && /\.[a-z0-9]+$/i.test(href)) {
+    return (
+      <a href={href} download={props.download} className={classes}>
+        {content}
+      </a>
+    );
+  }
 
   return (
     <Link
-      className={`${buttonClasses(variant, size)} ${className}`}
+      className={classes}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...props}
     >
-      {children}
-      {arrow && (
-        <FaArrowRight className="size-3 transition-transform duration-300 group-hover:translate-x-1" />
-      )}
+      {content}
     </Link>
   );
 }

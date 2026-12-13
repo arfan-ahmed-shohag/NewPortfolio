@@ -1,6 +1,8 @@
 import Em from "@/components/ui/Em";
 import Container from "@/components/ui/Container";
 import SectionBadge from "@/components/ui/SectionBadge";
+import { projectCategories, projects } from "@/data/projects";
+import ProjectCard from "./ProjectCard";
 import ProjectsExplorer from "./ProjectsExplorer";
 
 /** /projects#all-projects: section heading followed by the filterable project grid. */
@@ -19,7 +21,14 @@ export default function ProjectsList() {
           </p>
         </div>
 
-        <ProjectsExplorer />
+        <ProjectsExplorer
+          categories={projectCategories}
+          items={projects.map((project, i) => ({
+            slug: project.slug,
+            category: project.category,
+            card: <ProjectCard project={project} glowDelay={`-${i * 2.3}s`} />,
+          }))}
+        />
       </Container>
     </section>
   );

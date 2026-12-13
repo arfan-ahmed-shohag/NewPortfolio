@@ -69,7 +69,7 @@ export default function ContactInfo() {
                 aria-label={label}
                 className="flex size-10 items-center justify-center rounded-lg border border-border bg-surface/50 text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent"
               >
-                <Icon className="size-4" />
+                <Icon aria-hidden className="size-4" />
               </a>
             </li>
           ))}
