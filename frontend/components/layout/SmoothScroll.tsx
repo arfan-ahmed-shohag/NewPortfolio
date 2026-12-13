@@ -25,9 +25,17 @@ const options: LenisOptions = {
   anchors: true,
   // a link click stops the glide so it cannot drag the next page
   stopInertiaOnNavigate: true,
-  // screenshot windows that are scrolled by hand keep their own scrolling
-  prevent: (node) => node.classList.contains("shot-window"),
+  // only a screenshot window that really scrolls by hand keeps its own wheel. Card
+  // screenshots only glide on hover: skipping them let the browser jump the page
+  // natively while Lenis glided it everywhere else (the jerk over project cards)
+  prevent: (node) => node.classList.contains("shot-window") && canScrollByHand(node),
 };
+
+function canScrollByHand(node: HTMLElement) {
+  if (node.scrollHeight <= node.clientHeight) return false;
+  const { overflowY } = getComputedStyle(node);
+  return overflowY === "auto" || overflowY === "scroll";
+}
 
 /** run when the browser has nothing else to do (Safari < 18 has no requestIdleCallback) */
 function whenIdle(task: () => void) {
