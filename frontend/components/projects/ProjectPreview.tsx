@@ -1,6 +1,6 @@
 import Image, { getImageProps } from "next/image";
 import type { Project } from "@/data/projects";
-import { cloudinaryTopCrop } from "@/lib/cloudinary";
+import { cloudinaryScaled, cloudinaryTopCrop } from "@/lib/cloudinary";
 import { categoryIcon } from "./categoryIcon";
 import ProjectPlaceholder from "./ProjectPlaceholder";
 import ShotWindow from "./ShotWindow";
@@ -8,12 +8,16 @@ import ShotWindow from "./ShotWindow";
 /** pixels per second */
 const CARD_SPEED = 160;
 
-const SIZES = "(min-width: 768px) 50vw, 100vw";
+/** a card is at most ~640px wide (two columns in the 1440px container) */
+const SIZES = "(min-width: 1440px) 640px, (min-width: 768px) 50vw, 100vw";
+/** widths of the full-page screenshot: never more than a card needs on a 1.5x screen */
+const FULL_WIDTHS = [640, 960];
 const IMAGE_CLASS = "h-auto min-h-full w-full object-cover object-top";
 
 /**
- * Mouse devices get the full-page screenshot (it scrolls on hover); touch devices only
- * the top of it, cropped to the card's 5:4 window, which is all they ever show.
+ * Mouse devices get the full-page screenshot (it scrolls on hover), scaled down to the
+ * card's size; touch devices only the top of it, cropped to the card's 5:4 window, which
+ * is all they ever show.
  */
 function Screenshot({ src, alt }: { src: string; alt: string }) {
   const top = cloudinaryTopCrop(src, "5:4", 1000);
@@ -21,9 +25,7 @@ function Screenshot({ src, alt }: { src: string; alt: string }) {
     return <Image src={src} alt={alt} width={1440} height={2400} sizes={SIZES} className={IMAGE_CLASS} />;
   }
 
-  const {
-    props: { srcSet: full },
-  } = getImageProps({ src, alt, width: 1440, height: 2400, sizes: SIZES });
+  const full = FULL_WIDTHS.map((w) => `${cloudinaryScaled(src, w)} ${w}w`).join(", ");
   const { props } = getImageProps({ src: top, alt, width: 1000, height: 800, sizes: SIZES });
 
   return (
