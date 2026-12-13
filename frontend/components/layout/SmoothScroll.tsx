@@ -20,7 +20,8 @@ const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 const options: LenisOptions = {
   autoRaf: true,
   // higher = snappier, lower = floatier
-  lerp: 0.1,
+  // a touch silkier than the default 0.1: each notch glides a little longer
+  lerp: 0.085,
   // in-page #links glide too (they respect scroll-margin-top, e.g. scroll-mt-20)
   anchors: true,
   // a link click stops the glide so it cannot drag the next page
