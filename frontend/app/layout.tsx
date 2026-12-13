@@ -4,6 +4,7 @@ import { Space_Grotesk, Instrument_Serif } from "next/font/google";
 import Footer from "@/components/footer/Footer";
 import Navbar from "@/components/layout/Navbar";
 import PageTransition from "@/components/layout/PageTransition";
+import PauseOffscreen from "@/components/layout/PauseOffscreen";
 import ScrollEffects from "@/components/layout/ScrollEffects";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import SocialRail from "@/components/layout/SocialRail";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <PauseOffscreen />
         <Suspense fallback={null}>
           <PageTransition />
           <ScrollEffects />
