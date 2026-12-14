@@ -49,8 +49,13 @@ export default function EditCategory({
       }}
     >
       {message && <Notice tone="danger">{message}</Notice>}
-      <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_110px]">
-        <Field label="Name" htmlFor={`${id}-name`} error={errors.name}>
+      <div className="grid gap-4 grid-cols-[minmax(0,1fr)_96px]">
+        <Field
+          label="Name"
+          htmlFor={`${id}-name`}
+          error={errors.name}
+          className="col-span-2"
+        >
           <input {...control("name")} maxLength={60} autoFocus />
         </Field>
         <Field label="Slug" htmlFor={`${id}-slug`} error={errors.slug}>

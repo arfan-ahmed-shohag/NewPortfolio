@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { getToken } from "./session";
-import type { User } from "./types";
+import type { CategoryWithCount, User } from "./types";
 
 /** An answer other than 2xx, or no answer at all (status 503). */
 export class ApiError extends Error {
@@ -60,5 +60,8 @@ export async function query<T>(path: string) {
   }
 }
 
-/** The signed-in user; asked for once per page, however many parts need it. */
+// Asked for once per page, however many of its parts need them.
 export const getUser = cache(() => query<User>("/auth/me"));
+export const getCategories = cache(() =>
+  query<CategoryWithCount[]>("/admin/categories"),
+);

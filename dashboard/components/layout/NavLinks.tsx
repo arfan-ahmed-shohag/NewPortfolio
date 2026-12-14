@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FaFolderOpen, FaHouse, FaTags } from "react-icons/fa6";
+import { FaFolderOpen, FaHouse } from "react-icons/fa6";
 
 const links = [
   { href: "/", label: "Home", icon: FaHouse },
   { href: "/projects", label: "Projects", icon: FaFolderOpen },
-  { href: "/categories", label: "Categories", icon: FaTags },
 ];
 
 /** The links with the current page marked. The address is only known per request. */

@@ -1,6 +1,6 @@
-import { query } from "@/lib/api";
+import { getCategories, query } from "@/lib/api";
 import { readFilters, toQuery } from "@/lib/projectFilters";
-import type { CategoryWithCount, ProjectPage } from "@/lib/types";
+import type { ProjectPage } from "@/lib/types";
 import Pagination from "./Pagination";
 import ProjectFilterBar from "./ProjectFilterBar";
 import ProjectTable from "./ProjectTable";
@@ -14,7 +14,7 @@ export default async function ProjectList({
   const filterQuery = toQuery(filters);
   const [projects, categories] = await Promise.all([
     query<ProjectPage>(`/admin/projects?${filterQuery}`),
-    query<CategoryWithCount[]>("/admin/categories"),
+    getCategories(),
   ]);
   const { items, total, page, pageSize } = projects;
 

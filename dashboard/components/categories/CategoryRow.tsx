@@ -26,7 +26,7 @@ export default function CategoryRow({
   }
 
   return (
-    <li className="flex items-center gap-4 p-4">
+    <li className="flex items-center gap-2 py-3 pr-3 pl-4">
       <div className="min-w-0 flex-1">
         <p className="truncate font-medium">{name}</p>
         <p className="truncate text-sm text-muted">

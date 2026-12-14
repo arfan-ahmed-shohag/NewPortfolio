@@ -130,6 +130,30 @@ body {
   }
 }
 
+/* panel sliding in from the right (components/ui/Drawer) */
+.drawer[open] {
+  animation: drawer-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.drawer[open]::backdrop {
+  animation: backdrop-in 0.3s ease-out;
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer[open],
+  .drawer[open]::backdrop {
+    animation: none;
+  }
+}
+
 /* grey block standing in for content that is loading */
 @utility skeleton {
   border-radius: var(--radius-box);

@@ -1,6 +1,6 @@
 import { FaCircleCheck, FaFolderOpen, FaPenRuler, FaTags } from "react-icons/fa6";
-import { query } from "@/lib/api";
-import type { CategoryWithCount, ProjectPage } from "@/lib/types";
+import { getCategories, query } from "@/lib/api";
+import type { ProjectPage } from "@/lib/types";
 import DraftList from "./DraftList";
 import StatCard from "./StatCard";
 
@@ -9,7 +9,7 @@ export default async function Overview() {
   const [published, drafts, categories] = await Promise.all([
     query<ProjectPage>("/admin/projects?status=PUBLISHED&pageSize=1"),
     query<ProjectPage>("/admin/projects?status=DRAFT&pageSize=5"),
-    query<CategoryWithCount[]>("/admin/categories"),
+    getCategories(),
   ]);
   const all = categories.reduce((sum, { projectCount }) => sum + projectCount, 0);
 
@@ -38,7 +38,7 @@ export default async function Overview() {
           text="Only you can see these."
         />
         <StatCard
-          href="/categories"
+          href="/projects"
           icon={FaTags}
           value={categories.length}
           label="Categories"
