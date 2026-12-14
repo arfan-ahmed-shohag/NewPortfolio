@@ -119,12 +119,11 @@ body {
   background-size: 32px 32px;
 }
 
-/* glass card */
+/* glass card. Almost opaque instead of a backdrop blur, which the GPU has to redo on every
+   scroll frame. */
 .glass {
-  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 /* entrance animation */
@@ -333,7 +332,10 @@ body {
    border turns on hover). Markup (ui/GlassCard): <span class="card-glow-border"><span /></span>.
    The outer span is a 1.5px ring (mask); the inner square holds a static conic gradient
    and only ROTATES, so the GPU runs it with no repaint per frame. (Animating the
-   gradient angle itself repainted every card on every frame: that was the scroll lag.) */
+   gradient angle itself repainted every card on every frame: that was the scroll lag.)
+   Each ring still costs the GPU two large layers, so it only exists near the screen
+   (content-visibility) and fades out while the page scrolls (.page-scrolling on <html>,
+   set by layout/PauseOffscreen). */
 .card-glow-border {
   position: absolute;
   inset: 0;
@@ -344,6 +346,8 @@ body {
   z-index: 20;
   overflow: hidden;
   container-type: size;
+  content-visibility: auto;
+  transition: opacity 0.25s ease;
   -webkit-mask:
     linear-gradient(black 0 0) content-box,
     linear-gradient(black 0 0);
@@ -351,6 +355,15 @@ body {
   mask:
     linear-gradient(black 0 0) content-box exclude,
     linear-gradient(black 0 0);
+}
+
+.page-scrolling .card-glow-border {
+  opacity: 0;
+}
+
+/* pulsing dots are a layer each too */
+.page-scrolling .animate-ping {
+  visibility: hidden;
 }
 
 .card-glow-border > span {
@@ -430,13 +443,20 @@ body {
 }
 
 /* the large window reacts to itself, a card's window to the whole card (.shot-card).
-   A card does not start (or keep) its glide while Lenis is scrolling the page
-   (.lenis-scrolling on <html>): otherwise every card the resting cursor slid over began
+   A card does not start (or keep) its glide while the page is scrolling
+   (.page-scrolling on <html>): otherwise every card the resting cursor slid over began
    gliding mid-scroll (new layer + re-raster of the tall screenshot = dropped frames) */
 .shot-window:not(.shot-card):is(:hover, :focus-visible) img,
-html:not(.lenis-scrolling) .group:is(:hover, :focus-within) .shot-card img {
+html:not(.page-scrolling)
+  .group:is(:hover, :focus-within)
+  :is(.shot-card:not(.shot-lazy) img, .shot-ready .shot-full) {
   translate: 0 min(0px, 100cqh - 100%);
   transition: translate var(--shot-time, 12s) linear;
+}
+
+/* a card's whole page (projects/CardShot) lies over its top and shows once it is decoded */
+.shot-lazy:not(.shot-ready) .shot-full {
+  visibility: hidden;
 }
 
 /* no hover (touch) or reduced motion: the large window is scrolled by hand instead */
@@ -460,15 +480,16 @@ html:not(.lenis-scrolling) .group:is(:hover, :focus-within) .shot-card img {
 
 /* ---------- Page switch (components/layout/PageTransition.tsx) ---------- */
 
-/* the old page zooms in a touch while it blurs away */
+/* the old page zooms in a touch while it fades away. No blur() here or on the cards below:
+   blurring a whole page held the GPU up for half a second per page switch. */
 main.page-leave {
-  animation: page-leave 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: page-leave 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   pointer-events: none;
 }
 
-/* the new page sharpens and settles from slightly smaller */
+/* the new page fades in and settles from slightly smaller */
 main.page-enter {
-  animation: page-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* the zoom must never create a sideways scrollbar */
@@ -480,7 +501,6 @@ html.page-transitioning body {
 @keyframes page-leave {
   to {
     opacity: 0;
-    filter: blur(8px);
     scale: 1.07;
   }
 }
@@ -488,9 +508,16 @@ html.page-transitioning body {
 @keyframes page-enter {
   from {
     opacity: 0;
-    filter: blur(8px);
     scale: 0.94;
   }
+}
+
+/* a long list of project cards: those far from the screen are not laid out or painted, which
+   makes opening /projects and filtering it quicker. The size is a card's usual height, kept
+   until its real one is known. */
+.card-list article {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 812px;
 }
 
 /* project cards entering after the filter changes (staggered with --delay) */
@@ -503,12 +530,10 @@ html.page-transitioning body {
   from {
     opacity: 0;
     transform: translateY(32px) scale(0.95);
-    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
-    filter: blur(0);
   }
 }
 

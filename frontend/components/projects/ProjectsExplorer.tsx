@@ -54,7 +54,7 @@ export default function ProjectsExplorer({ items, categories }: ProjectsExplorer
         })}
       </div>
 
-      <div className="grid w-full gap-6 md:grid-cols-2 lg:gap-8">
+      <div className="card-list grid w-full gap-6 md:grid-cols-2 lg:gap-8">
         {visible.map((item, i) => (
           // the filter is part of the key so every card re-enters on each change
           <div

@@ -5,9 +5,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { getLenis } from "@/lib/smoothScroll";
 
 /** must match the .page-leave duration in globals.css */
-const LEAVE_MS = 350;
+const LEAVE_MS = 200;
 /** a bit longer than .page-enter, used to clean the class up */
-const ENTER_MS = 650;
+const ENTER_MS = 500;
 
 /** Zoom around the middle of what is on screen, however far the page is scrolled. */
 function centreOnViewport(el: HTMLElement) {
@@ -46,7 +46,7 @@ function internalDestination(event: MouseEvent) {
 }
 
 /**
- * Page switch animation: the current page zooms in slightly while it blurs out, then
+ * Page switch animation: the current page zooms in slightly while it fades out, then
  * the next page settles into place from a little smaller. Navbar and floating
  * buttons stay still because only <main> animates.
  */
