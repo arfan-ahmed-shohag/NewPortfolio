@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- favicon: Playfair Display Bold "A" (glyph outline, so it needs no web font) in white on a
+       black circle; enlarged and stroked so it stays readable at 16px. Static file, so colours are literal. Regenerate favicon.ico with it. -->
+  <circle cx="32" cy="32" r="32" fill="#000000"/>
+  <path transform="translate(11.57 53) scale(.06197 -.06197)" fill="#ffffff" stroke="#ffffff" stroke-width="30" stroke-linejoin="round" d="M368 710L611 84Q625 48 642.5 34.5Q660 21 674 20L674 0Q644 2 603.5 2.5Q563 3 522 3Q476 3 435 2.5Q394 2 370 0L370 20Q421 22 434.5 37.5Q448 53 428 104L258 569L276 595L124 199Q102 144 97.5 109Q93 74 102.5 55Q112 36 133.5 28.5Q155 21 185 20L185 0Q152 2 122 2.5Q92 3 61 3Q39 3 19.5 2.5Q0 2 -15 0L-15 20Q6 24 28 47Q50 70 71 125L299 710Q315 709 333.5 709Q352 709 368 710ZM438 288L438 268L140 268L150 288Z"/>
+</svg>

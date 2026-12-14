@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (same dark teal theme as the portfolio) ---------- */
+:root {
+  color-scheme: dark;
+  --background: #070b0a;
+  --surface: #0e1c1a;
+  --border: #1f3a36;
+  --accent: #7fe8cf;
+  --accent-deep: #1f6f64;
+  --foreground: #eaf5f2;
+  --muted: #9db5b0;
+  --danger: #ff9a8f;
+  --warning: #f0cf7a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+
+  /* corners: cards 20px, boxes inside them 14px, controls 10px, badges 6px */
+  --radius-card: 20px;
+  --radius-box: 14px;
+  --radius-control: 10px;
+  --radius-badge: 6px;
+
+  --font-sans: var(--font-space-grotesk);
+  --font-serif: var(--font-instrument-serif);
+  --font-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+/* a focused field scrolls clear of the form's save bar */
+html {
+  scroll-padding-bottom: 120px;
+  /* short and long pages keep the same width */
+  scrollbar-gutter: stable;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* ---------- Shared pieces ---------- */
+@utility heading-page {
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-size: 28px;
+  @media (min-width: 768px) {
+    font-size: 34px;
+  }
+}
+
+/* a bordered block: form sections, the project list, the login box */
+@utility panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  box-shadow: 0 12px 32px -20px color-mix(in srgb, var(--accent-deep) 60%, transparent);
+}
+
+/* soft glow behind a page (decoration); the parent is `relative isolate` */
+@utility brand-glow {
+  background:
+    radial-gradient(
+      520px 420px at 0% 0%,
+      color-mix(in srgb, var(--accent-deep) 38%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      560px 460px at 100% 35%,
+      color-mix(in srgb, var(--accent-deep) 26%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      480px 380px at 40% 100%,
+      color-mix(in srgb, var(--accent) 8%, transparent),
+      transparent
+    );
+}
+
+/* small spaced capitals above a group */
+@utility eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* text inputs, selects and textareas */
+@utility control {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--background);
+  min-height: 44px;
+  padding: 9px 14px;
+  /* 16px on phones: below that, iOS zooms the page when a field gets focus */
+  font-size: 16px;
+  color: var(--foreground);
+  transition: border-color 0.2s;
+  @media (min-width: 768px) {
+    font-size: 15px;
+  }
+  &::placeholder {
+    color: color-mix(in srgb, var(--muted) 65%, transparent);
+  }
+  &:hover {
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  }
+  &:focus-visible {
+    border-color: var(--accent);
+    outline: 1px solid var(--accent);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+}
+
+/* panel sliding in from the right (components/ui/Drawer) */
+.drawer[open] {
+  animation: drawer-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.drawer[open]::backdrop {
+  animation: backdrop-in 0.3s ease-out;
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer[open],
+  .drawer[open]::backdrop {
+    animation: none;
+  }
+}
+
+/* grey block standing in for content that is loading */
+@utility skeleton {
+  border-radius: var(--radius-box);
+  background: color-mix(in srgb, var(--surface) 90%, var(--border));
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
