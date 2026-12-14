@@ -45,7 +45,9 @@ describe('auth', () => {
     ['get', '/api/auth/me'],
     ['get', '/api/admin/projects'],
     ['post', '/api/admin/projects'],
-    ['get', '/api/admin/projects/options'],
+    ['get', '/api/admin/projects/technologies'],
+    ['get', '/api/admin/companies'],
+    ['post', '/api/admin/companies'],
     ['get', '/api/admin/categories'],
     ['post', '/api/admin/categories'],
   ] as const)('refuses %s %s without a token', async (method, path) => {

@@ -30,10 +30,10 @@ export class AdminProjectsController {
     return this.projects.list(query);
   }
 
-  // Above `:id`, which would take "options" for an id.
-  @Get('options')
-  options() {
-    return this.projects.options();
+  // Above `:id`, which would take "technologies" for an id.
+  @Get('technologies')
+  technologies() {
+    return this.projects.technologies();
   }
 
   @Get(':id')

@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import type { Prisma } from '../generated/prisma/client.js';
+import { findByName } from '../lib/find-by-name.js';
 import { slugify } from '../lib/slug.js';
 import {
   isMissingRow,
@@ -56,19 +57,12 @@ export class AdminProjectsService {
   }
 
   /** Names already in use, to suggest while filling in the project form. */
-  async options() {
-    const byName = {
+  async technologies() {
+    const rows = await this.prisma.technology.findMany({
       select: { name: true },
       orderBy: { name: 'asc' },
-    } as const;
-    const [companies, technologies] = await Promise.all([
-      this.prisma.company.findMany(byName),
-      this.prisma.technology.findMany(byName),
-    ]);
-    return {
-      companies: companies.map(({ name }) => name),
-      technologies: technologies.map(({ name }) => name),
-    };
+    });
+    return rows.map(({ name }) => name);
   }
 
   async findById(id: string) {
@@ -80,13 +74,7 @@ export class AdminProjectsService {
     return toProjectView(row);
   }
 
-  async create({
-    company,
-    technologies,
-    gallery,
-    slug,
-    ...data
-  }: CreateProject) {
+  async create({ technologies, gallery, slug, ...data }: CreateProject) {
     const finalSlug = slug ?? slugify(data.title);
     if (!finalSlug) {
       throw new BadRequestException('slug: Required for this title');
@@ -96,7 +84,6 @@ export class AdminProjectsService {
         data: {
           ...data,
           slug: finalSlug,
-          companyId: await this.companyId(tx, company),
           projectTechnologies: { create: await this.stack(tx, technologies) },
           projectGallery: { create: withOrder(gallery) },
         },
@@ -107,16 +94,12 @@ export class AdminProjectsService {
 
   /** Fields left out of `input` keep their value; lists are replaced whole. */
   async update(id: string, input: UpdateProject) {
-    const { company, technologies, gallery, ...data } = input;
+    const { technologies, gallery, ...data } = input;
     return this.save(async (tx) =>
       tx.project.update({
         where: { id },
         data: {
           ...data,
-          companyId:
-            company === undefined
-              ? undefined
-              : await this.companyId(tx, company),
           projectTechnologies: technologies && {
             deleteMany: {},
             create: await this.stack(tx, technologies),
@@ -139,7 +122,7 @@ export class AdminProjectsService {
     }
   }
 
-  /** All or nothing: a refused project leaves no new company or technology. */
+  /** All or nothing: a refused project leaves no new technology behind. */
   private async save(
     write: (
       tx: Prisma.TransactionClient,
@@ -150,17 +133,6 @@ export class AdminProjectsService {
     } catch (error) {
       throw toHttpError(error);
     }
-  }
-
-  private async companyId(tx: Prisma.TransactionClient, name: string | null) {
-    if (!name) return null;
-    const existing = await tx.company.findMany({
-      select: { id: true, name: true },
-    });
-    const match = findByName(existing, name);
-    if (match) return match.id;
-    const created = await tx.company.create({ data: { name } });
-    return created.id;
   }
 
   /** Reuses technologies by name, so "react" doesn't become a second "React". */
@@ -185,16 +157,14 @@ export class AdminProjectsService {
 const withOrder = <T extends object>(items: T[]) =>
   items.map((item, index) => ({ ...item, sortOrder: index + 1 }));
 
-const findByName = <T extends { name: string }>(rows: T[], name: string) =>
-  rows.find((row) => row.name === name) ??
-  rows.find((row) => row.name.toLowerCase() === name.toLowerCase());
-
 function toHttpError(error: unknown) {
   if (isUniqueViolation(error)) {
-    return new ConflictException('A project with this slug already exists');
+    return new ConflictException(
+      'slug: A project with this slug already exists',
+    );
   }
   if (isRelationViolation(error)) {
-    return new BadRequestException('categoryId: This category does not exist');
+    return new BadRequestException('This category or company does not exist');
   }
   if (isMissingRow(error)) return new NotFoundException('Project not found');
   return error;

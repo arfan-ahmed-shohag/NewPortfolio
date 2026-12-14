@@ -30,15 +30,17 @@ Every route needs `Authorization: Bearer <token>` unless it is marked public.
 | `GET /api/projects/:slug` (public) | One published project |
 | `GET /api/categories` (public) | Categories with their number of published projects |
 | `GET /api/admin/projects` | All projects; `?search`, `?status`, `?categoryId`, `?page`, `?pageSize` |
-| `GET /api/admin/projects/options` | Company and technology names already in use |
+| `GET /api/admin/projects/technologies` | Technology names already in use |
 | `GET`, `PATCH`, `DELETE /api/admin/projects/:id`, `POST /api/admin/projects` | Manage projects |
 | `GET`, `POST /api/admin/categories`, `PATCH`, `DELETE /api/admin/categories/:id` | Manage categories |
+| `GET`, `POST /api/admin/companies`, `PATCH`, `DELETE /api/admin/companies/:id` | Manage companies |
 
 - A project needs `title`, `categoryId`, `client` and `summary`. The slug is made from the title when left out, and a new project is a `DRAFT`.
 - `PATCH` changes only the fields it is given; `features`, `technologies` and `gallery` are replaced whole.
-- A category with projects can't be deleted (409).
+- A project's company is optional: send the `companyId` of one that was added before, or `null`.
+- A category or company with projects can't be deleted (409).
 
-The input rules are in `src/projects/projects.schemas.ts` and `src/categories/categories.schemas.ts`.
+The input rules are in the `*.schemas.ts` file of each module.
 
 ## Check it
 

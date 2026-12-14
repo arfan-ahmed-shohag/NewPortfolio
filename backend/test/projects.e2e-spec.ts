@@ -3,10 +3,11 @@ import { createTestApp, signedIn } from './create-test-app.js';
 type TestApp = Awaited<ReturnType<typeof createTestApp>>;
 const missingId = '3f0b1c1e-4a55-4d52-9c0e-0a8f3f7f8b11';
 
-describe('projects and categories', () => {
+describe('projects, categories and companies', () => {
   let t: TestApp;
   let api: Awaited<ReturnType<typeof signedIn>>;
   let categoryId: string;
+  let companyId: string;
 
   const addProject = (fields: object = {}) =>
     api.post('/api/admin/projects').send({
@@ -34,11 +35,16 @@ describe('projects and categories', () => {
       .expect(201);
     expect(body).toMatchObject({ name: 'Full Stack', slug: 'full-stack' });
     categoryId = body.id;
+    const company = await api
+      .post('/api/admin/companies')
+      .send({ name: 'Exprovia' })
+      .expect(201);
+    companyId = company.body.id;
   });
 
   it('adds a project with its category, company, stack and gallery', async () => {
     const { body } = await addProject({
-      company: 'Exprovia',
+      companyId,
       technologies: ['React', 'NestJS'],
       gallery: [
         { label: 'Home', url: 'https://example.com/b.webp' },
@@ -50,7 +56,7 @@ describe('projects and categories', () => {
       slug: 'my-project',
       status: 'DRAFT',
       category: { id: categoryId, name: 'Full Stack', slug: 'full-stack' },
-      company: 'Exprovia',
+      company: { id: companyId, name: 'Exprovia' },
       technologies: ['React', 'NestJS'],
     });
     expect(body.gallery.map((image: { label: string }) => image.label)).toEqual(
@@ -59,40 +65,32 @@ describe('projects and categories', () => {
     expect(body).not.toHaveProperty('categoryId');
   });
 
-  it('reuses companies and technologies whatever their case', async () => {
-    await addProject({ company: 'Exprovia', technologies: ['React'] });
+  it('reuses technologies whatever their case', async () => {
+    await addProject({ technologies: ['React'] });
     const { body } = await addProject({
       title: 'Second',
-      company: 'exprovia',
       technologies: ['react', 'Prisma'],
     }).expect(201);
 
-    expect(body).toMatchObject({
-      company: 'Exprovia',
-      technologies: ['React', 'Prisma'],
-    });
-    const options = await api.get('/api/admin/projects/options').expect(200);
-    expect(options.body).toEqual({
-      companies: ['Exprovia'],
-      technologies: ['Prisma', 'React'],
-    });
+    expect(body.technologies).toEqual(['React', 'Prisma']);
+    const names = await api.get('/api/admin/projects/technologies').expect(200);
+    expect(names.body).toEqual(['Prisma', 'React']);
   });
 
   it('refuses a taken slug and leaves nothing behind', async () => {
     await addProject().expect(201);
-    await addProject({ company: 'New Co', technologies: ['Rust'] }).expect(409);
-    expect(await t.prisma.company.count()).toBe(0);
+    await addProject({ technologies: ['Rust'] }).expect(409);
     expect(await t.prisma.technology.count()).toBe(0);
   });
 
-  it('refuses an unknown category', async () => {
-    const { body } = await addProject({ categoryId: missingId }).expect(400);
-    expect(body.message).toContain('categoryId');
+  it('refuses an unknown category or company', async () => {
+    await addProject({ categoryId: missingId }).expect(400);
+    await addProject({ companyId: missingId }).expect(400);
   });
 
   it('changes only the fields it is given', async () => {
     const { body: before } = await addProject({
-      company: 'Exprovia',
+      companyId,
       technologies: ['React'],
       isFeatured: true,
       liveUrl: 'https://example.com',
@@ -111,13 +109,13 @@ describe('projects and categories', () => {
 
   it('replaces lists and clears the company', async () => {
     const { body } = await addProject({
-      company: 'Exprovia',
+      companyId,
       technologies: ['React', 'NestJS'],
       gallery: [{ label: 'Home', url: 'https://example.com/a.webp' }],
     });
     const { body: after } = await api
       .patch(`/api/admin/projects/${body.id}`)
-      .send({ technologies: ['NestJS'], gallery: [], company: null })
+      .send({ technologies: ['NestJS'], gallery: [], companyId: null })
       .expect(200);
     expect(after).toMatchObject({
       technologies: ['NestJS'],
@@ -140,7 +138,14 @@ describe('projects and categories', () => {
 
   it('searches, filters and pages the dashboard list', async () => {
     await addProject({ title: 'Alpha', status: 'PUBLISHED', sortOrder: 1 });
-    await addProject({ title: 'Beta', company: 'Alpha Ltd', sortOrder: 2 });
+    const alpha = await api
+      .post('/api/admin/companies')
+      .send({ name: 'Alpha Ltd' });
+    await addProject({
+      title: 'Beta',
+      companyId: alpha.body.id,
+      sortOrder: 2,
+    });
     await addProject({ title: 'Gamma', sortOrder: 3 });
     const titles = async (query: string) => {
       const { body } = await api.get(`/api/admin/projects?${query}`);
@@ -192,6 +197,37 @@ describe('projects and categories', () => {
   it('deletes a category only when it is empty', async () => {
     const { body } = await addProject();
     const path = `/api/admin/categories/${categoryId}`;
+    await api.delete(path).expect(409);
+    await api.delete(`/api/admin/projects/${body.id}`).expect(204);
+    await api.delete(path).expect(204);
+    await api.delete(path).expect(404);
+  });
+
+  it('renames a company and refuses a name that is taken', async () => {
+    const path = `/api/admin/companies/${companyId}`;
+    await api
+      .post('/api/admin/companies')
+      .send({ name: ' exprovia ' })
+      .expect(409);
+    await api.post('/api/admin/companies').send({ name: 'CDSER' }).expect(201);
+    await api.patch(path).send({ name: 'cdser' }).expect(409);
+    // another spelling of its own name is fine
+    await api.patch(path).send({ name: 'EXPROVIA' }).expect(200);
+    await api
+      .patch(`/api/admin/companies/${missingId}`)
+      .send({ name: 'X' })
+      .expect(404);
+
+    const { body } = await api.get('/api/admin/companies').expect(200);
+    expect(body).toEqual([
+      { id: expect.any(String), name: 'CDSER', projectCount: 0 },
+      { id: companyId, name: 'EXPROVIA', projectCount: 0 },
+    ]);
+  });
+
+  it('deletes a company only when no project uses it', async () => {
+    const { body } = await addProject({ companyId });
+    const path = `/api/admin/companies/${companyId}`;
     await api.delete(path).expect(409);
     await api.delete(`/api/admin/projects/${body.id}`).expect(204);
     await api.delete(path).expect(204);
