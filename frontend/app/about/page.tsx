@@ -7,6 +7,7 @@ import WorkProcess from "@/components/about/WorkProcess";
 import CtaBand from "@/components/cta/CtaBand";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description:
     "Learn about Arfan Ahmed: a full stack developer from Dhaka with experience at CDSER and Exprovia.",

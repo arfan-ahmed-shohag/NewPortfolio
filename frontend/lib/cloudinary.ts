@@ -25,3 +25,9 @@ export function cloudinaryScaled(url: string, width: number) {
   if (!isCloudinary(url)) return null;
   return url.replace(UPLOAD, `${UPLOAD}c_limit,w_${width}/`);
 }
+
+/** The top of a Cloudinary screenshot at the size of a link preview (1200x630), as JPG. */
+export function cloudinaryShareImage(url: string) {
+  if (!isCloudinary(url)) return null;
+  return url.replace(UPLOAD, `${UPLOAD}c_fill,g_north,w_1200,h_630,q_auto,f_jpg/`);
+}

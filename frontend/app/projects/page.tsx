@@ -4,6 +4,7 @@ import ProjectsHero from "@/components/projects/ProjectsHero";
 import ProjectsList from "@/components/projects/ProjectsList";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/projects" },
   title: "Projects",
   description:
     "Selected full stack, WordPress and Webflow projects by Arfan Ahmed.",

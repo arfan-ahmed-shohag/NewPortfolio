@@ -8,6 +8,7 @@ import Container from "@/components/ui/Container";
 import GlassCard from "@/components/ui/GlassCard";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description:
     "Get in touch with Arfan Ahmed about a project, a job or a collaboration.",

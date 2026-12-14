@@ -9,6 +9,8 @@ import ScrollEffects from "@/components/layout/ScrollEffects";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import SocialRail from "@/components/layout/SocialRail";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
+import { site } from "@/data/site";
+import { siteUrl } from "@/lib/seo";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -25,12 +27,15 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Arfan Ahmed | Full Stack Developer",
     template: "%s | Arfan Ahmed",
   },
   description:
     "Arfan Ahmed is a full stack developer from Dhaka, Bangladesh, building with MERN, Next.js, WordPress and Webflow.",
+  openGraph: { type: "website", siteName: site.name },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

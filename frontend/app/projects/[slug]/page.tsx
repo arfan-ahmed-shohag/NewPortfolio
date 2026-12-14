@@ -7,7 +7,10 @@ import ProjectCaseStudy from "@/components/projects/detail/ProjectCaseStudy";
 import ProjectDetailHero from "@/components/projects/detail/ProjectDetailHero";
 import MoreProjects from "@/components/projects/detail/MoreProjects";
 import ProjectShowcase from "@/components/projects/detail/ProjectShowcase";
+import { site } from "@/data/site";
+import { cloudinaryShareImage } from "@/lib/cloudinary";
 import { getProject, getProjects } from "@/lib/projects";
+import { metaDescription } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return (await getProjects()).map((p) => ({ slug: p.slug }));
@@ -19,7 +22,21 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) return {};
-  return { title: project.title, description: project.summary };
+  const { title, summary, image } = project;
+  const preview = image && cloudinaryShareImage(image);
+  return {
+    title,
+    description: metaDescription(summary),
+    alternates: { canonical: `/projects/${slug}` },
+    // without a screenshot the preview is the site's own (app/opengraph-image.png)
+    ...(preview && {
+      openGraph: {
+        type: "article",
+        siteName: site.name,
+        images: { url: preview, width: 1200, height: 630, alt: `${title} screenshot` },
+      },
+    }),
+  };
 }
 
 export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
