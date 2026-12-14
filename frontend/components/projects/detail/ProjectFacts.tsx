@@ -1,23 +1,18 @@
 import type { IconType } from "react-icons";
 import { FaBriefcase, FaBuilding, FaLocationDot, FaUserTie } from "react-icons/fa6";
 import GlassCard from "@/components/ui/GlassCard";
-import type { Project } from "@/data/projects";
-import { experience } from "@/data/site";
+import type { Project } from "@/lib/projects";
 
 /**
  * 2x2 tiles: role, who it was built for, the employer and how the work was done
  * (the category is already the badge above the title).
  */
 export default function ProjectFacts({ project }: { project: Project }) {
-  // "Web Developer at Exprovia" -> ["Web Developer", "Exprovia"]
-  const [role, company] = project.role.split(" at ");
-  const job = experience.find((e) => company && e.company.includes(company));
-
   const facts: { label: string; value?: string; Icon: IconType }[] = [
-    { label: "My role", value: role, Icon: FaUserTie },
+    { label: "My role", value: project.role, Icon: FaUserTie },
     { label: "Client", value: project.client, Icon: FaBriefcase },
-    { label: "Company", value: company, Icon: FaBuilding },
-    { label: "Work type", value: job?.type, Icon: FaLocationDot },
+    { label: "Company", value: project.company, Icon: FaBuilding },
+    { label: "Work type", value: project.workType, Icon: FaLocationDot },
   ];
 
   return (

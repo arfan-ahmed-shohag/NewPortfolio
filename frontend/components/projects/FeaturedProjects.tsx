@@ -1,11 +1,14 @@
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import SectionBadge from "@/components/ui/SectionBadge";
-import { featuredProjects } from "@/data/projects";
+import { getProjects } from "@/lib/projects";
 import ProjectCard from "./ProjectCard";
 
 /** Home-page teaser: the best four projects + a link to the full /projects page. */
-export default function FeaturedProjects() {
+export default async function FeaturedProjects() {
+  const featured = (await getProjects()).filter((p) => p.featured).slice(0, 4);
+  if (featured.length === 0) return null;
+
   return (
     <section id="projects" className="relative isolate overflow-hidden section-y">
       {/* soft glow inside the section (shared .section-glow) */}
@@ -26,7 +29,7 @@ export default function FeaturedProjects() {
         </div>
 
         <div className="grid w-full gap-6 md:grid-cols-2 lg:gap-8">
-          {featuredProjects.map((project, i) => (
+          {featured.map((project, i) => (
             <ProjectCard key={project.slug} project={project} glowDelay={`-${i * 2.3}s`} />
           ))}
         </div>

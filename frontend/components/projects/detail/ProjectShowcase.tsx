@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import GlassCard from "@/components/ui/GlassCard";
-import type { Project } from "@/data/projects";
+import { isCloudinary } from "@/lib/cloudinary";
+import type { Project } from "@/lib/projects";
 import { categoryIcon } from "../categoryIcon";
 import ProjectPlaceholder from "../ProjectPlaceholder";
 import ShotWindow from "../ShotWindow";
@@ -23,7 +24,7 @@ const windowSize = "relative aspect-[4/5] bg-background sm:aspect-[16/10] lg:asp
  */
 export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
   const { title, category, image, gallery, liveUrl } = project;
-  const pages = gallery?.length ? gallery : image ? [{ label: "Home", image }] : [];
+  const pages = gallery.length ? gallery : image ? [{ label: "Home", image }] : [];
   const [active, setActive] = useState(0);
   const page = pages[active];
   const address = liveUrl ? liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "") : title;
@@ -91,6 +92,7 @@ export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
             alt={`${title}: ${page.label} page`}
             width={1440}
             height={2400}
+            unoptimized={!isCloudinary(page.image)}
             sizes="(min-width: 1440px) 1400px, 100vw"
             className="h-auto w-full"
           />
@@ -98,7 +100,7 @@ export default function ProjectShowcase({ project }: ProjectShowcaseProps) {
       ) : (
         // the placeholder scrolls on hover, like the cards
         <div className={`${windowSize} overflow-hidden`}>
-          <ProjectPlaceholder Icon={categoryIcon[category]} />
+          <ProjectPlaceholder Icon={categoryIcon(category)} />
         </div>
       )}
     </GlassCard>

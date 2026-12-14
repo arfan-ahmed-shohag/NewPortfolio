@@ -1,20 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import type { ProjectCategory } from "@/data/projects";
-
-type Filter = "All" | ProjectCategory;
 
 export type ExplorerItem = {
   slug: string;
-  category: ProjectCategory;
+  category: string;
   /** the project's card, rendered on the server */
   card: React.ReactNode;
 };
 
 type ProjectsExplorerProps = {
   items: ExplorerItem[];
-  categories: readonly ProjectCategory[];
+  categories: string[];
 };
 
 /**
@@ -23,10 +20,10 @@ type ProjectsExplorerProps = {
  * knows each card's category.
  */
 export default function ProjectsExplorer({ items, categories }: ProjectsExplorerProps) {
-  const [filter, setFilter] = useState<Filter>("All");
+  const [filter, setFilter] = useState("All");
   // cards only animate after the visitor has used the filter, not on first load
   const [hasFiltered, setHasFiltered] = useState(false);
-  const filters: Filter[] = ["All", ...categories];
+  const filters = ["All", ...categories];
   const visible = filter === "All" ? items : items.filter((item) => item.category === filter);
 
   return (

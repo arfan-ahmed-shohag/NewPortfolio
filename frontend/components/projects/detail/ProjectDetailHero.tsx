@@ -5,7 +5,7 @@ import Button, { buttonClasses } from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import HeroBackdrop from "@/components/ui/HeroBackdrop";
 import SectionBadge from "@/components/ui/SectionBadge";
-import type { Project } from "@/data/projects";
+import type { Project } from "@/lib/projects";
 import { whatsappUrl } from "@/data/site";
 import ProjectFacts from "./ProjectFacts";
 

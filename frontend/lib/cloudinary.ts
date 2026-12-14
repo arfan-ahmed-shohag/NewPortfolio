@@ -1,5 +1,9 @@
 const UPLOAD = "/image/upload/";
 
+/** On the account that `next.config.ts` lets Next.js resize; other images are shown as they are. */
+export const isCloudinary = (url: string) =>
+  url.startsWith(`https://res.cloudinary.com/dwduymu1l${UPLOAD}`);
+
 /**
  * The top of a tall Cloudinary screenshot, cropped to `aspect` (e.g. "5:4") at `width`
  * pixels. Phones never hover a card, so they only ever see this part: loading the whole
@@ -7,7 +11,7 @@ const UPLOAD = "/image/upload/";
  * Returns null for images that are not on Cloudinary.
  */
 export function cloudinaryTopCrop(url: string, aspect: string, width: number) {
-  if (!url.startsWith("https://res.cloudinary.com/") || !url.includes(UPLOAD)) return null;
+  if (!isCloudinary(url)) return null;
   return url.replace(UPLOAD, `${UPLOAD}c_fill,g_north,ar_${aspect},w_${width}/`);
 }
 
@@ -18,6 +22,6 @@ export function cloudinaryTopCrop(url: string, aspect: string, width: number) {
  * Returns null for images that are not on Cloudinary.
  */
 export function cloudinaryScaled(url: string, width: number) {
-  if (!url.startsWith("https://res.cloudinary.com/") || !url.includes(UPLOAD)) return null;
+  if (!isCloudinary(url)) return null;
   return url.replace(UPLOAD, `${UPLOAD}c_limit,w_${width}/`);
 }
