@@ -7,17 +7,17 @@ import ProjectCaseStudy from "@/components/projects/detail/ProjectCaseStudy";
 import ProjectDetailHero from "@/components/projects/detail/ProjectDetailHero";
 import MoreProjects from "@/components/projects/detail/MoreProjects";
 import ProjectShowcase from "@/components/projects/detail/ProjectShowcase";
-import { getProject, projects } from "@/data/projects";
+import { getProject, getProjects } from "@/lib/projects";
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getProjects()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!project) return {};
   return { title: project.title, description: project.summary };
 }
@@ -32,7 +32,7 @@ export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
 
 async function ProjectContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!project) notFound();
 
   const { title, category, image, gallery, liveUrl } = project;

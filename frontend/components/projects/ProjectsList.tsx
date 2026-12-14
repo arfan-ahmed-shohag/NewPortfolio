@@ -1,12 +1,14 @@
 import Em from "@/components/ui/Em";
 import Container from "@/components/ui/Container";
 import SectionBadge from "@/components/ui/SectionBadge";
-import { projectCategories, projects } from "@/data/projects";
+import { getCategories, getProjects } from "@/lib/projects";
 import ProjectCard from "./ProjectCard";
 import ProjectsExplorer from "./ProjectsExplorer";
 
 /** /projects#all-projects: section heading followed by the filterable project grid. */
-export default function ProjectsList() {
+export default async function ProjectsList() {
+  const [projects, categories] = await Promise.all([getProjects(), getCategories()]);
+
   return (
     <section id="all-projects" className="relative scroll-mt-20 section-y">
       <Container className="flex flex-col items-center gap-12">
@@ -22,7 +24,7 @@ export default function ProjectsList() {
         </div>
 
         <ProjectsExplorer
-          categories={projectCategories}
+          categories={categories}
           items={projects.map((project, i) => ({
             slug: project.slug,
             category: project.category,

@@ -1,4 +1,4 @@
-import type { Project } from "@/data/projects";
+import type { Project } from "@/lib/projects";
 import FeatureGrid from "./FeatureGrid";
 import SimilarProjectCard from "./SimilarProjectCard";
 import StackPanel from "./StackPanel";
@@ -21,7 +21,7 @@ export default function ProjectCaseStudy({ project }: { project: Project }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       <div className="flex min-w-0 flex-col gap-8">
         <StoryTabs chapters={chapters} />
-        {features && features.length > 0 && <FeatureGrid features={features} />}
+        {features.length > 0 && <FeatureGrid features={features} />}
       </div>
 
       <div className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-28 lg:self-start">

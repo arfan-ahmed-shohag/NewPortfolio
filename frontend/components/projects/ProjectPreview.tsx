@@ -1,5 +1,5 @@
 import Image, { getImageProps } from "next/image";
-import type { Project } from "@/data/projects";
+import type { Project } from "@/lib/projects";
 import { cloudinaryScaled, cloudinaryTopCrop } from "@/lib/cloudinary";
 import { categoryIcon } from "./categoryIcon";
 import ProjectPlaceholder from "./ProjectPlaceholder";
@@ -22,7 +22,9 @@ const IMAGE_CLASS = "h-auto min-h-full w-full object-cover object-top";
 function Screenshot({ src, alt }: { src: string; alt: string }) {
   const top = cloudinaryTopCrop(src, "5:4", 1000);
   if (!top) {
-    return <Image src={src} alt={alt} width={1440} height={2400} sizes={SIZES} className={IMAGE_CLASS} />;
+    return (
+      <Image src={src} alt={alt} width={1440} height={2400} unoptimized className={IMAGE_CLASS} />
+    );
   }
 
   const full = FULL_WIDTHS.map((w) => `${cloudinaryScaled(src, w)} ${w}w`).join(", ");
@@ -55,7 +57,7 @@ export default function ProjectPreview({ project, className = "" }: ProjectPrevi
           <Screenshot src={project.image} alt={`${project.title} screenshot`} />
         </ShotWindow>
       ) : (
-        <ProjectPlaceholder Icon={categoryIcon[project.category]} />
+        <ProjectPlaceholder Icon={categoryIcon(project.category)} />
       )}
     </div>
   );

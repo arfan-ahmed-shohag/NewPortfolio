@@ -1,9 +1,10 @@
 import ProjectCard from "@/components/projects/ProjectCard";
 import Button from "@/components/ui/Button";
-import { projects } from "@/data/projects";
+import { getProjects } from "@/lib/projects";
 
 /** The two projects that follow this one (the list wraps around), as full cards. */
-export default function MoreProjects({ slug }: { slug: string }) {
+export default async function MoreProjects({ slug }: { slug: string }) {
+  const projects = await getProjects();
   const index = projects.findIndex((p) => p.slug === slug);
   const others = [...projects.slice(index + 1), ...projects.slice(0, index)].slice(0, 2);
 

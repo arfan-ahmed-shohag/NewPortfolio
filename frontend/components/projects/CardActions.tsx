@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FaArrowRight, FaArrowUpRightFromSquare, FaGithub } from "react-icons/fa6";
-import type { Project } from "@/data/projects";
+import type { Project } from "@/lib/projects";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
