@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import type Lenis from "lenis";
 import type { LenisOptions } from "lenis";
 import { setLenis } from "@/lib/smoothScroll";
+import { anchorGlide, createWheelGlide } from "@/lib/wheelGlide";
 
 /**
  * Lenis smooth scrolling for mouse wheel / trackpad. Lenis turns itself off for reduced
@@ -19,11 +20,8 @@ const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 
 const options: LenisOptions = {
   autoRaf: true,
-  // higher = snappier, lower = floatier: the page follows the wheel closely, so it
-  // never feels like it lags behind the hand
-  lerp: 0.14,
   // in-page #links glide too (they respect scroll-margin-top, e.g. scroll-mt-20)
-  anchors: true,
+  anchors: anchorGlide,
   // a link click stops the glide so it cannot drag the next page
   stopInertiaOnNavigate: true,
   // only a screenshot window that really scrolls by hand keeps its own wheel. Card
@@ -39,14 +37,15 @@ function canScrollByHand(node: HTMLElement) {
 }
 
 /**
- * Lenis moves the page from JS, so a busy or slow computer drops scroll frames that the
- * browser's own scrolling would not. `onSlow` runs when that happens: more than a quarter of
- * the last SAMPLE_FRAMES came in below ~36 frames a second.
+ * Lenis moves the page from JS, so a very slow computer drops scroll frames that the
+ * browser's own scrolling would not. `onSlow` runs when more than half of the last
+ * SAMPLE_FRAMES came in below 25 frames a second. Keep it that strict: a computer that is
+ * only busy for a moment must not change from gliding to jumping in the middle of a visit.
  */
-const SLOW_FRAME_MS = 28;
+const SLOW_FRAME_MS = 40;
 /** a longer gap is a new glide, not a slow frame */
 const NEW_GLIDE_MS = 250;
-const SAMPLE_FRAMES = 60;
+const SAMPLE_FRAMES = 120;
 
 function watchFrames(lenis: Lenis, onSlow: () => void) {
   let last = 0;
@@ -60,7 +59,7 @@ function watchFrames(lenis: Lenis, onSlow: () => void) {
     frames += 1;
     if (gap > SLOW_FRAME_MS) slow += 1;
     if (frames < SAMPLE_FRAMES) return;
-    if (slow > SAMPLE_FRAMES / 4) setTimeout(onSlow); // not from inside its own event
+    if (slow > SAMPLE_FRAMES / 2) setTimeout(onSlow); // not from inside its own event
     frames = 0;
     slow = 0;
   });
@@ -91,9 +90,17 @@ export default function SmoothScroll() {
     const cancelIdle = whenIdle(() => {
       import("lenis").then(({ default: LenisClass }) => {
         if (cancelled) return;
-        lenis = new LenisClass(options);
-        setLenis(lenis);
-        watchFrames(lenis, stop);
+        const glide = createWheelGlide();
+        const created = new LenisClass({
+          ...options,
+          virtualScroll: (data) => {
+            glide(created, data);
+            return true;
+          },
+        });
+        lenis = created;
+        setLenis(created);
+        watchFrames(created, stop);
       });
     });
 

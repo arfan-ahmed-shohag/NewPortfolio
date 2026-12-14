@@ -21,8 +21,9 @@ const SETTLE_MS = 700;
  */
 const SCROLLING = "page-scrolling";
 
-/** how long the page must be still before it counts as stopped */
-const STILL_MS = 150;
+/** how long the page must be still before it counts as stopped: long enough that the lights do
+ *  not go on and off between two turns of the wheel */
+const STILL_MS = 300;
 
 const isEndless = (animation: Animation) =>
   animation.effect?.getComputedTiming().iterations === Infinity;
