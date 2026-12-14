@@ -10,6 +10,10 @@ export type Category = {
 
 export type CategoryWithCount = Category & { projectCount: number };
 
+export type Company = { id: string; name: string };
+
+export type CompanyWithCount = Company & { projectCount: number };
+
 export type ProjectStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
 export type ProjectRole =
   | "FRONTEND_DEVELOPER"
@@ -26,7 +30,7 @@ export type ProjectInput = {
   /** Left out on a new project: the API makes it from the title. */
   slug?: string;
   categoryId: string;
-  company: string | null;
+  companyId: string | null;
   client: string;
   role: ProjectRole;
   workType: WorkType;
@@ -47,10 +51,14 @@ export type ProjectInput = {
   status: ProjectStatus;
 };
 
-export type Project = Omit<ProjectInput, "categoryId" | "slug"> & {
+export type Project = Omit<
+  ProjectInput,
+  "categoryId" | "companyId" | "slug"
+> & {
   id: string;
   slug: string;
   category: Pick<Category, "id" | "name" | "slug">;
+  company: Company | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -61,5 +69,3 @@ export type ProjectPage = {
   page: number;
   pageSize: number;
 };
-
-export type ProjectOptions = { companies: string[]; technologies: string[] };

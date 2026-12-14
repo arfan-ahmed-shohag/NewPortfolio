@@ -3,7 +3,7 @@ export const sections = [
   {
     key: "basics",
     title: "Basics",
-    fields: ["title", "slug", "categoryId", "summary", "client", "company", "role", "workType", "technologies"],
+    fields: ["title", "slug", "categoryId", "summary", "client", "companyId", "role", "workType", "technologies"],
   },
   {
     key: "links",

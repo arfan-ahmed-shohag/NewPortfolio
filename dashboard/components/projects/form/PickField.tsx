@@ -4,33 +4,54 @@ import { useState, useTransition } from "react";
 import { FaPlus } from "react-icons/fa6";
 import Button from "@/components/ui/Button";
 import Field from "@/components/ui/Field";
-import { createCategory } from "@/lib/actions/categories";
-import type { Category } from "@/lib/types";
+import type { ActionResult } from "@/lib/actionResult";
 import { useField } from "./FormContext";
 
-/** Category select, with a way to add one without leaving the form. */
-export default function CategoryField({
-  categories,
-  initial = "",
-}: {
-  categories: Category[];
+type Item = { id: string; name: string };
+
+type PickFieldProps = {
+  name: string;
+  label: string;
+  items: Item[];
   initial?: string;
-}) {
-  const { control, error } = useField("categoryId");
+  required?: boolean;
+  hint?: string;
+  /** First option: "Choose a category", or "None" when it may stay empty. */
+  emptyText: string;
+  /** "New category" */
+  newLabel: string;
+  newMaxLength: number;
+  create: (name: string) => Promise<ActionResult<Item>>;
+};
+
+/** Select of saved items, with a way to add one without leaving the form. */
+export default function PickField({
+  name,
+  label,
+  items,
+  initial = "",
+  required = false,
+  hint,
+  emptyText,
+  newLabel,
+  newMaxLength,
+  create,
+}: PickFieldProps) {
+  const { control, error } = useField(name);
   const [selected, setSelected] = useState(initial);
-  const [added, setAdded] = useState<Category[]>([]);
-  const [name, setName] = useState<string | null>(null);
+  const [added, setAdded] = useState<Item[]>([]);
+  const [newName, setNewName] = useState<string | null>(null);
   const [addError, setAddError] = useState("");
   const [pending, startTransition] = useTransition();
 
-  const known = new Set(categories.map(({ id }) => id));
-  const options = [...categories, ...added.filter(({ id }) => !known.has(id))];
+  const known = new Set(items.map(({ id }) => id));
+  const options = [...items, ...added.filter(({ id }) => !known.has(id))];
   const newId = `${control.id}-new`;
 
   const add = () => {
-    if (!name?.trim()) return;
+    if (!newName?.trim()) return;
     startTransition(async () => {
-      const result = await createCategory(name);
+      const result = await create(newName);
       if (!result.ok) {
         setAddError(Object.values(result.fields)[0] ?? result.message);
         return;
@@ -38,47 +59,53 @@ export default function CategoryField({
       setAdded((list) => [...list, result.data]);
       setSelected(result.data.id);
       setAddError("");
-      setName(null);
+      setNewName(null);
     });
   };
 
   return (
-    <div className="grid gap-3">
-      <Field label="Category" htmlFor={control.id} error={error} required>
+    <div className="grid content-start gap-3">
+      <Field
+        label={label}
+        htmlFor={control.id}
+        error={error}
+        hint={hint}
+        required={required}
+      >
         <select
           {...control}
-          required
+          required={required}
           value={selected}
           onChange={(event) => setSelected(event.target.value)}
           className="control"
         >
-          <option value="" disabled>
-            Choose a category
+          <option value="" disabled={required}>
+            {emptyText}
           </option>
-          {options.map((category) => (
-            <option key={category.id} value={category.id}>
-              {category.name}
+          {options.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.name}
             </option>
           ))}
         </select>
       </Field>
-      {name === null ? (
+      {newName === null ? (
         <button
           type="button"
-          onClick={() => setName("")}
+          onClick={() => setNewName("")}
           className="inline-flex items-center gap-2 justify-self-start rounded text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <FaPlus aria-hidden className="size-3" />
-          New category
+          {newLabel}
         </button>
       ) : (
-        <Field label="New category" htmlFor={newId} error={addError}>
+        <Field label={newLabel} htmlFor={newId} error={addError}>
           <input
             id={newId}
-            value={name}
-            maxLength={60}
+            value={newName}
+            maxLength={newMaxLength}
             autoFocus
-            onChange={(event) => setName(event.target.value)}
+            onChange={(event) => setNewName(event.target.value)}
             onKeyDown={(event) => {
               if (event.key !== "Enter") return;
               event.preventDefault(); // Enter would save the project
@@ -89,13 +116,13 @@ export default function CategoryField({
             className="control"
           />
           <div className="mt-2 flex gap-2">
-            <Button onClick={add} disabled={pending || !name.trim()}>
+            <Button onClick={add} disabled={pending || !newName.trim()}>
               {pending ? "Adding…" : "Add"}
             </Button>
             <Button
               variant="ghost"
               onClick={() => {
-                setName(null);
+                setNewName(null);
                 setAddError("");
               }}
             >

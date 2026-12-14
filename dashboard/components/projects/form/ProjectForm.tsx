@@ -11,19 +11,21 @@ import {
 import { flushSync } from "react-dom";
 import Switch from "@/components/ui/Switch";
 import type { ActionResult } from "@/lib/actionResult";
+import { createCategory } from "@/lib/actions/categories";
+import { createCompany } from "@/lib/actions/companies";
 import { saveProject } from "@/lib/actions/projects";
 import { roleLabels, statusLabels, workTypeLabels } from "@/lib/labels";
 import { readProjectForm } from "@/lib/projectForm";
 import type {
   Category,
+  Company,
   Project,
   ProjectInput,
-  ProjectOptions,
 } from "@/lib/types";
-import CategoryField from "./CategoryField";
 import CoverField from "./CoverField";
 import { FormProvider } from "./FormContext";
 import GalleryField from "./GalleryField";
+import PickField from "./PickField";
 import SaveBar from "./SaveBar";
 import Section from "./Section";
 import SectionTabs from "./SectionTabs";
@@ -36,7 +38,9 @@ type ProjectFormProps = {
   /** Left out to add a new project. */
   project?: Project;
   categories: Category[];
-  options: ProjectOptions;
+  companies: Company[];
+  /** Names used before, suggested while typing. */
+  knownTechnologies: string[];
 };
 
 type SaveState = ActionResult<Project> | null;
@@ -44,7 +48,8 @@ type SaveState = ActionResult<Project> | null;
 export default function ProjectForm({
   project,
   categories,
-  options,
+  companies,
+  knownTechnologies,
 }: ProjectFormProps) {
   const formId = useId();
   const form = useRef<HTMLFormElement>(null);
@@ -140,9 +145,16 @@ export default function ProjectForm({
                 defaultValue={project?.title}
               />
               <div className="grid gap-5 sm:grid-cols-2">
-                <CategoryField
-                  categories={categories}
+                <PickField
+                  name="categoryId"
+                  label="Category"
+                  required
+                  items={categories}
                   initial={project?.category.id}
+                  emptyText="Choose a category"
+                  newLabel="New category"
+                  newMaxLength={60}
+                  create={createCategory}
                 />
                 <TextField
                   name="slug"
@@ -172,20 +184,16 @@ export default function ProjectForm({
                   maxLength={150}
                   defaultValue={project?.client}
                 />
-                <TextField
-                  name="company"
+                <PickField
+                  name="companyId"
                   label="Company"
-                  maxLength={100}
-                  list={`${formId}-companies`}
-                  autoComplete="off"
-                  hint="Where you built it. Leave empty if none."
-                  defaultValue={project?.company ?? ""}
+                  items={companies}
+                  initial={project?.company?.id}
+                  emptyText="None"
+                  newLabel="New company"
+                  newMaxLength={100}
+                  create={createCompany}
                 />
-                <datalist id={`${formId}-companies`}>
-                  {options.companies.map((name) => (
-                    <option key={name} value={name} />
-                  ))}
-                </datalist>
                 <SelectField
                   name="role"
                   label="Your role"
@@ -201,7 +209,7 @@ export default function ProjectForm({
               </div>
               <TechnologiesField
                 value={technologies}
-                suggestions={options.technologies}
+                suggestions={knownTechnologies}
                 onChange={(names) => {
                   setTechnologies(names);
                   setEdited(true);

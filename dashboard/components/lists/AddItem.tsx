@@ -4,9 +4,22 @@ import { useId, useState, useTransition } from "react";
 import { FaPlus } from "react-icons/fa6";
 import Button from "@/components/ui/Button";
 import Field from "@/components/ui/Field";
-import { createCategory } from "@/lib/actions/categories";
+import type { ActionResult } from "@/lib/actionResult";
 
-export default function AddCategory() {
+type AddItemProps = {
+  label: string;
+  placeholder: string;
+  maxLength: number;
+  action: (name: string) => Promise<ActionResult<unknown>>;
+};
+
+/** Adds a category or a company: its name is all it needs. */
+export default function AddItem({
+  label,
+  placeholder,
+  maxLength,
+  action,
+}: AddItemProps) {
   const id = useId();
   const [name, setName] = useState("");
   const [error, setError] = useState("");
@@ -17,7 +30,7 @@ export default function AddCategory() {
       onSubmit={(event) => {
         event.preventDefault();
         startTransition(async () => {
-          const result = await createCategory(name);
+          const result = await action(name);
           if (result.ok) setName("");
           setError(
             result.ok ? "" : (Object.values(result.fields)[0] ?? result.message),
@@ -25,14 +38,14 @@ export default function AddCategory() {
         });
       }}
     >
-      <Field label="New category" htmlFor={id} error={error}>
+      <Field label={label} htmlFor={id} error={error}>
         <div className="flex flex-wrap gap-3">
           <input
             id={id}
             value={name}
             required
-            maxLength={60}
-            placeholder="e.g. Mobile apps"
+            maxLength={maxLength}
+            placeholder={placeholder}
             onChange={(event) => setName(event.target.value)}
             aria-invalid={error ? true : undefined}
             aria-describedby={`${id}-note`}

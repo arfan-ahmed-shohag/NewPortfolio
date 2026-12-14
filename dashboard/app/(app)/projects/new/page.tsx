@@ -3,17 +3,23 @@ import { Suspense } from "react";
 import FormSkeleton from "@/components/projects/form/FormSkeleton";
 import ProjectForm from "@/components/projects/form/ProjectForm";
 import PageHeader from "@/components/ui/PageHeader";
-import { getCategories, query } from "@/lib/api";
-import type { ProjectOptions } from "@/lib/types";
+import { getCategories, getCompanies, query } from "@/lib/api";
 
 export const metadata: Metadata = { title: "Add project" };
 
 async function NewProject() {
-  const [categories, options] = await Promise.all([
+  const [categories, companies, technologies] = await Promise.all([
     getCategories(),
-    query<ProjectOptions>("/admin/projects/options"),
+    getCompanies(),
+    query<string[]>("/admin/projects/technologies"),
   ]);
-  return <ProjectForm categories={categories} options={options} />;
+  return (
+    <ProjectForm
+      categories={categories}
+      companies={companies}
+      knownTechnologies={technologies}
+    />
+  );
 }
 
 export default function NewProjectPage() {

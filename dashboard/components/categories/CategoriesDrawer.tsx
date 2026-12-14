@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 import { FaTags } from "react-icons/fa6";
+import AddItem from "@/components/lists/AddItem";
 import Drawer from "@/components/ui/Drawer";
+import { createCategory } from "@/lib/actions/categories";
 import { getCategories } from "@/lib/api";
-import AddCategory from "./AddCategory";
 import CategoryRow from "./CategoryRow";
 
 async function CategoryList() {
@@ -32,7 +33,12 @@ export default function CategoriesDrawer() {
         </>
       }
     >
-      <AddCategory />
+      <AddItem
+        label="New category"
+        placeholder="e.g. Mobile apps"
+        maxLength={60}
+        action={createCategory}
+      />
       <h3 className="eyebrow mt-8 mb-3">All categories</h3>
       <Suspense fallback={<div aria-hidden className="skeleton h-56" />}>
         <CategoryList />

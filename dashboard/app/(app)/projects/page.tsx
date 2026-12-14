@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { FaPlus } from "react-icons/fa6";
 import CategoriesDrawer from "@/components/categories/CategoriesDrawer";
+import CompaniesDrawer from "@/components/companies/CompaniesDrawer";
 import ProjectList, {
   ProjectListSkeleton,
 } from "@/components/projects/ProjectList";
@@ -19,6 +20,7 @@ export default function ProjectsPage({ searchParams }: PageProps<"/projects">) {
       >
         <div className="flex flex-wrap gap-3">
           <CategoriesDrawer />
+          <CompaniesDrawer />
           <ButtonLink href="/projects/new">
             <FaPlus aria-hidden className="size-3.5" />
             Add project

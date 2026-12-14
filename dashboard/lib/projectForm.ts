@@ -20,7 +20,7 @@ export function readProjectForm(
     title: text("title"),
     slug: text("slug") || undefined,
     categoryId: text("categoryId"),
-    company: text("company"),
+    companyId: text("companyId") || null,
     client: text("client"),
     role: text("role") as ProjectRole,
     workType: text("workType") as WorkType,

@@ -45,7 +45,7 @@ export default function ProjectRow({ project }: { project: Project }) {
       <td className="px-4 py-3.5 max-lg:hidden">
         {client}
         {company && (
-          <span className="block text-sm text-muted">via {company}</span>
+          <span className="block text-sm text-muted">via {company.name}</span>
         )}
       </td>
       <td className="px-4 py-3.5 whitespace-nowrap max-lg:hidden">

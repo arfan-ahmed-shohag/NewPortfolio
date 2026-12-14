@@ -6,9 +6,9 @@ import ProjectForm from "@/components/projects/form/ProjectForm";
 import DeleteCard from "@/components/projects/DeleteCard";
 import StatusBadge from "@/components/projects/StatusBadge";
 import PageHeader from "@/components/ui/PageHeader";
-import { ApiError, getCategories, query } from "@/lib/api";
+import { ApiError, getCategories, getCompanies, query } from "@/lib/api";
 import { formatDate } from "@/lib/format";
-import type { Project, ProjectOptions } from "@/lib/types";
+import type { Project } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Edit project" };
 
@@ -29,10 +29,11 @@ async function findProject(id: string) {
 
 async function EditProject({ params }: { params: Params }) {
   const { id } = await params;
-  const [project, categories, options] = await Promise.all([
+  const [project, categories, companies, technologies] = await Promise.all([
     findProject(id),
     getCategories(),
-    query<ProjectOptions>("/admin/projects/options"),
+    getCompanies(),
+    query<string[]>("/admin/projects/technologies"),
   ]);
   return (
     <>
@@ -51,7 +52,8 @@ async function EditProject({ params }: { params: Params }) {
         key={id}
         project={project}
         categories={categories}
-        options={options}
+        companies={companies}
+        knownTechnologies={technologies}
       />
       <DeleteCard project={project} />
     </>
