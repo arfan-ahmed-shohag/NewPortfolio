@@ -6,6 +6,7 @@ import DetailSection from "@/components/projects/detail/DetailSection";
 import ProjectCaseStudy from "@/components/projects/detail/ProjectCaseStudy";
 import ProjectDetailHero from "@/components/projects/detail/ProjectDetailHero";
 import MoreProjects from "@/components/projects/detail/MoreProjects";
+import ProjectJsonLd from "@/components/projects/detail/ProjectJsonLd";
 import ProjectShowcase from "@/components/projects/detail/ProjectShowcase";
 import { site } from "@/data/site";
 import { cloudinaryShareImage } from "@/lib/cloudinary";
@@ -56,6 +57,7 @@ async function ProjectContent({ params }: { params: Promise<{ slug: string }> })
 
   return (
     <>
+      <ProjectJsonLd project={project} />
       <ProjectDetailHero project={project} />
 
       <DetailSection
