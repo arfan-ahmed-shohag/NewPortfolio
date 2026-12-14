@@ -15,10 +15,17 @@ const ROOT_MARGIN = "120px 0px";
 /** a bit longer than ScrollEffects' SETTLE_MS (500) */
 const SETTLE_MS = 700;
 
-/** how long the page must be still before paused on-screen animations run again */
-const RESUME_MS = 150;
+/**
+ * On <html> while the page scrolls, however it is scrolled (Lenis, touch, keyboard).
+ * globals.css hides the card border lights and pulsing dots then.
+ */
+const SCROLLING = "page-scrolling";
 
-const isEndless =(animation: Animation) =>
+/** how long the page must be still before it counts as stopped: long enough that the lights do
+ *  not go on and off between two turns of the wheel */
+const STILL_MS = 300;
+
+const isEndless = (animation: Animation) =>
   animation.effect?.getComputedTiming().iterations === Infinity;
 
 /** reveal animations (layout/ScrollEffects) still waiting or running on the element's ancestors */
@@ -50,28 +57,31 @@ export default function PauseOffscreen() {
     const visible = new Set<Element>();
     const endless = (target: Element) => target.getAnimations({ subtree: true }).filter(isEndless);
 
-    // While Lenis scrolls the page (.lenis-scrolling on <html>) the on-screen ones are
-    // paused too. Lenis moves the page from JS on every frame and each move makes the
-    // browser restyle first: every running decorative animation (orbit pulses, border
-    // lights, pings) added to that work on every frame and caused the dropped frames.
-    // Nobody watches a border light while flicking the page, so they wait for it to stop.
+    // While the page scrolls the on-screen ones are paused too: every running decorative
+    // animation (orbit pulses, border lights, pings) adds work to every scroll frame, and
+    // nobody watches a border light while flicking the page.
     let scrolling = false;
-    let resumeTimer = 0;
+    let stillTimer = 0;
     const playVisible = () =>
       visible.forEach((target) => {
         if (!pendingReveals(target).length) endless(target).forEach((animation) => animation.play());
       });
     const html = document.documentElement;
-    const scrollWatch = new MutationObserver(() => {
-      const now = html.classList.contains("lenis-scrolling");
-      if (now === scrolling) return;
-      scrolling = now;
-      window.clearTimeout(resumeTimer);
-      if (now) visible.forEach((target) => endless(target).forEach((animation) => animation.pause()));
-      // a short wait, so the gaps between mouse-wheel notches do not restart them
-      else resumeTimer = window.setTimeout(playVisible, RESUME_MS);
-    });
-    scrollWatch.observe(html, { attributes: true, attributeFilter: ["class"] });
+    const onStill = () => {
+      scrolling = false;
+      html.classList.remove(SCROLLING);
+      playVisible();
+    };
+    // must stay this small: reading scrollY (or any size) here would force a layout per event
+    const onScroll = () => {
+      window.clearTimeout(stillTimer);
+      stillTimer = window.setTimeout(onStill, STILL_MS);
+      if (scrolling) return;
+      scrolling = true;
+      html.classList.add(SCROLLING);
+      visible.forEach((target) => endless(target).forEach((animation) => animation.pause()));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -121,8 +131,9 @@ export default function PauseOffscreen() {
     mutations.observe(document.body, { childList: true, subtree: true });
 
     return () => {
-      scrollWatch.disconnect();
-      window.clearTimeout(resumeTimer);
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(stillTimer);
+      html.classList.remove(SCROLLING);
       mutations.disconnect();
       observer.disconnect();
       timers.forEach((timer) => window.clearTimeout(timer));

@@ -7,8 +7,8 @@ import { useEffect, useRef, useState } from "react";
  * Watches a 12px marker at the top of the page with an IntersectionObserver instead of
  * a scroll listener: reading scrollY on every scroll event forced a style/layout update
  * each time, which made scrolling stutter on phones.
- * The blur is desktop only: a blurred fixed bar is costly for phone GPUs while scrolling,
- * so phones get a more opaque background instead.
+ * No backdrop blur: it switched on with the first scroll and froze the page there for up to
+ * a second on a laptop GPU, so the background is almost opaque instead.
  */
 export default function NavbarShell({ children }: { children: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
@@ -26,9 +26,9 @@ export default function NavbarShell({ children }: { children: React.ReactNode })
     <>
       <div ref={marker} aria-hidden className="pointer-events-none absolute left-0 top-0 h-3 w-px" />
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color] duration-300 ${
           scrolled
-            ? "border-b border-foreground/10 bg-background/95 md:bg-background/75 md:backdrop-blur-xl"
+            ? "border-b border-foreground/10 bg-background/95"
             : "border-b border-transparent"
         }`}
       >

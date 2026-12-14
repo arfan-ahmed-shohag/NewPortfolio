@@ -1,6 +1,7 @@
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import type { Project } from "@/lib/projects";
-import { cloudinaryScaled, cloudinaryTopCrop } from "@/lib/cloudinary";
+import { cloudinaryScaled, cloudinaryTopCrop, isCloudinary } from "@/lib/cloudinary";
+import CardShot from "./CardShot";
 import { categoryIcon } from "./categoryIcon";
 import ProjectPlaceholder from "./ProjectPlaceholder";
 import ShotWindow from "./ShotWindow";
@@ -10,32 +11,46 @@ const CARD_SPEED = 160;
 
 /** a card is at most ~640px wide (two columns in the 1440px container) */
 const SIZES = "(min-width: 1440px) 640px, (min-width: 768px) 50vw, 100vw";
-/** widths of the full-page screenshot: never more than a card needs on a 1.5x screen */
-const FULL_WIDTHS = [640, 960];
+/** widths of the screenshots: never more than a card needs on a 1.5x screen */
+const WIDTHS = [640, 960];
 const IMAGE_CLASS = "h-auto min-h-full w-full object-cover object-top";
 
+const srcSet = (scaled: (width: number) => string | null) =>
+  WIDTHS.map((width) => `${scaled(width)} ${width}w`).join(", ");
+
 /**
- * Mouse devices get the full-page screenshot (it scrolls on hover), scaled down to the
- * card's size; touch devices only the top of it, cropped to the card's 5:4 window, which
- * is all they ever show.
+ * A card shows the top of the page, cropped to its 5:4 window (about 80KB). The whole page
+ * (about 350KB, and five times the memory once decoded) only comes on hover.
  */
 function Screenshot({ src, alt }: { src: string; alt: string }) {
-  const top = cloudinaryTopCrop(src, "5:4", 1000);
-  if (!top) {
+  if (!isCloudinary(src)) {
     return (
-      <Image src={src} alt={alt} width={1440} height={2400} unoptimized className={IMAGE_CLASS} />
+      <ShotWindow speed={CARD_SPEED} className="shot-card absolute inset-0">
+        <Image src={src} alt={alt} width={1440} height={2400} unoptimized className={IMAGE_CLASS} />
+      </ShotWindow>
     );
   }
 
-  const full = FULL_WIDTHS.map((w) => `${cloudinaryScaled(src, w)} ${w}w`).join(", ");
-  const { props } = getImageProps({ src: top, alt, width: 1000, height: 800, sizes: SIZES });
-
   return (
-    <picture>
-      <source media="(hover: hover) and (pointer: fine)" srcSet={full} sizes={SIZES} />
-      {/* eslint-disable-next-line jsx-a11y/alt-text -- built by getImageProps (art direction), alt is in props */}
-      <img {...props} className={IMAGE_CLASS} />
-    </picture>
+    <CardShot
+      full={srcSet((width) => cloudinaryScaled(src, width))}
+      sizes={SIZES}
+      speed={CARD_SPEED}
+      className={IMAGE_CLASS}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- Cloudinary crops and sizes it */}
+      <img
+        src={cloudinaryTopCrop(src, "5:4", WIDTHS[1]) ?? src}
+        srcSet={srcSet((width) => cloudinaryTopCrop(src, "5:4", width))}
+        sizes={SIZES}
+        alt={alt}
+        width={960}
+        height={768}
+        loading="lazy"
+        decoding="async"
+        className={IMAGE_CLASS}
+      />
+    </CardShot>
   );
 }
 
@@ -53,9 +68,7 @@ export default function ProjectPreview({ project, className = "" }: ProjectPrevi
   return (
     <div className={`relative aspect-[5/4] w-full overflow-hidden bg-background ${className}`}>
       {project.image ? (
-        <ShotWindow speed={CARD_SPEED} className="shot-card absolute inset-0">
-          <Screenshot src={project.image} alt={`${project.title} screenshot`} />
-        </ShotWindow>
+        <Screenshot src={project.image} alt={`${project.title} screenshot`} />
       ) : (
         <ProjectPlaceholder Icon={categoryIcon(project.category)} />
       )}
