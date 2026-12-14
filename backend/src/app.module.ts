@@ -5,6 +5,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module.js';
 import { CategoriesModule } from './categories/categories.module.js';
+import { CompaniesModule } from './companies/companies.module.js';
 import { validateEnv } from './config/env.js';
 
 const appKey = process.env.OBSERVE_APP_KEY;
@@ -26,6 +27,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     PrismaModule,
     AuthModule,
     CategoriesModule,
+    CompaniesModule,
     ProjectsModule,
   ],
 })

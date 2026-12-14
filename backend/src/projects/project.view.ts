@@ -2,7 +2,7 @@ import type { Prisma } from '../generated/prisma/client.js';
 
 export const projectInclude = {
   category: { select: { id: true, name: true, slug: true } },
-  company: { select: { name: true } },
+  company: { select: { id: true, name: true } },
   projectTechnologies: {
     select: { technology: { select: { name: true } } },
     orderBy: { sortOrder: 'asc' },
@@ -19,14 +19,12 @@ type ProjectRow = Prisma.ProjectGetPayload<{ include: typeof projectInclude }>;
 export function toProjectView({
   categoryId: _categoryId,
   companyId: _companyId,
-  company,
   projectTechnologies,
   projectGallery,
   ...project
 }: ProjectRow) {
   return {
     ...project,
-    company: company?.name ?? null,
     technologies: projectTechnologies.map(({ technology }) => technology.name),
     gallery: projectGallery,
   };

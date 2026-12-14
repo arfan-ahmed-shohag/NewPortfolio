@@ -15,7 +15,7 @@ describe('createProjectSchema', () => {
   it('fills in what is left out', () => {
     expect(createProjectSchema.parse(required)).toEqual({
       ...required,
-      company: null,
+      companyId: null,
       role: 'FULLSTACK_DEVELOPER',
       workType: 'REMOTE',
       overview: null,
@@ -44,12 +44,10 @@ describe('createProjectSchema', () => {
       ...required,
       liveUrl: ' ',
       overview: '',
-      company: '',
     });
     expect(project).toMatchObject({
       liveUrl: null,
       overview: null,
-      company: null,
     });
   });
 

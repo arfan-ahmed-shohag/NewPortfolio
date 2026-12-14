@@ -34,7 +34,7 @@ const fields = {
   title: line(150),
   slug: slugSchema,
   categoryId: z.uuid(),
-  company: optionalText(100),
+  companyId: z.uuid().nullable(),
   client: line(150),
   role: z.enum(ProjectRole),
   workType: z.enum(WorkType),
@@ -57,7 +57,7 @@ const fields = {
 export const createProjectSchema = z.object({
   ...fields,
   slug: fields.slug.optional(),
-  company: fields.company.default(null),
+  companyId: fields.companyId.default(null),
   role: fields.role.default('FULLSTACK_DEVELOPER'),
   workType: fields.workType.default('REMOTE'),
   overview: fields.overview.default(null),
