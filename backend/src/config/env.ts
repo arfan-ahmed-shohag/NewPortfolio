@@ -4,6 +4,9 @@ import { z } from 'zod';
 const envSchema = z.looseObject({
   DATABASE_URL: z.string().min(1),
   JWT_SECRET: z.string().min(32),
+  OPENROUTER_API_KEY: z.string().min(1),
+  OPENROUTER_CHAT_MODEL: z.string().min(1),
+  OPENROUTER_EMBEDDING_MODEL: z.string().min(1),
 });
 
 export function validateEnv(env: Record<string, unknown>) {
