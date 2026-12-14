@@ -24,6 +24,8 @@ export type Project = {
   liveUrl: string | null;
   githubUrl: string | null;
   featured: boolean;
+  /** ISO date */
+  updatedAt: string;
 
   /* ---- detail page (/projects/[slug]); a block is hidden when its field is empty ---- */
   overview: string | null;
@@ -62,6 +64,7 @@ type ApiProject = Pick<
   | "challenge"
   | "solution"
   | "features"
+  | "updatedAt"
 > & {
   category: { name: string };
   company: { name: string } | null;
@@ -104,6 +107,7 @@ export async function getProjects(): Promise<Project[]> {
     liveUrl: p.liveUrl,
     githubUrl: p.githubUrl,
     featured: p.isFeatured,
+    updatedAt: p.updatedAt,
     overview: p.overview,
     challenge: p.challenge,
     solution: p.solution,
