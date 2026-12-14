@@ -39,6 +39,8 @@
 /* a focused field scrolls clear of the form's save bar */
 html {
   scroll-padding-bottom: 120px;
+  /* short and long pages keep the same width */
+  scrollbar-gutter: stable;
 }
 
 body {

@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 import Switch from "@/components/ui/Switch";
 import type { ActionResult } from "@/lib/actionResult";
 import { saveProject } from "@/lib/actions/projects";
@@ -25,9 +26,10 @@ import { FormProvider } from "./FormContext";
 import GalleryField from "./GalleryField";
 import SaveBar from "./SaveBar";
 import Section from "./Section";
-import SectionNav from "./SectionNav";
+import SectionTabs from "./SectionTabs";
 import TechnologiesField from "./TechnologiesField";
 import { SelectField, TextAreaField, TextField } from "./fields";
+import { type SectionKey, sections } from "./sections";
 import { useUnsavedWarning } from "./useUnsavedWarning";
 
 type ProjectFormProps = {
@@ -49,9 +51,18 @@ export default function ProjectForm({
   const [technologies, setTechnologies] = useState(project?.technologies ?? []);
   const [gallery, setGallery] = useState(project?.gallery ?? []);
   const [edited, setEdited] = useState(false);
+  const [tab, setTab] = useState<SectionKey>(sections[0].key);
   const [result, save, pending] = useActionState(
-    (_previous: SaveState, input: ProjectInput): Promise<SaveState> =>
-      saveProject(project?.id ?? null, input),
+    async (_previous: SaveState, input: ProjectInput): Promise<SaveState> => {
+      const answer = await saveProject(project?.id ?? null, input);
+      if (!answer.ok) {
+        const wrong = sections.find(({ fields }) =>
+          fields.some((field) => answer.fields[field]),
+        );
+        if (wrong) setTab(wrong.key);
+      }
+      return answer;
+    },
     null,
   );
   const refused = result?.ok === false ? result : null;
@@ -65,8 +76,26 @@ export default function ProjectForm({
       ?.focus();
   }, [result]);
 
+  const openTab = (key: SectionKey) => {
+    setTab(key);
+    // a tab starts at its top, however far down the last one was read
+    const top = form.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) form.current?.scrollIntoView();
+  };
+
   const submit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+    // The browser can't point at a field in a hidden tab, so the form is
+    // `noValidate` and its first wrong field is brought into view here.
+    const wrong = event.currentTarget.querySelector<HTMLInputElement>(
+      "input:invalid, select:invalid, textarea:invalid",
+    );
+    if (wrong) {
+      const section = wrong.closest<HTMLElement>("[data-section]");
+      flushSync(() => setTab(section?.dataset.section as SectionKey));
+      wrong.reportValidity();
+      return;
+    }
     const input = readProjectForm(event.currentTarget, {
       technologies,
       gallery,
@@ -83,12 +112,26 @@ export default function ProjectForm({
     <FormProvider value={{ formId, errors: refused?.fields ?? {} }}>
       {/* Not `action`: React would empty the fields afterwards, also when the
           project was refused. */}
-      <form ref={form} onChange={() => setEdited(true)} onSubmit={submit}>
+      <form
+        ref={form}
+        noValidate
+        onChange={() => setEdited(true)}
+        onSubmit={submit}
+        className="scroll-mt-6"
+      >
         <div className="grid items-start gap-6 xl:grid-cols-[210px_minmax(0,1fr)]">
-          <SectionNav errors={refused?.fields ?? {}} />
+          <SectionTabs
+            current={tab}
+            onSelect={openTab}
+            errors={refused?.fields ?? {}}
+          />
 
           <div className="grid min-w-0 gap-6">
-            <Section section="basics" text="What visitors see first, on the project card.">
+            <Section
+              section="basics"
+              current={tab}
+              text="What visitors see first, on the project card."
+            >
               <TextField
                 name="title"
                 label="Title"
@@ -166,7 +209,11 @@ export default function ProjectForm({
               />
             </Section>
 
-            <Section section="links" text="The screenshot on the card, and where the work lives.">
+            <Section
+              section="links"
+              current={tab}
+              text="The screenshot on the card, and where the work lives."
+            >
               <CoverField initial={project?.coverImageUrl ?? ""} />
               <div className="grid gap-5 sm:grid-cols-2">
                 <TextField
@@ -188,6 +235,7 @@ export default function ProjectForm({
 
             <Section
               section="story"
+              current={tab}
               text="All optional. An empty part is left out of the project page."
             >
               <TextAreaField
@@ -218,6 +266,7 @@ export default function ProjectForm({
 
             <Section
               section="gallery"
+              current={tab}
               text="Screenshots of single pages, shown as tabs on the project page."
             >
               <GalleryField
@@ -229,7 +278,11 @@ export default function ProjectForm({
               />
             </Section>
 
-            <Section section="publishing" text="Who sees the project, and where it stands.">
+            <Section
+              section="publishing"
+              current={tab}
+              text="Who sees the project, and where it stands."
+            >
               <div className="grid gap-5 sm:grid-cols-2">
                 <SelectField
                   name="status"

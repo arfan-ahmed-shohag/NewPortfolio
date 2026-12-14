@@ -24,13 +24,15 @@ export default function SaveBar({
       : "No changes yet.";
   return (
     <div className="sticky bottom-4 z-10 flex flex-wrap items-center justify-end gap-3 rounded-box border border-border bg-surface p-3 shadow-2xl shadow-background">
-      <div className="mr-auto min-w-0 pl-1 max-sm:w-full">
+      <div
+        className={`mr-auto min-w-0 pl-1 ${error || saved ? "max-sm:w-full" : "max-sm:hidden"}`}
+      >
         {error ? (
           <Notice tone="danger">{error}</Notice>
         ) : saved ? (
           <Notice tone="success">Saved.</Notice>
         ) : (
-          <p className="text-sm text-muted max-sm:hidden">{hint}</p>
+          <p className="text-sm text-muted">{hint}</p>
         )}
       </div>
       <ButtonLink variant="ghost" href="/projects" className="max-sm:flex-1">
