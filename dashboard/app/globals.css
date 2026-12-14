@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (same dark teal theme as the portfolio) ---------- */
+:root {
+  color-scheme: dark;
+  --background: #070b0a;
+  --surface: #0e1c1a;
+  --border: #1f3a36;
+  --accent: #7fe8cf;
+  --accent-deep: #1f6f64;
+  --foreground: #eaf5f2;
+  --muted: #9db5b0;
+  --danger: #ff9a8f;
+  --warning: #f0cf7a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+
+  --font-sans: var(--font-space-grotesk);
+  --font-serif: var(--font-instrument-serif);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* ---------- Shared pieces ---------- */
+@utility heading-page {
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-size: 26px;
+  @media (min-width: 768px) {
+    font-size: 32px;
+  }
+}
+
+/* a bordered block: form sections, the project list, the login box */
+@utility panel {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+
+/* text inputs, selects and textareas */
+@utility control {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  padding: 9px 12px;
+  /* 16px on phones: below that, iOS zooms the page when a field gets focus */
+  font-size: 16px;
+  color: var(--foreground);
+  transition: border-color 0.2s;
+  @media (min-width: 768px) {
+    font-size: 15px;
+  }
+  &::placeholder {
+    color: color-mix(in srgb, var(--muted) 65%, transparent);
+  }
+  &:hover {
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  }
+  &:focus-visible {
+    border-color: var(--accent);
+    outline: 1px solid var(--accent);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+}
+
+/* grey block standing in for content that is loading */
+@utility skeleton {
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 90%, var(--border));
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
