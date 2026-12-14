@@ -19,6 +19,7 @@ Goal: land remote jobs / freelance clients. Dark teal, developer-style, premium 
 - **This Next.js has breaking changes.** Before using unfamiliar Next APIs read `frontend/node_modules/next/dist/docs/` (see `frontend/AGENTS.md`).
 - Icons: `react-icons` (`fa6`). No Framer Motion yet (animations are CSS: `animate-fade-up`, `animate-float-glow`).
 - Path alias: `@/*` → `frontend/*`.
+- `dashboard/`: Next.js app (port 3002, setup in `dashboard/README.md`) where the owner manages projects and categories through the backend. The browser never calls the API: pages read it on the server (`lib/api.ts`), changes go through Server Actions (`lib/actions/`), the token sits in an httpOnly cookie. Input rules live in the backend only. Layout inspired by ExproviaDev/exprovia-core-dashboard (owner's request), in the portfolio's dark teal; the Golden rule above applies here too, with `dashboard/app/globals.css`. Pages left behind stay mounted but hidden (`cacheComponents`), so use `useId` for ids and close dialogs on cleanup.
 
 ## Run
 - Dev: `pnpm --dir frontend dev` (or the `frontend` entry in `.claude/launch.json` for the in-app preview).
