@@ -1,6 +1,6 @@
 # Portfolio dashboard
 
-Where the portfolio's projects and categories are managed. Next.js, talking to the API in `../backend`.
+Where the portfolio's projects, categories and companies are managed. Next.js, talking to the API in `../backend`.
 
 ```bash
 pnpm install
