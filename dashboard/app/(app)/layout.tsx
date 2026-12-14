@@ -28,7 +28,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           <UserMenu />
         </Suspense>
       </header>
-      <main className="mx-auto w-full max-w-6xl px-5 py-8 lg:px-10 lg:py-10">
+      <main className="w-full min-w-0 px-5 py-8 lg:px-10 lg:py-10">
         {children}
       </main>
     </div>
