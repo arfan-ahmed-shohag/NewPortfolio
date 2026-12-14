@@ -27,6 +27,7 @@ export default function LoginForm() {
             name="email"
             type="email"
             autoComplete="username"
+            placeholder="you@example.com"
             required
             defaultValue={state.email}
             className="control pl-11"
@@ -40,6 +41,7 @@ export default function LoginForm() {
             id="password"
             name="password"
             autoComplete="current-password"
+            placeholder="Your password"
             required
             className="pl-11"
           />
