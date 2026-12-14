@@ -24,7 +24,7 @@ import { JwtAuthProvider } from './jwt-auth.provider.js';
         refreshToken: false,
       }),
     }),
-    // Only the login route uses the guard.
+    // Only the login and chat routes use the guard.
     ThrottlerModule.forRoot([{ ttl: minutes(1), limit: 10 }]),
     UsersModule,
   ],
