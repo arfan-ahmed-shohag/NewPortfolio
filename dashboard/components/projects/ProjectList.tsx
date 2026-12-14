@@ -3,7 +3,7 @@ import { readFilters, toQuery } from "@/lib/projectFilters";
 import type { CategoryWithCount, ProjectPage } from "@/lib/types";
 import Pagination from "./Pagination";
 import ProjectFilterBar from "./ProjectFilterBar";
-import ProjectRow from "./ProjectRow";
+import ProjectTable from "./ProjectTable";
 
 export default async function ProjectList({
   searchParams,
@@ -30,13 +30,9 @@ export default async function ProjectList({
         {total === 1 ? "1 project" : `${total} projects`}
       </p>
       {items.length > 0 ? (
-        <ul className="panel divide-y divide-border">
-          {items.map((project) => (
-            <ProjectRow key={project.id} project={project} />
-          ))}
-        </ul>
+        <ProjectTable projects={items} />
       ) : (
-        <p className="panel p-6 text-muted">
+        <p className="panel px-6 py-12 text-center text-muted">
           {filterQuery
             ? "No project matches. Try another search or clear the filters."
             : "No projects yet. Add the first one."}

@@ -10,7 +10,7 @@ const colors: Record<ProjectStatus, string> = {
 export default function StatusBadge({ status }: { status: ProjectStatus }) {
   return (
     <span
-      className={`inline-block rounded-full border px-2.5 py-0.5 text-[13px] font-medium ${colors[status]}`}
+      className={`inline-block rounded-badge border px-2 py-0.5 text-[13px] font-medium ${colors[status]}`}
     >
       {statusLabels[status]}
     </span>

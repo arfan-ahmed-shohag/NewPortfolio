@@ -8,8 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import Button, { ButtonLink } from "@/components/ui/Button";
-import Notice from "@/components/ui/Notice";
+import Switch from "@/components/ui/Switch";
 import type { ActionResult } from "@/lib/actionResult";
 import { saveProject } from "@/lib/actions/projects";
 import { roleLabels, statusLabels, workTypeLabels } from "@/lib/labels";
@@ -24,9 +23,12 @@ import CategoryField from "./CategoryField";
 import CoverField from "./CoverField";
 import { FormProvider } from "./FormContext";
 import GalleryField from "./GalleryField";
+import SaveBar from "./SaveBar";
 import Section from "./Section";
+import SectionNav from "./SectionNav";
 import TechnologiesField from "./TechnologiesField";
 import { SelectField, TextAreaField, TextField } from "./fields";
+import { useUnsavedWarning } from "./useUnsavedWarning";
 
 type ProjectFormProps = {
   /** Left out to add a new project. */
@@ -52,7 +54,9 @@ export default function ProjectForm({
       saveProject(project?.id ?? null, input),
     null,
   );
-  const errors = result?.ok === false ? result.fields : {};
+  const refused = result?.ok === false ? result : null;
+  const unsaved = edited || pending || refused !== null;
+  useUnsavedWarning(unsaved);
 
   useEffect(() => {
     if (result?.ok !== false) return;
@@ -61,36 +65,30 @@ export default function ProjectForm({
       ?.focus();
   }, [result]);
 
-  return (
-    <FormProvider value={{ formId, errors }}>
-      <form
-        ref={form}
-        onChange={() => setEdited(true)}
-        // Not `action`: React would empty the fields afterwards, also when the
-        // project was refused.
-        onSubmit={(event) => {
-          event.preventDefault();
-          const input = readProjectForm(event.currentTarget, {
-            technologies,
-            gallery,
-          });
-          // the stored Cloudinary name belongs to the old cover
-          if (project && input.coverImageUrl !== (project.coverImageUrl ?? "")) {
-            input.coverImageId = null;
-          }
-          setEdited(false);
-          startTransition(() => save(input));
-        }}
-      >
-        <datalist id={`${formId}-companies`}>
-          {options.companies.map((name) => (
-            <option key={name} value={name} />
-          ))}
-        </datalist>
+  const submit = (event: React.SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const input = readProjectForm(event.currentTarget, {
+      technologies,
+      gallery,
+    });
+    // the stored Cloudinary name belongs to the old cover
+    if (project && input.coverImageUrl !== (project.coverImageUrl ?? "")) {
+      input.coverImageId = null;
+    }
+    setEdited(false);
+    startTransition(() => save(input));
+  };
 
-        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+  return (
+    <FormProvider value={{ formId, errors: refused?.fields ?? {} }}>
+      {/* Not `action`: React would empty the fields afterwards, also when the
+          project was refused. */}
+      <form ref={form} onChange={() => setEdited(true)} onSubmit={submit}>
+        <div className="grid items-start gap-6 xl:grid-cols-[210px_minmax(0,1fr)]">
+          <SectionNav errors={refused?.fields ?? {}} />
+
           <div className="grid min-w-0 gap-6">
-            <Section title="Basics">
+            <Section section="basics" text="What visitors see first, on the project card.">
               <TextField
                 name="title"
                 label="Title"
@@ -98,22 +96,27 @@ export default function ProjectForm({
                 maxLength={150}
                 defaultValue={project?.title}
               />
-              <TextField
-                name="slug"
-                label="Slug"
-                required={Boolean(project)}
-                maxLength={120}
-                pattern="[A-Za-z0-9]+(-[A-Za-z0-9]+)*"
-                title="Letters, numbers and single hyphens"
-                placeholder={project ? undefined : "Made from the title"}
-                hint="The project's address: /projects/slug"
-                defaultValue={project?.slug}
-              />
+              <div className="grid gap-5 sm:grid-cols-2">
+                <CategoryField
+                  categories={categories}
+                  initial={project?.category.id}
+                />
+                <TextField
+                  name="slug"
+                  label="Slug"
+                  required={Boolean(project)}
+                  maxLength={120}
+                  pattern="[A-Za-z0-9]+(-[A-Za-z0-9]+)*"
+                  title="Letters, numbers and single hyphens"
+                  placeholder={project ? undefined : "Made from the title"}
+                  hint="The end of its address: /projects/…"
+                  defaultValue={project?.slug}
+                />
+              </div>
               <TextAreaField
                 name="summary"
                 label="Summary"
                 required
-                rows={3}
                 maxLength={500}
                 hint="Shown on the project card."
                 defaultValue={project?.summary}
@@ -135,6 +138,11 @@ export default function ProjectForm({
                   hint="Where you built it. Leave empty if none."
                   defaultValue={project?.company ?? ""}
                 />
+                <datalist id={`${formId}-companies`}>
+                  {options.companies.map((name) => (
+                    <option key={name} value={name} />
+                  ))}
+                </datalist>
                 <SelectField
                   name="role"
                   label="Your role"
@@ -158,42 +166,58 @@ export default function ProjectForm({
               />
             </Section>
 
+            <Section section="links" text="The screenshot on the card, and where the work lives.">
+              <CoverField initial={project?.coverImageUrl ?? ""} />
+              <div className="grid gap-5 sm:grid-cols-2">
+                <TextField
+                  name="liveUrl"
+                  label="Live site"
+                  type="url"
+                  placeholder="https://…"
+                  defaultValue={project?.liveUrl ?? ""}
+                />
+                <TextField
+                  name="githubUrl"
+                  label="GitHub"
+                  type="url"
+                  placeholder="https://github.com/…"
+                  defaultValue={project?.githubUrl ?? ""}
+                />
+              </div>
+            </Section>
+
             <Section
-              title="Case study"
+              section="story"
               text="All optional. An empty part is left out of the project page."
             >
               <TextAreaField
                 name="overview"
                 label="Overview"
-                rows={4}
                 maxLength={10000}
                 defaultValue={project?.overview ?? ""}
               />
               <TextAreaField
                 name="challenge"
                 label="Challenge"
-                rows={4}
                 maxLength={10000}
                 defaultValue={project?.challenge ?? ""}
               />
               <TextAreaField
                 name="solution"
                 label="Solution"
-                rows={4}
                 maxLength={10000}
                 defaultValue={project?.solution ?? ""}
               />
               <TextAreaField
                 name="features"
                 label="Features"
-                rows={5}
                 hint="One per line."
                 defaultValue={project?.features.join("\n")}
               />
             </Section>
 
             <Section
-              title="Gallery"
+              section="gallery"
               text="Screenshots of single pages, shown as tabs on the project page."
             >
               <GalleryField
@@ -204,79 +228,44 @@ export default function ProjectForm({
                 }}
               />
             </Section>
-          </div>
 
-          <div className="grid min-w-0 gap-6">
-            <Section title="Publishing">
-              <SelectField
-                name="status"
-                label="Status"
-                options={statusLabels}
-                hint="Only published projects are public."
-                defaultValue={project?.status ?? "DRAFT"}
-              />
-              <CategoryField
-                categories={categories}
-                initial={project?.category.id}
-              />
-              <TextField
-                name="sortOrder"
-                label="Order"
-                type="number"
-                min={0}
-                max={10000}
-                step={1}
-                required
-                hint="Lower numbers come first."
-                defaultValue={project?.sortOrder ?? 0}
-              />
-              <label className="flex items-center gap-3 text-[15px]">
-                <input
-                  type="checkbox"
-                  name="isFeatured"
-                  defaultChecked={project?.isFeatured}
-                  className="size-5 accent-accent"
+            <Section section="publishing" text="Who sees the project, and where it stands.">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <SelectField
+                  name="status"
+                  label="Status"
+                  options={statusLabels}
+                  hint="Only published projects are public."
+                  defaultValue={project?.status ?? "DRAFT"}
                 />
-                Featured on the home page
-              </label>
+                <TextField
+                  name="sortOrder"
+                  label="Order"
+                  type="number"
+                  min={0}
+                  max={10000}
+                  step={1}
+                  required
+                  hint="Lower numbers come first."
+                  defaultValue={project?.sortOrder ?? 0}
+                />
+              </div>
+              <Switch
+                name="isFeatured"
+                label="Featured"
+                hint="Show it on the home page."
+                defaultChecked={project?.isFeatured}
+              />
             </Section>
 
-            <Section title="Cover and links">
-              <CoverField initial={project?.coverImageUrl ?? ""} />
-              <TextField
-                name="liveUrl"
-                label="Live site"
-                type="url"
-                placeholder="https://…"
-                defaultValue={project?.liveUrl ?? ""}
-              />
-              <TextField
-                name="githubUrl"
-                label="GitHub"
-                type="url"
-                placeholder="https://github.com/…"
-                defaultValue={project?.githubUrl ?? ""}
-              />
-            </Section>
+            <SaveBar
+              adding={!project}
+              pending={pending}
+              unsaved={unsaved}
+              saved={result?.ok === true && !unsaved}
+              error={edited || pending ? undefined : refused?.message}
+            />
           </div>
-        </div>
-
-        <div className="sticky bottom-0 z-10 -mx-5 mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-border bg-background px-5 py-4 lg:-mx-10 lg:px-10">
-          {result && !pending && !edited && (
-            <div className="mr-auto min-w-0">
-              {result.ok ? (
-                <Notice tone="success">Saved.</Notice>
-              ) : (
-                <Notice tone="danger">{result.message}</Notice>
-              )}
-            </div>
-          )}
-          <ButtonLink variant="ghost" href="/projects">
-            {project ? "Back to projects" : "Cancel"}
-          </ButtonLink>
-          <Button type="submit" disabled={pending}>
-            {pending ? "Saving…" : project ? "Save changes" : "Add project"}
-          </Button>
         </div>
       </form>
     </FormProvider>

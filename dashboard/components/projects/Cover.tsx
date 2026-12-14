@@ -16,7 +16,7 @@ export default function Cover({
 }) {
   const [broken, setBroken] = useState<string | null>(null);
   return (
-    <span className="relative flex size-full items-center justify-center overflow-hidden rounded-lg border border-border bg-background text-muted">
+    <span className="relative flex size-full items-center justify-center overflow-hidden rounded-control border border-border bg-background text-muted">
       <FaImage aria-hidden className="size-4" />
       {url && url !== broken && (
         // The link can be to any host, which next/image would refuse.

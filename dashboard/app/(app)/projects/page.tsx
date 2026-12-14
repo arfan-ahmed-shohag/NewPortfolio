@@ -5,19 +5,22 @@ import ProjectList, {
   ProjectListSkeleton,
 } from "@/components/projects/ProjectList";
 import { ButtonLink } from "@/components/ui/Button";
+import PageHeader from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = { title: "Projects" };
 
 export default function ProjectsPage({ searchParams }: PageProps<"/projects">) {
   return (
     <>
-      <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="heading-page">Projects</h1>
+      <PageHeader
+        title="Projects"
+        text="Every project of the portfolio. Open one to change it."
+      >
         <ButtonLink href="/projects/new">
           <FaPlus aria-hidden className="size-3.5" />
           Add project
         </ButtonLink>
-      </div>
+      </PageHeader>
       <Suspense fallback={<ProjectListSkeleton />}>
         <ProjectList searchParams={searchParams} />
       </Suspense>

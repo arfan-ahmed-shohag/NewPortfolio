@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import FormSkeleton from "@/components/projects/form/FormSkeleton";
 import ProjectForm from "@/components/projects/form/ProjectForm";
-import ConfirmDelete from "@/components/ui/ConfirmDelete";
-import { deleteProject } from "@/lib/actions/projects";
+import DeleteCard from "@/components/projects/DeleteCard";
+import StatusBadge from "@/components/projects/StatusBadge";
+import PageHeader from "@/components/ui/PageHeader";
 import { ApiError, query } from "@/lib/api";
+import { formatDate } from "@/lib/format";
 import type { CategoryWithCount, Project, ProjectOptions } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Edit project" };
@@ -34,16 +36,16 @@ async function EditProject({ params }: { params: Params }) {
   ]);
   return (
     <>
-      <div className="mb-7 flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0 flex-1 basis-64">
-          <h1 className="heading-page">Edit project</h1>
-          <p className="mt-1 text-muted">{project.title}</p>
-        </div>
-        <ConfirmDelete
-          name={project.title}
-          text="Its gallery goes with it. This can't be undone."
-          action={deleteProject.bind(null, id, true)}
-        />
+      <PageHeader
+        title={project.title}
+        back={{ href: "/projects", label: "All projects" }}
+      />
+      <div className="-mt-4 mb-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+        <StatusBadge status={project.status} />
+        <span className="font-mono text-[13px] break-all">
+          /projects/{project.slug}
+        </span>
+        <span>Last changed {formatDate(project.updatedAt)}</span>
       </div>
       <ProjectForm
         key={id}
@@ -51,6 +53,7 @@ async function EditProject({ params }: { params: Params }) {
         categories={categories}
         options={options}
       />
+      <DeleteCard project={project} />
     </>
   );
 }

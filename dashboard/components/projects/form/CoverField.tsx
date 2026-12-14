@@ -8,9 +8,9 @@ import { TextField } from "./fields";
 export default function CoverField({ initial }: { initial: string }) {
   const [url, setUrl] = useState(initial);
   return (
-    <div className="grid gap-4">
-      <span className="block aspect-[5/4] w-full">
-        <Cover url={url.trim() || null} width={320} height={256} />
+    <div className="grid items-center gap-5 sm:grid-cols-[180px_minmax(0,1fr)]">
+      <span className="block aspect-[5/4] w-full max-w-[260px]">
+        <Cover url={url.trim() || null} width={180} height={144} />
       </span>
       <TextField
         name="coverImageUrl"

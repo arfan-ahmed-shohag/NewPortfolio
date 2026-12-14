@@ -9,15 +9,22 @@ const FormContext = createContext<FormContextValue | null>(null);
 
 export const FormProvider = FormContext;
 
+function useFormContext() {
+  const context = use(FormContext);
+  if (!context) throw new Error("This needs a FormProvider around it");
+  return context;
+}
+
+export const useFormId = () => useFormContext().formId;
+
 /**
  * Props that tie a control, its label and its error together. Ids start with
  * the form's own: the pages left behind stay in the document, hidden.
  */
 export function useField(name: string) {
-  const context = use(FormContext);
-  if (!context) throw new Error("useField needs a FormProvider");
-  const id = `${context.formId}-${name}`;
-  const error = context.errors[name];
+  const { formId, errors } = useFormContext();
+  const id = `${formId}-${name}`;
+  const error = errors[name];
   return {
     error,
     control: {

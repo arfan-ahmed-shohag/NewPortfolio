@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import AddCategory from "@/components/categories/AddCategory";
 import CategoryRow from "@/components/categories/CategoryRow";
+import PageHeader from "@/components/ui/PageHeader";
 import { query } from "@/lib/api";
 import type { CategoryWithCount } from "@/lib/types";
 
@@ -24,7 +25,10 @@ async function CategoryList() {
 export default function CategoriesPage() {
   return (
     <>
-      <h1 className="heading-page mb-7">Categories</h1>
+      <PageHeader
+        title="Categories"
+        text="Every project belongs to one. A category with projects can't be deleted."
+      />
       <AddCategory />
       <Suspense fallback={<div aria-hidden className="skeleton h-60" />}>
         <CategoryList />
