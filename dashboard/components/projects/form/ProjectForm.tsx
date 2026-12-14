@@ -16,6 +16,7 @@ import { createCompany } from "@/lib/actions/companies";
 import { saveProject } from "@/lib/actions/projects";
 import { roleLabels, statusLabels, workTypeLabels } from "@/lib/labels";
 import { readProjectForm } from "@/lib/projectForm";
+import { slugify } from "@/lib/slugify";
 import type {
   Category,
   Company,
@@ -55,6 +56,10 @@ export default function ProjectForm({
   const form = useRef<HTMLFormElement>(null);
   const [technologies, setTechnologies] = useState(project?.technologies ?? []);
   const [gallery, setGallery] = useState(project?.gallery ?? []);
+  const [slug, setSlug] = useState(project?.slug ?? "");
+  // A new project's slug follows its title until it is typed by hand. A saved
+  // one stays: changing it would break links to the project.
+  const [slugFollows, setSlugFollows] = useState(!project);
   const [edited, setEdited] = useState(false);
   const [tab, setTab] = useState<SectionKey>(sections[0].key);
   const [result, save, pending] = useActionState(
@@ -143,6 +148,9 @@ export default function ProjectForm({
                 required
                 maxLength={150}
                 defaultValue={project?.title}
+                onChange={({ target }) => {
+                  if (slugFollows) setSlug(slugify(target.value));
+                }}
               />
               <div className="grid gap-5 sm:grid-cols-2">
                 <PickField
@@ -164,8 +172,16 @@ export default function ProjectForm({
                   pattern="[A-Za-z0-9]+(-[A-Za-z0-9]+)*"
                   title="Letters, numbers and single hyphens"
                   placeholder={project ? undefined : "Made from the title"}
-                  hint="The end of its address: /projects/…"
-                  defaultValue={project?.slug}
+                  hint={
+                    project
+                      ? "The end of its address. Changing it breaks old links."
+                      : "Filled in from the title. You can change it."
+                  }
+                  value={slug}
+                  onChange={({ target }) => {
+                    setSlug(target.value);
+                    setSlugFollows(!project && target.value === "");
+                  }}
                 />
               </div>
               <TextAreaField
