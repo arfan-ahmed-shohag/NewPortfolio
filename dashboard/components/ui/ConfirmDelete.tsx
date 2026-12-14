@@ -61,7 +61,7 @@ export default function ConfirmDelete({
       <dialog
         ref={dialog}
         aria-labelledby={titleId}
-        className="m-auto w-[calc(100%-40px)] max-w-md rounded-2xl border border-border bg-surface p-6 text-foreground backdrop:bg-background/80"
+        className="m-auto w-[calc(100%-40px)] max-w-md rounded-card border border-border bg-surface p-6 text-foreground backdrop:bg-background/80"
       >
         <h2 id={titleId} className="text-lg font-semibold break-words">
           {blocked ? `“${name}” is in use` : `Delete “${name}”?`}

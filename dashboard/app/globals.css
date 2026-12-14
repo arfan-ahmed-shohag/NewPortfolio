@@ -25,8 +25,20 @@
   --color-danger: var(--danger);
   --color-warning: var(--warning);
 
+  /* corners: cards 20px, boxes inside them 14px, controls 10px, badges 6px */
+  --radius-card: 20px;
+  --radius-box: 14px;
+  --radius-control: 10px;
+  --radius-badge: 6px;
+
   --font-sans: var(--font-space-grotesk);
   --font-serif: var(--font-instrument-serif);
+  --font-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+/* a focused field scrolls clear of the form's save bar */
+html {
+  scroll-padding-bottom: 120px;
 }
 
 body {
@@ -44,17 +56,47 @@ body {
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  font-size: 26px;
+  font-size: 28px;
   @media (min-width: 768px) {
-    font-size: 32px;
+    font-size: 34px;
   }
 }
 
 /* a bordered block: form sections, the project list, the login box */
 @utility panel {
   border: 1px solid var(--border);
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  box-shadow: 0 12px 32px -20px color-mix(in srgb, var(--accent-deep) 60%, transparent);
+}
+
+/* soft glow behind a page (decoration); the parent is `relative isolate` */
+@utility brand-glow {
+  background:
+    radial-gradient(
+      520px 420px at 0% 0%,
+      color-mix(in srgb, var(--accent-deep) 38%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      560px 460px at 100% 35%,
+      color-mix(in srgb, var(--accent-deep) 26%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      480px 380px at 40% 100%,
+      color-mix(in srgb, var(--accent) 8%, transparent),
+      transparent
+    );
+}
+
+/* small spaced capitals above a group */
+@utility eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 /* text inputs, selects and textareas */
@@ -62,9 +104,10 @@ body {
   width: 100%;
   min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--background);
-  padding: 9px 12px;
+  min-height: 44px;
+  padding: 9px 14px;
   /* 16px on phones: below that, iOS zooms the page when a field gets focus */
   font-size: 16px;
   color: var(--foreground);
@@ -89,7 +132,7 @@ body {
 
 /* grey block standing in for content that is loading */
 @utility skeleton {
-  border-radius: 10px;
+  border-radius: var(--radius-box);
   background: color-mix(in srgb, var(--surface) 90%, var(--border));
   animation: pulse 1.6s ease-in-out infinite;
 }

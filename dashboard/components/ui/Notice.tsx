@@ -15,7 +15,7 @@ export default function Notice({
   return (
     <p
       role={tone === "danger" ? "alert" : "status"}
-      className={`rounded-lg border px-3 py-2 text-sm ${colors}`}
+      className={`rounded-control border px-3 py-2 text-sm ${colors}`}
     >
       {children}
     </p>

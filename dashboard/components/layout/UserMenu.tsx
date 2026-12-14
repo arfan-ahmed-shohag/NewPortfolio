@@ -1,25 +1,40 @@
 import { FaArrowRightFromBracket } from "react-icons/fa6";
+import Button from "@/components/ui/Button";
 import { logout } from "@/lib/actions/auth";
-import { query } from "@/lib/api";
-import type { User } from "@/lib/types";
+import { getUser } from "@/lib/api";
 
+/** Who is signed in, and the way out. Only the button on small screens. */
 export default async function UserMenu() {
-  const user = await query<User>("/auth/me");
+  const user = await getUser();
+  const initials = user.name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word.charAt(0).toUpperCase())
+    .join("");
   return (
-    <div className="flex items-center gap-3">
-      <div className="hidden min-w-0 flex-1 sm:block">
-        <p className="truncate text-sm font-medium">{user.name}</p>
-        <p className="truncate text-[13px] text-muted">{user.email}</p>
+    <div className="lg:rounded-box lg:border lg:border-border lg:bg-background/60 lg:p-3">
+      <div className="mb-3 hidden items-center gap-3 lg:flex">
+        <span
+          aria-hidden
+          className="flex size-10 shrink-0 items-center justify-center rounded-control bg-accent text-sm font-bold text-background"
+        >
+          {initials}
+        </span>
+        <div className="min-w-0">
+          <p className="truncate text-sm font-semibold">{user.name}</p>
+          <p className="truncate text-[13px] text-muted">{user.email}</p>
+        </div>
       </div>
       <form action={logout}>
-        <button
+        <Button
           type="submit"
+          variant="ghost"
           aria-label="Sign out"
-          title="Sign out"
-          className="flex size-10 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:border-accent/60 hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+          className="w-full max-lg:px-3"
         >
           <FaArrowRightFromBracket aria-hidden className="size-4" />
-        </button>
+          <span className="max-sm:sr-only">Sign out</span>
+        </Button>
       </form>
     </div>
   );

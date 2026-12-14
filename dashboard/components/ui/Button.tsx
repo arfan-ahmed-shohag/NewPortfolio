@@ -4,7 +4,7 @@ import type { ComponentProps } from "react";
 type Variant = "primary" | "ghost" | "danger";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-lg border text-[15px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-control border text-[15px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
   primary:
@@ -21,7 +21,7 @@ type Look = {
 };
 
 const classes = ({ variant = "primary", icon }: Look, className: string) =>
-  `${base} ${variants[variant]} ${icon ? "size-10 shrink-0" : "px-4 py-2"} ${className}`;
+  `${base} ${variants[variant]} ${icon ? "size-10 shrink-0" : "min-h-11 px-5 py-2"} ${className}`;
 
 export default function Button({
   variant,
