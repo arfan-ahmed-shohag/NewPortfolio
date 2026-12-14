@@ -23,7 +23,7 @@ export async function login(
     if (!(error instanceof ApiError)) throw error;
     return { error: loginError(error), email };
   }
-  redirect("/projects");
+  redirect("/");
 }
 
 function loginError({ status, message }: ApiError) {
