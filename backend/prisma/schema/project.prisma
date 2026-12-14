@@ -5,7 +5,7 @@ model Project {
     categoryId String
     category Category @relation(fields: [categoryId], references: [id])
     companyId String?
-    company Company? @relation(fields: [companyId], references: [id])
+    company Company? @relation(fields: [companyId], references: [id], onDelete: Restrict)
     summary String
     role ProjectRole @default(FULLSTACK_DEVELOPER)
     client String
