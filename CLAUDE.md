@@ -13,7 +13,8 @@ Goal: land remote jobs / freelance clients. Dark teal, developer-style, premium 
 - Before finishing any task, grep `frontend/components` and `frontend/app` for `#[0-9a-fA-F]{3,8}`, `rgb(`, `font-[` and default palette colors; there must be zero hits outside `globals.css`.
 
 ## Stack
-- Repo root has `frontend/` only (Next.js **16.4**, React 19, Tailwind **4**, TypeScript, pnpm). No backend yet.
+- `frontend/`: the public site (Next.js **16.4**, React 19, Tailwind **4**, TypeScript, pnpm). It does not call the backend yet; only connect it when the owner asks.
+- `backend/`: NestJS 12 + Prisma 7 + PostgreSQL API for projects and categories (endpoints and setup in `backend/README.md`). Every route needs the dashboard's bearer token unless it has `@Public()`: visitors read `/api/projects` and `/api/categories`, the dashboard writes through `/api/admin/*`. Local database = `backend/docker-compose.yml` (pgvector image on port 5435, chosen for the RAG feature planned later; the `vector` extension is not created yet). Never run `migrate dev`, the seeds or tests against the live Neon database.
 - `next.config.ts` has `cacheComponents: true` → don't call `Date.now()`, `Math.random()` etc. during server render (that's why hero stats are static).
 - **This Next.js has breaking changes.** Before using unfamiliar Next APIs read `frontend/node_modules/next/dist/docs/` (see `frontend/AGENTS.md`).
 - Icons: `react-icons` (`fa6`). No Framer Motion yet (animations are CSS: `animate-fade-up`, `animate-float-glow`).
@@ -22,6 +23,7 @@ Goal: land remote jobs / freelance clients. Dark teal, developer-style, premium 
 ## Run
 - Dev: `pnpm --dir frontend dev` (or the `frontend` entry in `.claude/launch.json` for the in-app preview).
 - Check: `pnpm exec tsc --noEmit` and `pnpm lint` inside `frontend/`.
+- Backend: `docker compose up -d --wait`, then `pnpm start:dev` inside `backend/` (port 4000); check with `pnpm test` and `pnpm test:e2e` (they use their own `portfolio_test` database).
 - **If styles/fonts look stale in dev** (Turbopack CSS cache bug, happens often after editing `globals.css`): stop server, `rm -rf frontend/.next`, restart. Verify new CSS in the browser before trusting a screenshot.
 
 ## Project structure (frontend/)

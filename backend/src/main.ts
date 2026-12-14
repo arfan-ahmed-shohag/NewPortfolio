@@ -1,16 +1,13 @@
 import { NestFactory } from '@nestjs/core';
-import {
-  AppModule
-} from './app.module.js';
+import { AppModule } from './app.module.js';
+import { setupApp } from './app.setup.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(
-    AppModule,
-  );
+  const app = await NestFactory.create(AppModule);
 
-  app.setGlobalPrefix('api');
+  setupApp(app);
   app.enableShutdownHooks();
-  
+
   await app.listen(process.env.PORT ?? 3000);
 }
 // No top-level await: Vercel captures app.listen() inside bootstrap() and the
