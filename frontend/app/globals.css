@@ -51,6 +51,17 @@ body {
 
 @utility section-y {
   padding-block: var(--section-y);
+
+  /* below the fold: skipped while the page loads, then laid out one by one
+     (layout/SectionWarmup). The size is a usual section's, used until then. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1400px;
+  @media (min-width: 1024px) {
+    contain-intrinsic-size: auto 900px;
+  }
+  &[data-ready] {
+    content-visibility: visible;
+  }
 }
 
 /* Soft glow that sits INSIDE a section: its top stays below the section edge and
@@ -213,6 +224,13 @@ body {
   }
 }
 
+/* the graphic rests while it is off screen */
+.tech-orbit {
+  content-visibility: auto;
+  /* room for the glow of the cards at its edge */
+  overflow-clip-margin: 48px;
+}
+
 /* layered discs built up like a stepped dome: the outer disc is the lowest and
    darkest, each disc inside it is placed on top of the previous one and is lighter,
    so the centre is the highest point. Light comes from above (rim highlight on top,
@@ -335,7 +353,7 @@ body {
    gradient angle itself repainted every card on every frame: that was the scroll lag.)
    Each ring still costs the GPU two large layers, so it only exists near the screen
    (content-visibility) and fades out while the page scrolls (.page-scrolling on <html>,
-   set by layout/PauseOffscreen). */
+   set by layout/ScrollState). */
 .card-glow-border {
   position: absolute;
   inset: 0;
@@ -359,6 +377,18 @@ body {
 
 .page-scrolling .card-glow-border {
   opacity: 0;
+}
+
+/* started again when the scroll ends: a light that starts in a card still invisible (its
+   scroll reveal) never moves to the GPU */
+.page-scrolling .card-glow-border > span {
+  animation: none;
+}
+
+/* the rest just waits */
+.page-scrolling :is(.animate-float-glow, .signal-dash),
+.page-scrolling :is(.node-card, .core-glow)::after {
+  animation-play-state: paused;
 }
 
 /* pulsing dots are a layer each too */
@@ -557,5 +587,36 @@ html.page-transitioning body {
   }
   .card-glow-border {
     display: none;
+  }
+}
+
+/* ---------- Weak devices (data-lite on <html>, lib/device.ts) ---------- */
+
+/* no endless animations and no entrance waiting: the page is simply there. Only what the
+   visitor does (hover, open, filter) still moves. */
+[data-lite] {
+  /* every kind of shadow makes a weak GPU stop for up to 0.2s the first time it scrolls
+     into view; the borders carry the look on their own */
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    filter: none !important;
+  }
+  .card-glow-border,
+  .signal-dash,
+  .animate-ping {
+    display: none;
+  }
+  .animate-float-glow,
+  .node-card::after,
+  .core-glow::after,
+  .animate-rise,
+  .animate-card-in {
+    animation: none;
+  }
+  .animate-fade-up {
+    animation: none;
+    opacity: 1;
   }
 }

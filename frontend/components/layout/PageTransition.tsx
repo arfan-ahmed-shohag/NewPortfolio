@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { wantsLessMotion } from "@/lib/device";
 import { getLenis } from "@/lib/smoothScroll";
 
 /** must match the .page-leave duration in globals.css */
@@ -59,7 +60,7 @@ export default function PageTransition() {
   // leave: hold the navigation until the old page has faded out
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (wantsLessMotion()) return;
       const href = internalDestination(event);
       const main = document.querySelector("main");
       if (!href || !main) return;
@@ -97,7 +98,7 @@ export default function PageTransition() {
     releaseScroll();
 
     const main = document.querySelector("main");
-    if (!main || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!main || wantsLessMotion()) return;
 
     window.clearTimeout(timer.current);
     clear(main);
