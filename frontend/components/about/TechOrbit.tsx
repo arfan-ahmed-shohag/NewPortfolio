@@ -25,7 +25,7 @@ export default function TechOrbit() {
     <div
       role="img"
       aria-label="Skills: React, Next.js, Node.js, Express, PostgreSQL and WordPress"
-      className="pause-offscreen @container relative mx-auto aspect-square w-full max-w-[540px]"
+      className="tech-orbit @container relative mx-auto aspect-square w-full max-w-[540px]"
     >
       {/* soft glow behind everything */}
       <div

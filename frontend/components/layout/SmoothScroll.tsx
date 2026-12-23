@@ -3,7 +3,9 @@
 import { useEffect } from "react";
 import type Lenis from "lenis";
 import type { LenisOptions } from "lenis";
+import { markLite, wantsLessMotion } from "@/lib/device";
 import { setLenis } from "@/lib/smoothScroll";
+import { whenIdle } from "@/lib/whenIdle";
 import { anchorGlide, createWheelGlide } from "@/lib/wheelGlide";
 
 /**
@@ -65,19 +67,10 @@ function watchFrames(lenis: Lenis, onSlow: () => void) {
   });
 }
 
-/** run when the browser has nothing else to do (Safari < 18 has no requestIdleCallback) */
-function whenIdle(task: () => void) {
-  if (typeof window.requestIdleCallback === "function") {
-    const id = window.requestIdleCallback(task, { timeout: 2000 });
-    return () => window.cancelIdleCallback(id);
-  }
-  const id = setTimeout(task, 300);
-  return () => clearTimeout(id);
-}
-
 export default function SmoothScroll() {
   useEffect(() => {
-    if (!window.matchMedia(FINE_POINTER).matches) return;
+    // a weak computer scrolls best by itself: Lenis needs the main thread for every frame
+    if (wantsLessMotion() || !window.matchMedia(FINE_POINTER).matches) return;
 
     let lenis: Lenis | undefined;
     let cancelled = false;
@@ -100,7 +93,10 @@ export default function SmoothScroll() {
         });
         lenis = created;
         setLenis(created);
-        watchFrames(created, stop);
+        watchFrames(created, () => {
+          markLite();
+          stop();
+        });
       });
     });
 

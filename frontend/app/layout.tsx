@@ -4,12 +4,14 @@ import { Space_Grotesk, Instrument_Serif } from "next/font/google";
 import Footer from "@/components/footer/Footer";
 import Navbar from "@/components/layout/Navbar";
 import PageTransition from "@/components/layout/PageTransition";
-import PauseOffscreen from "@/components/layout/PauseOffscreen";
 import ScrollEffects from "@/components/layout/ScrollEffects";
+import ScrollState from "@/components/layout/ScrollState";
+import SectionWarmup from "@/components/layout/SectionWarmup";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import SocialRail from "@/components/layout/SocialRail";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import { site } from "@/data/site";
+import { liteScript } from "@/lib/device";
 import { siteUrl } from "@/lib/seo";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -44,8 +46,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       // lets Next skip smooth scrolling while it switches pages
       data-scroll-behavior="smooth"
+      // liteScript may add data-lite before React starts
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: liteScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <SmoothScroll />
         <Navbar />
@@ -53,10 +60,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <WhatsAppButton />
-        <PauseOffscreen />
+        <ScrollState />
         <Suspense fallback={null}>
           <PageTransition />
           <ScrollEffects />
+          <SectionWarmup />
         </Suspense>
       </body>
     </html>
