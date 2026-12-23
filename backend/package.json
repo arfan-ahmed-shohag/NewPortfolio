@@ -25,6 +25,9 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts"
   },
   "dependencies": {
+    "@langchain/core": "^1.5.4",
+    "@langchain/openai": "^1.8.8",
+    "@langchain/pgvector": "^0.1.0",
     "@nestjs/authentication": "^1.0.0",
     "@nestjs/common": "^12.0.1",
     "@nestjs/config": "^12.1.1",
