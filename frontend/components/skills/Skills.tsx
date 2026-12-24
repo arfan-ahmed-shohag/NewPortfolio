@@ -42,19 +42,16 @@ export default function Skills() {
 
         <div className="grid w-full gap-4 md:grid-cols-2 lg:grid-cols-6">
           <SkillCard
-            glowDelay="0s"
             {...byId.frontend}
             visual={<FrontendDiagram />}
             className="md:col-span-2 lg:col-span-4"
           />
           <SkillCard
-            glowDelay="-1.4s"
             {...byId.databases}
             visual={<DatabaseDiagram />}
             className="lg:col-span-2"
           />
           <SkillCard
-            glowDelay="-2.8s"
             {...byId.backend}
             visual={
               <FlowRow
@@ -66,7 +63,6 @@ export default function Skills() {
             className="lg:col-span-2"
           />
           <SkillCard
-            glowDelay="-4.2s"
             {...byId.cloud}
             visual={
               <FlowRow
@@ -78,7 +74,6 @@ export default function Skills() {
             className="lg:col-span-2"
           />
           <SkillCard
-            glowDelay="-5.6s"
             {...byId.cms}
             visual={
               <FlowRow

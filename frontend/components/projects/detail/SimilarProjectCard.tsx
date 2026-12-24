@@ -6,7 +6,7 @@ import { whatsappUrl } from "@/data/site";
 /** Invitation to get in touch, under the tech stack. Only as tall as its content. */
 export default function SimilarProjectCard() {
   return (
-    <GlassCard glowDelay="-6s" className="items-start gap-5">
+    <GlassCard className="items-start gap-5">
       {/* faint </> mark that straightens on hover */}
       <CodeGlyph className="pointer-events-none absolute -bottom-6 -right-10 w-56 -rotate-12 text-accent/10 transition-all duration-500 group-hover:rotate-0 group-hover:text-accent/20" />
       <h3 className="relative font-serif text-[36px] italic leading-tight text-accent">

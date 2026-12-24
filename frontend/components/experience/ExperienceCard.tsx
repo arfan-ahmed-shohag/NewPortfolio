@@ -7,15 +7,12 @@ import ToolTile from "@/components/skills/ToolTile";
 
 type ExperienceCardProps = {
   item: Experience;
-  /** negative animation delay so each card's border light starts at a different point */
-  glowDelay?: string;
   /** how many highlights to show in the teaser */
   highlightCount?: number;
 };
 
 export default function ExperienceCard({
   item,
-  glowDelay = "0s",
   highlightCount = 3,
 }: ExperienceCardProps) {
   const isCurrent = item.end === null;
@@ -24,7 +21,7 @@ export default function ExperienceCard({
   }`;
 
   return (
-    <GlassCard glowDelay={glowDelay} className="gap-6">
+    <GlassCard className="gap-6">
       {/* header */}
       <div className="relative flex items-start gap-4">
         <ToolTile Icon={FaLaptopCode} className="w-14 shrink-0" />

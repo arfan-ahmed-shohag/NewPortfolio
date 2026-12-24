@@ -7,15 +7,14 @@ import ProjectPreview from "./ProjectPreview";
 
 type ProjectCardProps = {
   project: Project;
-  glowDelay?: string;
 };
 
-export default function ProjectCard({ project, glowDelay = "0s" }: ProjectCardProps) {
+export default function ProjectCard({ project }: ProjectCardProps) {
   const { slug, title, category, summary, role, company, stack } = project;
   const href = `/projects/${slug}`;
 
   return (
-    <GlassCard glowDelay={glowDelay} padded={false}>
+    <GlassCard padded={false}>
       <Link
         href={href}
         aria-label={`${title}: view details`}

@@ -27,7 +27,6 @@ export default function Services() {
               key={service.id}
               service={service}
               index={i + 1}
-              glowDelay={`-${i * 1.75}s`}
             />
           ))}
         </div>

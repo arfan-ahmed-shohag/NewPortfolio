@@ -29,7 +29,6 @@ export default function ContactSteps() {
         <li key={title} className="contents">
           <GlassCard
             padded={false}
-            glowDelay={`-${i * 2.3}s`}
             className="flex-row! items-center gap-4 p-4 sm:p-5"
           >
             <ToolTile Icon={Icon} accent={i === 0} className="relative w-12 shrink-0 sm:w-14" />

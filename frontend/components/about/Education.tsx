@@ -25,11 +25,10 @@ export default function Education() {
         />
 
         <div className="flex w-full flex-col gap-4">
-          {education.map((item, i) => (
+          {education.map((item) => (
             <div key={item.degree} className="reveal">
               <GlassCard
                 padded={false}
-                glowDelay={`-${i * 3}s`}
                 className="md:grid md:grid-cols-[300px_1fr]"
               >
                 {/* emblem */}

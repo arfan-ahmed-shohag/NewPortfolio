@@ -20,11 +20,10 @@ export default function Experience() {
         </div>
 
         <div className="grid w-full gap-4 md:grid-cols-2">
-          {experience.map((item, i) => (
+          {experience.map((item) => (
             <ExperienceCard
               key={item.company}
               item={item}
-              glowDelay={`-${i * 3.5}s`}
             />
           ))}
         </div>
