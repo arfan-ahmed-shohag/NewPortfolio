@@ -1,10 +1,12 @@
 import type { INestApplication } from '@nestjs/common';
 import { PasswordHasher } from '@nestjs/authentication';
 import { Test } from '@nestjs/testing';
+import { createTransport } from 'nodemailer';
 import request from 'supertest';
 import type { App } from 'supertest/types.js';
 import { AppModule } from '../src/app.module.js';
 import { setupApp } from '../src/app.setup.js';
+import { MAILER, type Mailer } from '../src/contact/mailer.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 
 export const admin = {
@@ -12,12 +14,27 @@ export const admin = {
   password: 'correct horse battery',
 };
 
-/** The real app on an empty database, with one admin. */
-export async function createTestApp() {
+/** Builds each mail with nodemailer and keeps it: nothing is ever sent. */
+export function fakeMailer(): Mailer {
+  return {
+    from: 'Portfolio <site@example.test>',
+    to: 'owner@example.test',
+    transport: createTransport({ jsonTransport: true }),
+  };
+}
+
+/**
+ * The real app on an empty database, with one admin. The mailer is always
+ * replaced, so SMTP settings in `.env` are never used: `null` stands for an
+ * API without them.
+ */
+export async function createTestApp(mailer: Mailer | null = fakeMailer()) {
   const hasher = new PasswordHasher({ logN: 10 });
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(PasswordHasher)
     .useValue(hasher)
+    .overrideProvider(MAILER)
+    .useValue(mailer)
     .compile();
   const app: INestApplication<App> = moduleRef.createNestApplication();
   setupApp(app);
