@@ -5,7 +5,7 @@ import { techIcon } from "./techIcons";
 /** Tech stack as wrapping icon tiles that lift and light up on hover. */
 export default function StackPanel({ stack }: { stack: string[] }) {
   return (
-    <GlassCard glowDelay="-3s" padded={false} className="gap-6 p-5 sm:p-6 lg:p-4 xl:p-6">
+    <GlassCard padded={false} className="gap-6 p-5 sm:p-6 lg:p-4 xl:p-6">
       <h3 className="relative font-serif text-[30px] italic leading-none text-accent">
         Tech stack
       </h3>

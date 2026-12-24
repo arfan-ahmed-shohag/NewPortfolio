@@ -11,8 +11,8 @@ export default async function MoreProjects({ slug }: { slug: string }) {
   return (
     <div className="flex flex-col items-center gap-12">
       <div className="grid w-full gap-6 md:grid-cols-2 lg:gap-8">
-        {others.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} glowDelay={`-${i * 2.3}s`} />
+        {others.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
 

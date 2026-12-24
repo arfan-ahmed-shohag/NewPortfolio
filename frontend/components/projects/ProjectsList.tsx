@@ -25,10 +25,10 @@ export default async function ProjectsList() {
 
         <ProjectsExplorer
           categories={categories}
-          items={projects.map((project, i) => ({
+          items={projects.map((project) => ({
             slug: project.slug,
             category: project.category,
-            card: <ProjectCard project={project} glowDelay={`-${i * 2.3}s`} />,
+            card: <ProjectCard project={project} />,
           }))}
         />
       </Container>

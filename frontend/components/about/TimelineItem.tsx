@@ -7,11 +7,10 @@ import { formatMonthYear } from "@/lib/formatMonthYear";
 
 type TimelineItemProps = {
   item: Experience;
-  glowDelay?: string;
 };
 
 /** One job: big date on the left, a node on the line, full details on the right. */
-export default function TimelineItem({ item, glowDelay = "0s" }: TimelineItemProps) {
+export default function TimelineItem({ item }: TimelineItemProps) {
   const isCurrent = item.end === null;
   const end = item.end ? formatMonthYear(item.end) : "Present";
 
@@ -49,7 +48,7 @@ export default function TimelineItem({ item, glowDelay = "0s" }: TimelineItemPro
       </div>
 
       {/* details */}
-      <GlassCard glowDelay={glowDelay} className="gap-6">
+      <GlassCard className="gap-6">
         <div className="relative flex items-center gap-4">
           <ToolTile Icon={FaLaptopCode} className="w-16 shrink-0" />
           <div className="flex min-w-0 flex-col gap-1.5">

@@ -38,7 +38,6 @@ export default function WorkProcess() {
               <span aria-hidden className="h-6 w-px bg-linear-to-b from-accent/70 to-accent/10" />
 
               <GlassCard
-                glowDelay={`-${i * 1.75}s`}
                 className="w-full flex-1 items-center gap-4 text-center transition-transform hover:-translate-y-1.5"
               >
                 <span className="relative font-display text-[64px] font-semibold leading-none text-accent/25">

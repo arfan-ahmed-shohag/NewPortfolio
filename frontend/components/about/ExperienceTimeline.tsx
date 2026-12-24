@@ -18,8 +18,8 @@ export default function ExperienceTimeline() {
         />
 
         <ol className="flex w-full flex-col">
-          {experience.map((item, i) => (
-            <TimelineItem key={item.company} item={item} glowDelay={`-${i * 3.5}s`} />
+          {experience.map((item) => (
+            <TimelineItem key={item.company} item={item} />
           ))}
         </ol>
       </Container>

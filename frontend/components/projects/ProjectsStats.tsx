@@ -44,7 +44,7 @@ export default function ProjectsStats() {
         const highlight = i === 0;
         return (
           <li key={label} className="contents">
-            <GlassCard padded={false} glowDelay={`-${i * 1.75}s`} className="gap-4 p-4 sm:p-6">
+            <GlassCard padded={false} className="gap-4 p-4 sm:p-6">
               {highlight && (
                 <div aria-hidden className="pointer-events-none absolute inset-0 bg-accent/10" />
               )}

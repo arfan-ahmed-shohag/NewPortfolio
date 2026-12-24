@@ -20,6 +20,11 @@ const layers = [
  * from the core into every card. The background discs are static (no ring animation).
  * Pure CSS + SVG (see .orbit-layer / .signal-dash / .node-card in globals.css).
  */
+
+/** a glow behind the core or a card: a round .soft-glow in the accent colour */
+const halo =
+  "soft-glow absolute aspect-square -translate-x-1/2 -translate-y-1/2 [--glow-color:var(--accent)]";
+
 export default function TechOrbit() {
   return (
     <div
@@ -71,10 +76,29 @@ export default function TechOrbit() {
 
       <SignalPulses />
 
+      {/* glow behind the core: a steady one and a stronger one that breathes */}
+      <div aria-hidden className={`${halo} left-1/2 top-1/2 w-[calc(18%+28px)] [--glow:50%]`} />
+      <div
+        aria-hidden
+        className={`core-pulse ${halo} left-1/2 top-1/2 w-[calc(18%+52px)] [--glow:80%]`}
+      />
+
       {/* core */}
-      <div className="core-glow absolute left-1/2 top-1/2 flex aspect-square w-[18%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl border border-accent/40 bg-surface">
+      <div className="absolute left-1/2 top-1/2 flex aspect-square w-[18%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl border border-accent/40 bg-surface">
         <FaCode aria-hidden className="size-[46%] text-accent" />
       </div>
+
+      {/* glow behind each skill card, lit together with the card's rim */}
+      {orbitNodes.map(({ id, x, y }, i) => (
+        <span
+          key={id}
+          aria-hidden
+          className={`node-halo ${halo} w-[calc(15%+30px)] [--glow:75%]`}
+          style={
+            { left: `${x}%`, top: `${y}%`, "--delay": `-${i * NODE_STAGGER}s` } as React.CSSProperties
+          }
+        />
+      ))}
 
       {/* skill cards */}
       {orbitNodes.map(({ id, label, Icon, x, y }, i) => (

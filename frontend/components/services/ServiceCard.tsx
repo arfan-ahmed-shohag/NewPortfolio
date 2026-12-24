@@ -16,14 +16,13 @@ type ServiceCardProps = {
   service: Service;
   /** 1-based position, shown as a faint "01" in the corner */
   index: number;
-  glowDelay?: string;
 };
 
-export default function ServiceCard({ service, index, glowDelay = "0s" }: ServiceCardProps) {
+export default function ServiceCard({ service, index }: ServiceCardProps) {
   const { id, title, description, includes } = service;
 
   return (
-    <GlassCard glowDelay={glowDelay} className="gap-6">
+    <GlassCard className="gap-6">
       <div className="relative flex items-start justify-between">
         <ToolTile Icon={serviceIcon[id]} className="w-16" />
         <span className="font-display text-[40px] font-semibold leading-none text-foreground/10">

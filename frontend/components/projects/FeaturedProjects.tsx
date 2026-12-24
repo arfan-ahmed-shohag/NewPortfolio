@@ -29,8 +29,8 @@ export default async function FeaturedProjects() {
         </div>
 
         <div className="grid w-full gap-6 md:grid-cols-2 lg:gap-8">
-          {featured.map((project, i) => (
-            <ProjectCard key={project.slug} project={project} glowDelay={`-${i * 2.3}s`} />
+          {featured.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
 
