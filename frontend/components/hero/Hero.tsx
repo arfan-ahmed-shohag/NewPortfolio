@@ -1,58 +1,38 @@
+import { FaLocationDot } from "react-icons/fa6";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
-import HeroBackdrop from "@/components/ui/HeroBackdrop";
+import Em from "@/components/ui/Em";
+import Eyebrow from "@/components/ui/Eyebrow";
 import { site } from "@/data/site";
-import AvailabilityBadge from "./AvailabilityBadge";
-import HeroHeadline from "./HeroHeadline";
-import HeroPortrait from "./HeroPortrait";
 import HeroStats from "./HeroStats";
+import Portrait from "./Portrait";
 
 export default function Hero() {
   return (
-    <section
-      id="home"
-      className="relative isolate flex min-h-svh items-center overflow-hidden"
-    >
-      <HeroBackdrop />
-
-      <Container className="grid items-center gap-12 pb-16 pt-28 lg:grid-cols-[1.05fr_1fr] lg:gap-6">
+    <section id="home">
+      <Container className="grid items-center gap-12 py-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-16">
         <div className="flex flex-col items-start gap-7">
-          <div className="animate-fade-up" style={{ "--delay": "0.05s" } as React.CSSProperties}>
-            <AvailabilityBadge />
-          </div>
-
-          <div className="animate-fade-up" style={{ "--delay": "0.15s" } as React.CSSProperties}>
-            <HeroHeadline />
-          </div>
-
-          <p
-            className="animate-fade-up description max-w-xl text-muted"
-            style={{ "--delay": "0.25s" } as React.CSSProperties}
-          >
-            Full Stack Developer working with MERN, Next.js, WordPress and
-            Webflow. Based in Dhaka, Bangladesh.
-          </p>
-
-          <div
-            className="animate-fade-up flex flex-wrap items-center gap-3"
-            style={{ "--delay": "0.35s" } as React.CSSProperties}
-          >
-            <Button href="/projects">View Projects</Button>
-            <Button href={site.resume} variant="ghost" arrow={false} download>
-              Download CV
+          <Eyebrow>{site.title}</Eyebrow>
+          <h1 className="heading-hero text-balance">
+            I build web products from <Em>database to browser.</Em>
+          </h1>
+          <p className="description max-w-lg text-muted">{site.bio.short}</p>
+          <div className="flex flex-wrap gap-3">
+            <Button href="/projects">See case studies</Button>
+            <Button href="/about#experience" variant="ghost">
+              My experience
             </Button>
           </div>
-
-          <div className="animate-fade-up mt-2" style={{ "--delay": "0.45s" } as React.CSSProperties}>
-            <HeroStats />
-          </div>
+          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] text-muted">
+            <FaLocationDot aria-hidden className="size-3.5 text-accent" />
+            {site.location}
+            <span aria-hidden>·</span>
+            {site.availability}
+          </p>
         </div>
-
-        {/* the portrait is the LCP image: it only rises, never starts invisible */}
-        <div className="animate-rise" style={{ "--delay": "0.3s" } as React.CSSProperties}>
-          <HeroPortrait />
-        </div>
+        <Portrait />
       </Container>
+      <HeroStats />
     </section>
   );
 }
