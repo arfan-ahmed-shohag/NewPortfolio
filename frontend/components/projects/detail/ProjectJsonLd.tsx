@@ -1,14 +1,14 @@
 import JsonLd from "@/components/seo/JsonLd";
-import type { Project } from "@/lib/projects";
+import type { CaseStudy } from "@/data/caseStudies";
 import { absoluteUrl, person } from "@/lib/seo";
 
 /** Project page: the work, who made it, and where the page sits on the site. */
-export default function ProjectJsonLd({ project }: { project: Project }) {
-  const { slug, title, summary, category, client, image, stack, liveUrl, updatedAt } = project;
+export default function ProjectJsonLd({ study }: { study: CaseStudy }) {
+  const { slug, title, summary, category, client, image, stack, liveUrl } = study;
   const url = absoluteUrl(`/projects/${slug}`);
   const crumbs = [
     { name: "Home", item: absoluteUrl("/") },
-    { name: "Projects", item: absoluteUrl("/projects") },
+    { name: "Case studies", item: absoluteUrl("/projects") },
     { name: title, item: url },
   ];
 
@@ -23,9 +23,8 @@ export default function ProjectJsonLd({ project }: { project: Project }) {
             name: title,
             description: summary,
             genre: category,
-            keywords: stack.join(", ") || undefined,
-            image: image ?? undefined,
-            dateModified: updatedAt,
+            keywords: stack.join(", "),
+            image,
             contributor: person,
             sourceOrganization: { "@type": "Organization", name: client, url: liveUrl ?? undefined },
           },
