@@ -2,7 +2,7 @@ import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { caseStudies } from "@/data/caseStudies";
-import ProjectCard from "./ProjectCard";
+import ProjectRow from "./ProjectRow";
 
 /** Home page: the main projects. */
 export default function FeaturedProjects() {
@@ -15,11 +15,11 @@ export default function FeaturedProjects() {
           accent="start to finish."
           text="What each client needed, what I built and what changed for them."
         />
-        <div className="grid items-start gap-x-10 gap-y-14 md:grid-cols-2 lg:gap-y-16">
+        <ul className="border-b border-border">
           {caseStudies.map((study) => (
-            <ProjectCard key={study.slug} study={study} />
+            <ProjectRow key={study.slug} study={study} />
           ))}
-        </div>
+        </ul>
         <div>
           <Button href="/projects" variant="ghost" arrow>
             All case studies

@@ -118,7 +118,7 @@ body {
 }
 
 @media (hover: hover) {
-  .group:is(:hover, :has(a:focus-visible)) .shot-second {
+  .group:is(:hover, :focus-visible, :has(a:focus-visible)) .shot-second {
     opacity: 1;
   }
 }
