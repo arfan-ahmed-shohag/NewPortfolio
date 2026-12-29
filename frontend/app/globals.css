@@ -109,6 +109,40 @@ body {
   );
 }
 
+/* ---------- Project pictures (projects/ProjectShot) ---------- */
+
+/* the second picture fades in over the first while the project (`group`) is hovered */
+.shot-second {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+@media (hover: hover) {
+  .group:is(:hover, :has(a:focus-visible)) .shot-second {
+    opacity: 1;
+  }
+}
+
+/* no hover on touch screens: it fades in as the picture passes the middle of the screen */
+@supports (animation-timeline: view()) {
+  @media (hover: none) {
+    .shot-second {
+      animation: shot-second linear both;
+      animation-timeline: view();
+      animation-range: cover 46% cover 56%;
+    }
+  }
+}
+
+@keyframes shot-second {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* ---------- Scroll fade ---------- */
 
 /* the one scroll effect: `.reveal` elements fade in as they enter the screen. CSS only;
