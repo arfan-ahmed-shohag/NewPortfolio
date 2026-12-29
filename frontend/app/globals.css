@@ -118,6 +118,16 @@ body {
 
 /* ---------- Reusable effects ---------- */
 
+/* studio backdrop behind the cut-out portrait: lighter around the head */
+.portrait-backdrop {
+  background: radial-gradient(
+    circle at 52% 38%,
+    color-mix(in srgb, var(--accent) 62%, var(--background)),
+    var(--accent) 48%,
+    var(--accent-deep) 100%
+  );
+}
+
 /* faint dot grid used behind sections */
 .bg-dot-grid {
   background-image: radial-gradient(

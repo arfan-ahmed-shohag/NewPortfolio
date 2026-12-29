@@ -3,6 +3,7 @@ export const site = {
   title: "Full Stack Developer",
   tagline: "Full Stack Developer | MERN | WordPress & Webflow",
   location: "Dhaka, Bangladesh",
+  availability: "Open to remote roles and freelance work",
   // static on purpose: Date during render is not allowed with cacheComponents
   copyrightYear: 2026,
   photo: "/images/arfan.webp",
@@ -10,12 +11,12 @@ export const site = {
   resume: "/resume/arfan-ahmed-resume.pdf",
   bio: {
     short:
-      "I'm Arfan, a full stack developer based in Dhaka, Bangladesh. I build fast, scalable web apps with the MERN stack and ship polished marketing sites in WordPress and Webflow.",
+      "I'm Arfan. I build full stack web apps with React, Next.js, Node.js and PostgreSQL, and business websites in WordPress and Webflow.",
     long:
       "I've worked remotely as a Full Stack Developer at the Centre for Data Science Research (CDSER) and currently work on-site as a Web Developer at Exprovia. I like turning ideas into clean, responsive, production-ready products, from the database and API to the last pixel on screen.",
   },
   contact: {
-    email: "arfan.exprovia@gmail.com", // TODO: confirm domain
+    email: "arfan.exprovia@gmail.com",
     phone: "01762915294",
     whatsapp: "8801615391684",
   },
@@ -156,12 +157,12 @@ export const navLinks = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-// Keep these honest; update as you grow. Years are static on purpose
-// (avoids calling Date during render with cacheComponents on).
+// Numbers confirmed by the owner. Static on purpose: Date during render is not allowed
+// with cacheComponents.
 export const heroStats = [
-  // TODO: set your real completed-project count
-  { value: "10+", label: "Projects Completed" },
-  { value: "1+", label: "Years Of Experience" },
+  { value: "50+", label: "Client projects" },
+  { value: "1+", label: "Years of experience" },
+  { value: "2", label: "Companies, remote and on-site" },
 ] as const;
 
 export type Service = {
