@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
-/* ---------- Design tokens (dark teal theme) ---------- */
+/* ---------- Design tokens (light theme, teal accent) ---------- */
 :root {
-  --background: #070b0a;
-  --surface: #0e1c1a;
-  --border: #1f3a36;
-  --accent: #7fe8cf;
-  --accent-deep: #1f6f64;
-  --foreground: #eaf5f2;
-  --muted: #9db5b0;
+  --background: #ffffff;
+  --surface: #f4f8f7;
+  --border: #dbe5e3;
+  --accent: #1f6f64;
+  --accent-deep: #154f47;
+  --foreground: #12211e;
+  --muted: #52645f;
 }
 
 @theme inline {
@@ -21,15 +21,18 @@
   --color-muted: var(--muted);
 
   --font-sans: var(--font-space-grotesk);
-  --font-display: var(--font-space-grotesk);
+  --font-display: var(--font-instrument-serif);
   --font-serif: var(--font-instrument-serif);
   /* code snippets only (system fonts, nothing extra to load) */
   --font-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
 }
 
-/* smooth scrolling (wheel and #links) comes from Lenis (components/layout/SmoothScroll).
-   No `scroll-behavior: smooth` here: it would animate the router's own scrolls and
-   fight Lenis. */
+/* only #links glide; data-scroll-behavior on <html> keeps page switches instant */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 
 body {
   background: var(--background);
@@ -51,17 +54,6 @@ body {
 
 @utility section-y {
   padding-block: var(--section-y);
-
-  /* below the fold: skipped while the page loads, then laid out one by one
-     (layout/SectionWarmup). The size is a usual section's, used until then. */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 1400px;
-  @media (min-width: 1024px) {
-    contain-intrinsic-size: auto 900px;
-  }
-  &[data-ready] {
-    content-visibility: visible;
-  }
 }
 
 /* Soft glow that sits INSIDE a section: its top stays below the section edge and
@@ -75,34 +67,39 @@ body {
   );
 }
 
-/* ---------- Typography scale (desktop / tablet / mobile) ---------- */
-@utility heading-section {
-  font-family: var(--font-space-grotesk);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  font-size: 30px;
-  @media (min-width: 768px) {
-    font-size: 36px;
-  }
-  @media (min-width: 1024px) {
-    font-size: 48px;
-  }
+/* ---------- Typography scale (mobile / tablet / desktop) ----------
+   Headings are Instrument Serif, which looks small for its size and has one weight. */
+@utility heading-hero {
+  font-family: var(--font-instrument-serif);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-size: clamp(46px, 7vw, 84px);
 }
 
-/* large heading of an inner page hero (same scale as the home hero) */
+/* large heading of an inner page */
 @utility heading-page {
-  font-family: var(--font-space-grotesk);
-  font-weight: 600;
-  line-height: 1.1;
+  font-family: var(--font-instrument-serif);
+  font-weight: 400;
+  line-height: 1.05;
   letter-spacing: -0.02em;
-  font-size: 36px;
-  @media (min-width: 768px) {
-    font-size: 48px;
-  }
-  @media (min-width: 1024px) {
-    font-size: 60px;
-  }
+  font-size: clamp(42px, 5.6vw, 68px);
+}
+
+@utility heading-section {
+  font-family: var(--font-instrument-serif);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-size: clamp(36px, 4.4vw, 54px);
+}
+
+@utility heading-card {
+  font-family: var(--font-instrument-serif);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-size: clamp(26px, 2.4vw, 32px);
 }
 
 @utility subheading {
@@ -508,40 +505,6 @@ html:not(.page-scrolling)
   }
 }
 
-/* ---------- Page switch (components/layout/PageTransition.tsx) ---------- */
-
-/* the old page zooms in a touch while it fades away. No blur() here or on the cards below:
-   blurring a whole page held the GPU up for half a second per page switch. */
-main.page-leave {
-  animation: page-leave 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  pointer-events: none;
-}
-
-/* the new page fades in and settles from slightly smaller */
-main.page-enter {
-  animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-
-/* the zoom must never create a sideways scrollbar */
-html.page-transitioning,
-html.page-transitioning body {
-  overflow-x: clip;
-}
-
-@keyframes page-leave {
-  to {
-    opacity: 0;
-    scale: 1.07;
-  }
-}
-
-@keyframes page-enter {
-  from {
-    opacity: 0;
-    scale: 0.94;
-  }
-}
-
 /* a long list of project cards: those far from the screen are not laid out or painted, which
    makes opening /projects and filtering it quicker. The size is a card's usual height, kept
    until its real one is known. */
@@ -590,33 +553,23 @@ html.page-transitioning body {
   }
 }
 
-/* ---------- Weak devices (data-lite on <html>, lib/device.ts) ---------- */
+/* ---------- Scroll fade ---------- */
 
-/* no endless animations and no entrance waiting: the page is simply there. Only what the
-   visitor does (hover, open, filter) still moves. */
-[data-lite] {
-  /* every kind of shadow makes a weak GPU stop for up to 0.2s the first time it scrolls
-     into view; the borders carry the look on their own */
-  *,
-  *::before,
-  *::after {
-    box-shadow: none !important;
-    filter: none !important;
+/* the one scroll effect: `.reveal` elements fade in as they enter the screen. CSS only;
+   a browser without scroll timelines simply shows them. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
   }
-  .card-glow-border,
-  .signal-dash,
-  .animate-ping {
-    display: none;
-  }
-  .animate-float-glow,
-  .node-card::after,
-  .core-glow::after,
-  .animate-rise,
-  .animate-card-in {
-    animation: none;
-  }
-  .animate-fade-up {
-    animation: none;
-    opacity: 1;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 16px;
   }
 }
