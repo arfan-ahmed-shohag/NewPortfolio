@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FaArrowRight } from "react-icons/fa6";
 import { navLinks } from "@/data/site";
 import { isActiveRoute } from "./isActiveRoute";
 
-const easing = "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+const bar = "h-px w-5 bg-foreground transition-transform duration-200 motion-reduce:transition-none";
 
+/** Two-line button and the list of pages that opens under the navbar (phones only). */
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -31,66 +31,37 @@ export default function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((v) => !v)}
-        className={`flex size-10 flex-col items-center justify-center gap-1.5 rounded-lg border transition-colors ${easing} ${
-          open ? "border-accent/60 bg-accent/10" : "border-border"
-        }`}
+        className="-mr-2.5 flex size-11 flex-col items-center justify-center gap-[7px] rounded-lg focus-visible:outline-2 focus-visible:outline-accent"
       >
-        <span
-          className={`h-0.5 w-5 rounded-full bg-foreground transition-transform ${easing} ${open ? "translate-y-2 rotate-45" : ""}`}
-        />
-        <span
-          className={`h-0.5 w-5 rounded-full bg-foreground transition-[opacity,transform] ${easing} ${open ? "scale-x-0 opacity-0" : ""}`}
-        />
-        <span
-          className={`h-0.5 w-5 rounded-full bg-foreground transition-transform ${easing} ${open ? "-translate-y-2 -rotate-45" : ""}`}
-        />
+        <span className={`${bar} ${open ? "translate-y-1 rotate-45" : ""}`} />
+        <span className={`${bar} ${open ? "-translate-y-1 -rotate-45" : ""}`} />
       </button>
 
-      {/* dims and blurs the page; tapping it closes the menu */}
-      <div
-        aria-hidden
-        onClick={() => setOpen(false)}
-        className={`absolute inset-x-0 top-20 h-[calc(100svh-5rem)] bg-background/80 transition-[opacity,visibility] ${easing} ${
-          open ? "visible opacity-100" : "invisible opacity-0"
-        }`}
-      />
-
-      {/* always rendered so it can animate both in and out; solid so text stays readable */}
       <nav
         id="mobile-menu"
         aria-label="Mobile"
         inert={!open}
-        className={`absolute inset-x-5 top-[76px] z-50 flex origin-top-right flex-col gap-1.5 rounded-2xl border border-accent/30 bg-surface p-3 shadow-[0_24px_60px_-12px_var(--background),0_0_40px_-16px_var(--accent)] transition-[opacity,transform,visibility] ${easing} ${
-          open
-            ? "visible translate-y-0 scale-100 opacity-100"
-            : "invisible -translate-y-4 scale-95 opacity-0"
+        className={`absolute inset-x-0 top-full border-b border-border bg-background px-5 pb-4 transition-[opacity,visibility] duration-200 motion-reduce:transition-none ${
+          open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        {navLinks.map((link, i) => {
-          const isActive = isActiveRoute(pathname, link.href);
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              aria-current={isActive ? "page" : undefined}
-              // links slide in one after another; they leave together
-              style={{ transitionDelay: open ? `${90 + i * 60}ms` : "0ms" }}
-              className={`flex items-center justify-between rounded-xl border px-4 py-3.5 text-[16px] font-semibold transition-[opacity,transform,background-color,border-color,color] ${easing} ${
-                isActive
-                  ? "border-accent/40 bg-accent/10 text-accent"
-                  : "border-transparent text-foreground hover:bg-accent/10 hover:text-accent"
-              } ${open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"}`}
-            >
-              {link.label}
-              {isActive ? (
-                <span aria-hidden className="size-2 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" />
-              ) : (
-                <FaArrowRight aria-hidden className="size-3 text-muted" />
-              )}
-            </Link>
-          );
-        })}
+        <ul className="divide-y divide-border">
+          {navLinks.map((link) => {
+            const isActive = isActiveRoute(pathname, link.href);
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`block py-4 text-[17px] font-medium ${isActive ? "text-accent" : ""}`}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </nav>
     </div>
   );

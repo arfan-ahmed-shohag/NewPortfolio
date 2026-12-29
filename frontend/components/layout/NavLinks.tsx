@@ -5,12 +5,14 @@ import { usePathname } from "next/navigation";
 import { navLinks } from "@/data/site";
 import { isActiveRoute } from "./isActiveRoute";
 
-/** Desktop navigation. The active page gets mint text and a small dot underneath. */
+const navClass = "hidden items-center gap-9 text-[15px] font-medium md:flex";
+
+/** Desktop navigation. The active page is underlined. */
 export default function NavLinks() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Primary" className="hidden items-center gap-9 text-[15px] font-medium md:flex">
+    <nav aria-label="Primary" className={navClass}>
       {navLinks.map((link) => {
         const isActive = isActiveRoute(pathname, link.href);
         return (
@@ -18,17 +20,11 @@ export default function NavLinks() {
             key={link.href}
             href={link.href}
             aria-current={isActive ? "page" : undefined}
-            className={`relative py-1 transition-colors duration-300 hover:text-accent ${
-              isActive ? "text-accent" : "text-foreground/90"
+            className={`border-b py-1 transition-colors duration-200 hover:text-accent ${
+              isActive ? "border-accent" : "border-transparent"
             }`}
           >
             {link.label}
-            <span
-              aria-hidden
-              className={`absolute -bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-accent transition-all duration-300 ${
-                isActive ? "scale-100 opacity-100" : "scale-0 opacity-0"
-              }`}
-            />
           </Link>
         );
       })}
@@ -39,9 +35,9 @@ export default function NavLinks() {
 /** Same links, no active state: shown while the pathname is resolving. */
 export function NavLinksFallback() {
   return (
-    <nav aria-label="Primary" className="hidden items-center gap-9 text-[15px] font-medium md:flex">
+    <nav aria-label="Primary" className={navClass}>
       {navLinks.map((link) => (
-        <Link key={link.href} href={link.href} className="py-1 text-foreground/90">
+        <Link key={link.href} href={link.href} className="border-b border-transparent py-1">
           {link.label}
         </Link>
       ))}
