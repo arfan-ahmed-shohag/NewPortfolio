@@ -48,7 +48,7 @@ New section: `components/<section>/<Section>.tsx` + small child components, cont
 
 **Keep it minimal** (owner's decision, 2026-12-29): no glow, glass, gradients (the portrait backdrop is the only one), orbit graphics, border lights, smooth-scroll library, page transitions, social rail or floating buttons. The only motion is short hover changes, `.reveal` (CSS scroll fade, no JS) and the second project picture (`.shot-second`).
 
-**Projects** (structure from the reference, owner's request): home = `ProjectCard` (large picture, short case opens in place), `/projects` = `ProjectRow` (ruled rows). Hovering fades in a second part of the same screenshot; on touch screens it appears while scrolling. The two parts are `views` in `data/caseStudies.ts`, cut by `cloudinaryView`.
+**Projects** (owner's request: the home section follows the reference): home = `ProjectRow` (ruled rows), `/projects` = `ProjectCard` (two-column cards; the owner wants this page left as it is). Hovering fades in a second part of the same screenshot; on touch screens it appears while scrolling. The two parts are `views` in `data/caseStudies.ts`, cut by `cloudinaryView`.
 
 **Brand logo**: `LogoMark` ("<A>") + "Arfan *Ahmed*". Favicons (`app/icon.svg`, `app/favicon.ico`) are a white "A" on a black circle (owner's request).
 **Portrait**: `public/images/arfan.webp` is a cut-out; `hero/Portrait` puts it on `.portrait-backdrop` (used on home and About).

@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa6";
 import type { CaseStudy } from "@/data/caseStudies";
-import Kicker from "./Kicker";
 import ProjectShot from "./ProjectShot";
 
-/** Case studies page: picture, text and arrow in one ruled row (stacked on phones). */
+/** Home page: picture, text and arrow in one ruled row (stacked on phones). */
 export default function ProjectRow({ study }: { study: CaseStudy }) {
   const { slug, title, category, summary, stack } = study;
 
@@ -20,7 +19,7 @@ export default function ProjectRow({ study }: { study: CaseStudy }) {
           sizes="(min-width: 1024px) 400px, (min-width: 768px) 300px, 100vw"
         />
         <div className="flex flex-col gap-3">
-          <Kicker>{category}</Kicker>
+          <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-accent">{category}</p>
           <h3 className="heading-card text-balance transition-colors duration-200 group-hover:text-accent">
             {title}
           </h3>
