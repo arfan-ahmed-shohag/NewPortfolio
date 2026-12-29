@@ -1,20 +1,36 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/cta/CtaBand";
-import ProjectsHero from "@/components/projects/ProjectsHero";
-import ProjectsList from "@/components/projects/ProjectsList";
+import PageHeader from "@/components/layout/PageHeader";
+import ProjectGrid from "@/components/projects/ProjectGrid";
+import Container from "@/components/ui/Container";
+import Em from "@/components/ui/Em";
+import { caseStudies } from "@/data/caseStudies";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/projects" },
-  title: "Projects",
+  title: "Case studies",
   description:
-    "Selected full stack, WordPress and Webflow projects by Arfan Ahmed.",
+    "Full stack and WordPress case studies by Arfan Ahmed: the problem, the work and the result.",
 };
 
 export default function ProjectsPage() {
   return (
     <>
-      <ProjectsHero />
-      <ProjectsList />
+      <PageHeader
+        label="Case studies"
+        title={
+          <>
+            The problem, the work <Em>and the result.</Em>
+          </>
+        }
+        text="A few main projects from more than 50 I have worked on, from a full stack learning platform to booking and club websites."
+      />
+      <section className="pb-20">
+        <Container>
+          <h2 className="sr-only">All case studies</h2>
+          <ProjectGrid studies={caseStudies} />
+        </Container>
+      </section>
       <CtaBand />
     </>
   );

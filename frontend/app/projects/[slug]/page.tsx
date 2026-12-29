@@ -1,35 +1,36 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import CtaBand from "@/components/cta/CtaBand";
-import DetailSection from "@/components/projects/detail/DetailSection";
-import ProjectCaseStudy from "@/components/projects/detail/ProjectCaseStudy";
-import ProjectDetailHero from "@/components/projects/detail/ProjectDetailHero";
-import MoreProjects from "@/components/projects/detail/MoreProjects";
+import PageHeader from "@/components/layout/PageHeader";
+import ProjectShot from "@/components/projects/ProjectShot";
+import NextProject from "@/components/projects/detail/NextProject";
+import ProjectFacts from "@/components/projects/detail/ProjectFacts";
 import ProjectJsonLd from "@/components/projects/detail/ProjectJsonLd";
-import ProjectShowcase from "@/components/projects/detail/ProjectShowcase";
+import ProjectStory from "@/components/projects/detail/ProjectStory";
+import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
+import Em from "@/components/ui/Em";
+import { caseStudies, getCaseStudy } from "@/data/caseStudies";
 import { site } from "@/data/site";
 import { cloudinaryShareImage } from "@/lib/cloudinary";
-import { getProject, getProjects } from "@/lib/projects";
 import { metaDescription } from "@/lib/seo";
 
-export async function generateStaticParams() {
-  return (await getProjects()).map((p) => ({ slug: p.slug }));
+export function generateStaticParams() {
+  return caseStudies.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const project = await getProject(slug);
-  if (!project) return {};
-  const { title, summary, image } = project;
-  const preview = image && cloudinaryShareImage(image);
+  const study = getCaseStudy(slug);
+  if (!study) return {};
+  const { title, summary, image } = study;
+  const preview = cloudinaryShareImage(image);
   return {
     title,
     description: metaDescription(summary),
     alternates: { canonical: `/projects/${slug}` },
-    // without a screenshot the preview is the site's own (app/opengraph-image.png)
     ...(preview && {
       openGraph: {
         type: "article",
@@ -50,46 +51,32 @@ export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
 
 async function ProjectContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = await getProject(slug);
-  if (!project) notFound();
+  const study = getCaseStudy(slug);
+  if (!study) notFound();
 
-  const { title, category, image, gallery, liveUrl } = project;
+  // "Name, what it is": the second part is the italic accent
+  const [name, ...rest] = study.title.split(", ");
 
   return (
     <>
-      <ProjectJsonLd project={project} />
-      <ProjectDetailHero project={project} />
-
-      <DetailSection
-        badge="Project gallery"
-        title="Inside the"
-        accent="Project"
-        subtitle="A closer look at the pages, shown the way a visitor sees them."
+      <ProjectJsonLd study={study} />
+      <PageHeader
+        label={study.category}
+        title={
+          <>
+            {name}, <Em>{rest.join(", ")}</Em>
+          </>
+        }
+        text={study.summary}
       >
-        {/* keyed so the open tab resets when moving to another project */}
-        <ProjectShowcase key={slug} project={{ title, category, image, gallery, liveUrl }} />
-      </DetailSection>
-
-      <DetailSection
-        badge="Case study"
-        title="Behind the"
-        accent="Build"
-        subtitle="What the project is, what I delivered and the tools I used to build it."
-        glow
-      >
-        <ProjectCaseStudy key={slug} project={project} />
-      </DetailSection>
-
-      <DetailSection
-        badge="More work"
-        title="Explore More"
-        accent="Projects"
-        subtitle="Two more projects to look at: hover a card to scroll through its page."
-      >
-        <MoreProjects slug={slug} />
-      </DetailSection>
-
-      <CtaBand />
+        {study.liveUrl && <Button href={study.liveUrl}>Visit the website</Button>}
+      </PageHeader>
+      <Container className="flex flex-col gap-12 pb-14">
+        <ProjectFacts study={study} />
+        <ProjectShot study={study} sizes="(min-width: 1200px) 1136px, 100vw" preload />
+      </Container>
+      <ProjectStory study={study} />
+      <NextProject slug={slug} />
     </>
   );
 }
