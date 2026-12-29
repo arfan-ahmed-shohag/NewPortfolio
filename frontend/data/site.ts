@@ -7,7 +7,8 @@ export const site = {
   // static on purpose: Date during render is not allowed with cacheComponents
   copyrightYear: 2026,
   photo: "/images/arfan.webp",
-  // Put the PDF at public/resume/arfan-ahmed-resume.pdf
+  // null hides every "Download CV" button. Put the PDF in public/resume/ and set its path here,
+  // e.g. "/resume/arfan-ahmed-resume.pdf"
   resume: "/resume/arfan-ahmed-resume.pdf",
   bio: {
     short:
@@ -60,16 +61,17 @@ export const experience: Experience[] = [
     company: "Centre for Data Science Research (CDSER)",
     role: "Full Stack Developer",
     type: "Remote",
-    start: "2025-06-01", // TODO: confirm year (message said 2026, which is after the end date)
+    start: "2025-06-01",
     end: "2026-02-10",
+    // describes the role; the Met Club project itself is a case study (data/caseStudies.ts)
     summary:
-      "Built the website for the Met Club under Save the Children, owning frontend, backend and server maintenance.",
+      "Worked across the whole stack in a remote team, from the interface and API to the servers the products run on.",
     highlights: [
-      "Built the frontend (React, Tailwind) and backend (Express, Prisma, PostgreSQL), TypeScript on both sides.",
-      "Maintained the VPS server.",
-      "Implemented CI/CD and dockerized the app for production.",
-      "Significantly improved website loading speed.",
-      "Handled product quality assurance (QC) work.",
+      "Built responsive interfaces with React, TypeScript and Tailwind CSS.",
+      "Developed REST APIs with Express, with data models in Prisma and PostgreSQL.",
+      "Set up CI/CD pipelines and Dockerized applications for production.",
+      "Maintained the VPS servers and improved page load speed.",
+      "Tested products before release as part of quality assurance (QC).",
     ],
     stack: ["React", "Tailwind CSS", "Express", "Prisma", "PostgreSQL", "TypeScript", "Docker", "CI/CD", "VPS"],
   },
@@ -141,6 +143,7 @@ export const skillGroups: SkillGroup[] = [
 
 export const education = [
   {
+    // completed
     degree: "B.Sc. Engg. in Computer Science and Engineering (CSE)",
     school: "Patuakhali Science and Technology University",
     start: "2022-02-12",
