@@ -151,9 +151,8 @@ export const education = [
 export const whatsappUrl = `https://wa.me/${site.contact.whatsapp}`;
 
 export const navLinks = [
-  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Projects", href: "/projects" },
+  { label: "Case studies", href: "/projects" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
