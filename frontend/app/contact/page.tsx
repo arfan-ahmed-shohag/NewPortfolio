@@ -34,13 +34,7 @@ export default function ContactPage() {
 
       <Faq />
 
-      <CtaBand
-        badge="Before you go"
-        title="See my"
-        accent="work first"
-        text="Take a look at the projects I have built, or download my CV to learn more about my experience."
-        action={{ label: "View Projects", href: "/projects" }}
-      />
+      <CtaBand />
     </>
   );
 }

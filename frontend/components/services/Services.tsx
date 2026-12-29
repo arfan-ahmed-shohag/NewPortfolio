@@ -1,36 +1,31 @@
 import Container from "@/components/ui/Container";
-import SectionBadge from "@/components/ui/SectionBadge";
+import SectionHeader from "@/components/ui/SectionHeader";
 import { services } from "@/data/site";
-import ServiceCard from "./ServiceCard";
 
+/** What a client or a team can bring me in for. */
 export default function Services() {
   return (
-    <section id="services" className="relative overflow-hidden section-y">
-      <Container className="flex flex-col items-center gap-12">
-        <div className="flex max-w-2xl flex-col items-center gap-5 text-center">
-          <SectionBadge>Services</SectionBadge>
-          <h2 className="heading-section uppercase">
-            What I{" "}
-            <span className="font-serif font-normal normal-case italic text-accent">
-              Do
-            </span>
-          </h2>
-          <p className="description text-muted">
-            From a custom web app to a fast business website, here is how I can help your
-            project.
-          </p>
-        </div>
-
-        <div className="grid w-full gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {services.map((service, i) => (
-            <ServiceCard
-              key={service.id}
-              service={service}
-              index={i + 1}
-              glowDelay={`-${i * 1.75}s`}
-            />
+    <section id="services" className="section-y">
+      <Container className="flex flex-col gap-12">
+        <SectionHeader
+          label="Services"
+          title="What I can"
+          accent="take on."
+          text="As part of your team, or as a freelancer on a single project."
+        />
+        <ul className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
+          {services.map(({ id, title, description, includes }) => (
+            <li key={id} className="reveal flex flex-col gap-3 border-t border-border pt-6">
+              <h3 className="heading-card">{title}</h3>
+              <p className="text-[16px] leading-relaxed">{description}</p>
+              <ul className="flex flex-col gap-1.5 pt-1 text-[15px] leading-relaxed text-muted">
+                {includes.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </li>
           ))}
-        </div>
+        </ul>
       </Container>
     </section>
   );

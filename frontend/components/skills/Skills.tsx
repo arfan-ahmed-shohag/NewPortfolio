@@ -1,95 +1,29 @@
-import { FaCloud, FaGlobe, FaServer } from "react-icons/fa6";
-import {
-  SiDocker,
-  SiExpress,
-  SiGithubactions,
-  SiNodedotjs,
-  SiWebflow,
-  SiWordpress,
-} from "react-icons/si";
 import Container from "@/components/ui/Container";
-import SectionBadge from "@/components/ui/SectionBadge";
-import { skillGroups, type SkillGroup } from "@/data/site";
-import DatabaseDiagram from "./DatabaseDiagram";
-import FlowRow from "./FlowRow";
-import FrontendDiagram from "./FrontendDiagram";
-import SkillCard from "./SkillCard";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { skillGroups } from "@/data/site";
 
-const byId = Object.fromEntries(skillGroups.map((g) => [g.id, g])) as Record<
-  SkillGroup["id"],
-  SkillGroup
->;
-
+/** Tools by area, as plain text rows. */
 export default function Skills() {
   return (
-    <section id="skills" className="relative isolate overflow-hidden section-y">
-      {/* soft glow inside the section (shared .section-glow) */}
-      <div
-        aria-hidden
-        className="section-glow absolute inset-0 -z-10"
-      />
-
-      <Container className="flex flex-col items-center gap-12">
-        <div className="flex flex-col items-center gap-5 text-center">
-          <SectionBadge>Skills &amp; Tech Stack</SectionBadge>
-          <h2 className="heading-section uppercase">
-            My Tech{" "}
-            <span className="font-serif font-normal normal-case italic text-accent">
-              Toolbox
-            </span>
-          </h2>
-        </div>
-
-        <div className="grid w-full gap-4 md:grid-cols-2 lg:grid-cols-6">
-          <SkillCard
-            glowDelay="0s"
-            {...byId.frontend}
-            visual={<FrontendDiagram />}
-            className="md:col-span-2 lg:col-span-4"
-          />
-          <SkillCard
-            glowDelay="-1.4s"
-            {...byId.databases}
-            visual={<DatabaseDiagram />}
-            className="lg:col-span-2"
-          />
-          <SkillCard
-            glowDelay="-2.8s"
-            {...byId.backend}
-            visual={
-              <FlowRow
-                left={{ Icon: SiNodedotjs, label: "Node.js" }}
-                center={{ Icon: FaServer, label: "Server" }}
-                right={{ Icon: SiExpress, label: "Express" }}
-              />
-            }
-            className="lg:col-span-2"
-          />
-          <SkillCard
-            glowDelay="-4.2s"
-            {...byId.cloud}
-            visual={
-              <FlowRow
-                left={{ Icon: SiDocker, label: "Docker" }}
-                center={{ Icon: FaCloud, label: "Cloud" }}
-                right={{ Icon: SiGithubactions, label: "GitHub Actions" }}
-              />
-            }
-            className="lg:col-span-2"
-          />
-          <SkillCard
-            glowDelay="-5.6s"
-            {...byId.cms}
-            visual={
-              <FlowRow
-                left={{ Icon: SiWordpress, label: "WordPress" }}
-                center={{ Icon: FaGlobe, label: "Websites" }}
-                right={{ Icon: SiWebflow, label: "Webflow" }}
-              />
-            }
-            className="lg:col-span-2"
-          />
-        </div>
+    <section id="skills" className="section-y bg-surface">
+      <Container className="flex flex-col gap-12">
+        <SectionHeader
+          label="Skills"
+          title="The tools"
+          accent="I work with."
+          text="React and Node.js for web apps, WordPress and Webflow when a client needs to edit the site."
+        />
+        <dl>
+          {skillGroups.map(({ id, title, items }) => (
+            <div
+              key={id}
+              className="grid gap-2 border-t border-border py-6 md:grid-cols-[1fr_2.4fr] md:gap-10"
+            >
+              <dt className="text-[17px] font-semibold">{title}</dt>
+              <dd className="text-[16px] leading-relaxed text-muted">{items.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </section>
   );
