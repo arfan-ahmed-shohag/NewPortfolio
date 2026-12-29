@@ -12,7 +12,7 @@ type ButtonProps = ComponentProps<typeof Link> & {
 };
 
 const base =
-  "group inline-flex items-center justify-center gap-2.5 rounded-lg text-[15px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-60";
+  "group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-lg text-[15px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
   primary: "border border-accent bg-accent text-background hover:border-accent-deep hover:bg-accent-deep",
