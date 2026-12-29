@@ -1,40 +1,49 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
-import ContactHero from "@/components/contact/ContactHero";
 import ContactInfo from "@/components/contact/ContactInfo";
 import Faq from "@/components/contact/Faq";
-import CtaBand from "@/components/cta/CtaBand";
+import PageHeader from "@/components/layout/PageHeader";
+import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
-import GlassCard from "@/components/ui/GlassCard";
+import Em from "@/components/ui/Em";
+import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
   title: "Contact",
-  description:
-    "Get in touch with Arfan Ahmed about a project, a job or a collaboration.",
+  description: "Get in touch with Arfan Ahmed about a remote role or a freelance project.",
 };
 
 export default function ContactPage() {
   return (
     <>
-      <ContactHero />
+      <PageHeader
+        label="Contact"
+        title={
+          <>
+            Tell me about the role <Em>or the project.</Em>
+          </>
+        }
+        text="Write to me by email or WhatsApp, or use the form. English and Bangla both work."
+      >
+        {site.resume && (
+          <Button href={site.resume} variant="ghost" download>
+            Download CV
+          </Button>
+        )}
+      </PageHeader>
 
-      <section id="contact-form" className="relative scroll-mt-20 section-y">
-        <Container className="grid items-start gap-6 lg:grid-cols-[1fr_1.4fr]">
+      <section className="pb-20">
+        <Container className="grid gap-14 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           <ContactInfo />
-
-          <GlassCard className="gap-6">
-            <h2 className="relative font-serif text-[26px] italic leading-none text-accent">
-              Send a message
-            </h2>
+          <div className="flex flex-col gap-6">
+            <h2 className="heading-card">Send a message</h2>
             <ContactForm />
-          </GlassCard>
+          </div>
         </Container>
       </section>
 
       <Faq />
-
-      <CtaBand />
     </>
   );
 }
