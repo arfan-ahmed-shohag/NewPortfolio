@@ -1,6 +1,4 @@
-/** Italic serif mint word used inside headings. */
+/** Italic teal words that end a heading. */
 export default function Em({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="font-serif font-normal normal-case italic text-accent">{children}</span>
-  );
+  return <em className="font-serif font-normal italic text-accent">{children}</em>;
 }
