@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/cta/CtaBand";
 import PageHeader from "@/components/layout/PageHeader";
-import ProjectGrid from "@/components/projects/ProjectGrid";
+import ProjectRow from "@/components/projects/ProjectRow";
 import Container from "@/components/ui/Container";
 import Em from "@/components/ui/Em";
 import { caseStudies } from "@/data/caseStudies";
@@ -28,7 +28,11 @@ export default function ProjectsPage() {
       <section className="pb-20">
         <Container>
           <h2 className="sr-only">All case studies</h2>
-          <ProjectGrid studies={caseStudies} />
+          <ul className="border-b border-border">
+            {caseStudies.map((study) => (
+              <ProjectRow key={study.slug} study={study} />
+            ))}
+          </ul>
         </Container>
       </section>
       <CtaBand />

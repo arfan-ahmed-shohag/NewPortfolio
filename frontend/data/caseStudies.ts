@@ -17,8 +17,13 @@ export type CaseStudy = {
   work: string[];
   result: string;
   stack: string[];
-  /** TALL full-page screenshot on Cloudinary; only its top is shown */
+  /** TALL full-page screenshot on Cloudinary */
   image: string;
+  /**
+   * where the two pictures start, in pixels from the top when it is 1600 wide: the first one, then
+   * the one shown on hover
+   */
+  views: [number, number];
   liveUrl: string | null;
 };
 
@@ -47,6 +52,7 @@ export const caseStudies: CaseStudy[] = [
       "The platform is live, and the Bangladesh Meteorological Department features it on its official website as a learning resource.",
     stack: ["React", "TypeScript", "Node.js", "Express", "Prisma", "PostgreSQL", "Framer Motion", "Tailwind CSS", "Docker"],
     image: `${screenshots}/v1796222558/met-club-e-learning-platform-home.webp`,
+    views: [0, 754],
     liveUrl: "https://www.meteorologyclub.com/",
   },
   {
@@ -71,6 +77,7 @@ export const caseStudies: CaseStudy[] = [
       "Fixtures and results now come from the official source, and the club manages its own content.",
     stack: ["WordPress", "Elementor Pro", "Foireann API", "WooCommerce", "Stripe", "Clubforce"],
     image: `${screenshots}/v1796220772/st-patricks-gfc.webp`,
+    views: [0, 1411],
     liveUrl: "https://stpatricksgfclordship.ie/",
   },
   {
@@ -94,6 +101,7 @@ export const caseStudies: CaseStudy[] = [
     result: "Guests can go from search to a confirmed booking on the client's own website.",
     stack: ["WordPress", "Elementor Pro", "Guesty API"],
     image: `${screenshots}/v1796220760/liva-stays.webp`,
+    views: [27, 1788],
     // the address on file is a staging domain
     liveUrl: null,
   },
@@ -118,6 +126,7 @@ export const caseStudies: CaseStudy[] = [
     result: "Ordering works on phones again, and every trip leads to either a booking or a waitlist.",
     stack: ["WordPress", "Elementor", "WooCommerce", "Kit.com"],
     image: `${screenshots}/v1796220767/nature-sunnah.webp`,
+    views: [0, 475],
     liveUrl: "https://naturesunnah.nl/",
   },
 ];

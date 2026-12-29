@@ -25,19 +25,21 @@ export async function generateMetadata({
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return {};
-  const { title, summary, image } = study;
-  const preview = cloudinaryShareImage(image);
+  const { title, summary, image, views } = study;
   return {
     title,
     description: metaDescription(summary),
     alternates: { canonical: `/projects/${slug}` },
-    ...(preview && {
-      openGraph: {
-        type: "article",
-        siteName: site.name,
-        images: { url: preview, width: 1200, height: 630, alt: `${title} screenshot` },
+    openGraph: {
+      type: "article",
+      siteName: site.name,
+      images: {
+        url: cloudinaryShareImage(image, views[0]),
+        width: 1200,
+        height: 630,
+        alt: `${title} screenshot`,
       },
-    }),
+    },
   };
 }
 
