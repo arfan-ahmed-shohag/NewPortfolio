@@ -9,12 +9,14 @@ export const site = {
   photo: "/images/arfan.webp",
   // null hides every "Download CV" button. Put the PDF in public/resume/ and set its path here,
   // e.g. "/resume/arfan-ahmed-resume.pdf"
-  resume: "/resume/arfan-ahmed-resume.pdf",
+  resume: null as string | null,
   bio: {
     short:
       "I'm Arfan. I build full stack web apps with React, Next.js, Node.js and PostgreSQL, and business websites in WordPress and Webflow.",
     long:
-      "I've worked remotely as a Full Stack Developer at the Centre for Data Science Research (CDSER) and currently work on-site as a Web Developer at Exprovia. I like turning ideas into clean, responsive, production-ready products, from the database and API to the last pixel on screen.",
+      "I started as a remote full stack developer at the Centre for Data Science Research (CDSER), and now work on-site as a web developer at Exprovia.",
+    more:
+      "Most of my work sits between the database and the screen: planning the data, building the API and finishing the interface. For businesses that want to edit their own site, I build in WordPress and Webflow.",
   },
   contact: {
     email: "arfan.exprovia@gmail.com",
@@ -143,8 +145,8 @@ export const skillGroups: SkillGroup[] = [
 
 export const education = [
   {
-    // completed
     degree: "B.Sc. Engg. in Computer Science and Engineering (CSE)",
+    short: "B.Sc. in CSE",
     school: "Patuakhali Science and Technology University",
     start: "2022-02-12",
     end: "2026-11-08",

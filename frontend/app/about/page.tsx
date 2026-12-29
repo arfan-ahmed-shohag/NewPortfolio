@@ -1,24 +1,22 @@
 import type { Metadata } from "next";
-import AboutHero from "@/components/about/AboutHero";
-import AboutIntro from "@/components/about/AboutIntro";
 import Education from "@/components/about/Education";
-import ExperienceTimeline from "@/components/about/ExperienceTimeline";
+import Story from "@/components/about/Story";
 import WorkProcess from "@/components/about/WorkProcess";
 import CtaBand from "@/components/cta/CtaBand";
+import Experience from "@/components/experience/Experience";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
   title: "About",
   description:
-    "Learn about Arfan Ahmed: a full stack developer from Dhaka with experience at CDSER and Exprovia.",
+    "Arfan Ahmed is a full stack developer from Dhaka with experience at CDSER and Exprovia, open to remote roles.",
 };
 
 export default function AboutPage() {
   return (
     <>
-      <AboutHero />
-      <AboutIntro />
-      <ExperienceTimeline />
+      <Story />
+      <Experience detailed />
       <Education />
       <WorkProcess />
       <CtaBand />
