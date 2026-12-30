@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { services } from "@/data/site";
@@ -16,7 +15,7 @@ export default function Services() {
           accent="take on."
           text="As part of your team, or as a freelancer on a single project."
         />
-        <ul className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
+        <ul className="grid gap-x-8 gap-y-14 md:grid-cols-3 lg:gap-x-12">
           {services.map(({ id, title, description, includes }) => {
             const Icon = serviceIcons[id];
             return (
@@ -42,11 +41,6 @@ export default function Services() {
             );
           })}
         </ul>
-        <div>
-          <Button href="/services" variant="ghost" arrow>
-            More about my services
-          </Button>
-        </div>
       </Container>
     </section>
   );

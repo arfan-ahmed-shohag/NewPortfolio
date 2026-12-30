@@ -66,7 +66,7 @@ New section: `components/<section>/<Section>.tsx` + small child components, cont
 ## Site structure
 - `/` Hero, track record cards, services, case studies, experience, skills, CTA.
 - `/projects` ("Case studies" in the nav) and `/projects/[slug]`: facts, screenshot, problem / work / result / tools, next case.
-- `/services` (2026-12-30, owner's request): one `ServiceDetail` per entry of `services` in `data/site.ts` (what is included, good fit, tools, a matching case study), then process and CTA. No Webflow case study yet: ask the owner. No prices unless the owner gives them.
+- `/services` (2026-12-30, owner's request): one `ServiceDetail` per entry of `services` in `data/site.ts` (what is included, good fit, tools, a matching case study), then process and CTA. WordPress and Webflow are one service, "CMS Websites"; the home section has no button, its titles link here (owner's requests). No prices unless the owner gives them.
 - `/about` story + facts, `#experience` (detailed), education, process, CTA.
 - `/contact` details + form (`app/api/contact/route.ts`, Resend; env vars in `.env.example`; without them the form shows the email address), FAQ.
 - SEO: `lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts`, JSON-LD in `components/seo/` and `detail/ProjectJsonLd`. Every page needs `alternates.canonical`. Case study titles start with the project's name. `app/opengraph-image.png` is a screenshot of the hero: retake it when the hero changes.
