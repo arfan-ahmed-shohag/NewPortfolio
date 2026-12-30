@@ -7,6 +7,8 @@
   --border: #dbe5e3;
   --accent: #1f6f64;
   --accent-deep: #154f47;
+  /* accent on the dark navbar */
+  --accent-soft: #8fd6c8;
   --foreground: #12211e;
   --muted: #52645f;
 }
@@ -17,6 +19,7 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-deep: var(--accent-deep);
+  --color-accent-soft: var(--accent-soft);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
 
@@ -95,6 +98,13 @@ body {
   @media (min-width: 1024px) {
     font-size: 18px;
   }
+}
+
+/* ---------- Navbar ---------- */
+
+/* lifts the floating bar and its menu off the page */
+@utility bar-shadow {
+  box-shadow: 0 14px 32px -14px color-mix(in srgb, var(--foreground) 45%, transparent);
 }
 
 /* ---------- Portrait ---------- */

@@ -30,7 +30,7 @@ Goal: land a remote job first, freelance clients second. Light, minimal, editori
 ## Project structure (frontend/)
 ```
 app/                  layout.tsx (fonts, metadata), pages, globals.css (ALL design tokens)
-data/site.ts          site info, contact, social, experience, skills, education, navLinks, heroStats, services, faqs
+data/site.ts          site info, contact, social, experience, skills, education, navLinks, trackRecord, services, faqs
 data/caseStudies.ts   the main projects: problem, work, result, stack, screenshot
 components/
   ui/                 Button, Container, Eyebrow, SectionHeader, Em, socials
@@ -40,11 +40,13 @@ components/
 New section: `components/<section>/<Section>.tsx` + small child components, content from `data/`, wrapped in `<Container>`, opened by `<SectionHeader>`.
 
 ## Design system
-**Colors** (tokens in `app/globals.css`): background white, surface `#f4f8f7`, border `#dbe5e3`, accent teal `#1f6f64`, accent-deep `#154f47` (hover), foreground `#12211e`, muted `#52645f`. Light only.
+**Colors** (tokens in `app/globals.css`): background white, surface `#f4f8f7`, border `#dbe5e3`, accent teal `#1f6f64`, accent-deep `#154f47` (hover), accent-soft `#8fd6c8` (accent on the dark navbar), foreground `#12211e`, muted `#52645f`. Light only.
 
 **Type** (utilities in `globals.css`): `heading-hero`, `heading-page`, `heading-section`, `heading-card` = Instrument Serif 400; `description` = body text. A heading ends in `<Em>` (italic teal). Inter/Geist were removed on purpose.
 
-**Layout**: `<Container>` is at most 1200px. Sections use `section-y` and alternate white and `bg-surface`. Content is separated by thin `border-border` lines and space, not by cards.
+**Layout**: `<Container>` is at most 1200px. Sections use `section-y` and alternate white and `bg-surface`. Content is separated by thin `border-border` lines and space; the only cards are the four in `hero/TrackRecord`. Experience and Skills put the heading on the left (sticky) and ruled rows on the right.
+
+**Navbar** (2026-12-30, follows the reference's new layout): dark rounded bar floating over the page; below `lg` the links are in `MobileMenu`, and phones have "Let's talk" inside it. Logo and Button have a version for it (`onDark`, `variant="light"`).
 
 **Keep it minimal** (owner's decision, 2026-12-29): no glow, glass, gradients (the portrait backdrop is the only one), orbit graphics, border lights, smooth-scroll library, page transitions, social rail or floating buttons. The only motion is short hover changes, `.reveal` (CSS scroll fade, no JS) and the second project picture (`.shot-second`).
 
@@ -62,7 +64,7 @@ New section: `components/<section>/<Section>.tsx` + small child components, cont
 - Skills grouped: Frontend, Backend, Cloud & DevOps, CMS (full lists in `data/site.ts`).
 
 ## Site structure
-- `/` Hero + stats, case studies, experience, skills, services, CTA.
+- `/` Hero, track record cards, services, case studies, experience, skills, CTA.
 - `/projects` ("Case studies" in the nav) and `/projects/[slug]`: facts, screenshot, problem / work / result / tools, next case.
 - `/about` story + facts, `#experience` (detailed), education, process, CTA.
 - `/contact` details + form (`app/api/contact/route.ts`, Resend; env vars in `.env.example`; without them the form shows the email address), FAQ.

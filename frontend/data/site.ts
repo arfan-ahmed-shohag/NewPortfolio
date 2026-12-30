@@ -158,17 +158,55 @@ export const whatsappUrl = `https://wa.me/${site.contact.whatsapp}`;
 
 export const navLinks = [
   { label: "About", href: "/about" },
+  { label: "Experience", href: "/about#experience" },
   { label: "Case studies", href: "/projects" },
+  { label: "Services", href: "/#services" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
+export type TrackRecordItem = {
+  value?: string;
+  title: string;
+  /** italic teal words after the title */
+  accent?: string;
+  text: string;
+  areas?: { name: string; tools: string }[];
+  link: { label: string; href: string };
+};
+
 // Numbers confirmed by the owner. Static on purpose: Date during render is not allowed
 // with cacheComponents.
-export const heroStats = [
-  { value: "50+", label: "Client projects" },
-  { value: "1+", label: "Years of experience" },
-  { value: "2", label: "Companies, remote and on-site" },
-] as const;
+export const trackRecord: TrackRecordItem[] = [
+  {
+    value: "50+",
+    title: "Client projects",
+    text: "From a full stack learning platform to booking, club and business websites.",
+    areas: [
+      { name: "Full stack", tools: "React, Next.js, NestJS" },
+      { name: "WordPress", tools: "WooCommerce, Elementor Pro" },
+      { name: "Webflow", tools: "Sites clients can edit" },
+    ],
+    link: { label: "Read the case studies", href: "/projects" },
+  },
+  {
+    value: "1+",
+    title: "Years of experience",
+    text: "In a remote team at CDSER first, now on-site at Exprovia.",
+    link: { label: "See my experience", href: "/about#experience" },
+  },
+  {
+    title: "The whole stack,",
+    accent: "one developer",
+    text: "I plan the data, build the API and finish the interface, then set up the server it runs on.",
+    link: { label: "Read the Met Club case", href: "/projects/met-club-e-learning-platform" },
+  },
+  {
+    title: "Sites that clients",
+    accent: "run themselves",
+    text: "WordPress and Webflow builds where your team changes the content without a developer.",
+    link: { label: "Read the St Patrick's GFC case", href: "/projects/st-patricks-gfc" },
+  },
+];
 
 export type Service = {
   id: "fullstack" | "wordpress" | "webflow" | "performance";

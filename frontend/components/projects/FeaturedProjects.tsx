@@ -7,7 +7,7 @@ import ProjectRow from "./ProjectRow";
 /** Home page: the main projects. */
 export default function FeaturedProjects() {
   return (
-    <section id="projects" className="section-y bg-surface">
+    <section id="projects" className="section-y">
       <Container className="flex flex-col gap-12">
         <SectionHeader
           label="Case studies"

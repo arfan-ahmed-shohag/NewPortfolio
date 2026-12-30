@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { navLinks } from "@/data/site";
 import { isActiveRoute } from "./isActiveRoute";
 
-const navClass = "hidden items-center gap-9 text-[15px] font-medium md:flex";
+const navClass = "hidden items-center gap-8 text-[15px] font-medium lg:flex";
 
 /** Desktop navigation. The active page is underlined. */
 export default function NavLinks() {
@@ -20,8 +20,8 @@ export default function NavLinks() {
             key={link.href}
             href={link.href}
             aria-current={isActive ? "page" : undefined}
-            className={`border-b py-1 transition-colors duration-200 hover:text-accent ${
-              isActive ? "border-accent" : "border-transparent"
+            className={`border-b py-1 transition-colors duration-200 hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft ${
+              isActive ? "border-accent-soft" : "border-transparent"
             }`}
           >
             {link.label}
