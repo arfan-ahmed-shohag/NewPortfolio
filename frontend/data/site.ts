@@ -160,7 +160,7 @@ export const navLinks = [
   { label: "About", href: "/about" },
   { label: "Experience", href: "/about#experience" },
   { label: "Case studies", href: "/projects" },
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -214,6 +214,11 @@ export type Service = {
   description: string;
   /** what the client gets */
   includes: string[];
+  /** ends the sentence "A good fit when" (Services page) */
+  fit: string;
+  tools: string[];
+  /** slug of a project that shows this service (data/caseStudies.ts) */
+  caseStudy: string | null;
 };
 
 export const services: Service[] = [
@@ -228,6 +233,9 @@ export const services: Service[] = [
       "PostgreSQL, MongoDB and Prisma",
       "Docker, CI/CD and VPS deployment",
     ],
+    fit: "you need a product with its own data, logins or dashboard, or one more developer on a team that builds one.",
+    tools: ["React", "Next.js", "TypeScript", "Node.js", "Express", "NestJS", "PostgreSQL", "MongoDB", "Prisma", "Docker"],
+    caseStudy: "met-club-e-learning-platform",
   },
   {
     id: "wordpress",
@@ -239,6 +247,9 @@ export const services: Service[] = [
       "Elementor Pro, ACF and JetEngine builds",
       "Headless WordPress with REST API",
     ],
+    fit: "your team wants to edit pages, news and products itself, or the site has to work with another service.",
+    tools: ["WordPress", "WooCommerce", "Elementor Pro", "ACF", "JetEngine", "JetSmartFilters"],
+    caseStudy: "st-patricks-gfc",
   },
   {
     id: "webflow",
@@ -250,6 +261,9 @@ export const services: Service[] = [
       "SEO-ready structure",
       "Clean handoff so you stay in control",
     ],
+    fit: "you need a marketing site with its own design and want to change the text and images yourself.",
+    tools: ["Webflow", "Webflow CMS"],
+    caseStudy: null,
   },
   {
     id: "performance",
@@ -261,6 +275,9 @@ export const services: Service[] = [
       "Quality checks before every release",
       "Ongoing site maintenance",
     ],
+    fit: "your site is slow, awkward on phones or hard to find in search, and you want it improved.",
+    tools: ["Core Web Vitals", "Technical SEO", "WordPress", "Next.js"],
+    caseStudy: "nature-sunnah",
   },
 ];
 
