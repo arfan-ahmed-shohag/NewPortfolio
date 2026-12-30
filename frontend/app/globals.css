@@ -104,7 +104,7 @@ body {
 
 /* lifts the floating bar and its menu off the page */
 @utility bar-shadow {
-  box-shadow: 0 14px 32px -14px color-mix(in srgb, var(--foreground) 45%, transparent);
+  box-shadow: 0 14px 32px -14px color-mix(in srgb, var(--accent-deep) 55%, transparent);
 }
 
 /* ---------- Portrait ---------- */

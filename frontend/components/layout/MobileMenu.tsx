@@ -42,11 +42,11 @@ export default function MobileMenu() {
         id="mobile-menu"
         aria-label="Mobile"
         inert={!open}
-        className={`absolute inset-x-0 bar-shadow top-full mt-2 rounded-3xl bg-foreground px-6 pb-6 pt-2 transition-[opacity,visibility] duration-200 motion-reduce:transition-none ${
+        className={`absolute inset-x-0 bar-shadow top-full mt-2 rounded-3xl bg-accent-deep px-6 pb-6 pt-2 transition-[opacity,visibility] duration-200 motion-reduce:transition-none ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        <ul className="divide-y divide-background/15">
+        <ul className="divide-y divide-background/20">
           {navLinks.map((link) => {
             const isActive = isActiveRoute(pathname, link.href);
             return (

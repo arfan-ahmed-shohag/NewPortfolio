@@ -6,13 +6,13 @@ import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import NavLinks, { NavLinksFallback } from "./NavLinks";
 
-/** Dark rounded bar that floats over the page. */
+/** Deep teal rounded bar that floats over the page. */
 export default function Navbar() {
   return (
     // the space around the bar lets clicks through to the page
     <header className="pointer-events-none sticky top-0 z-40 pt-3 md:pt-4">
       <Container>
-        <div className="bar-shadow pointer-events-auto relative flex h-15 items-center justify-between rounded-full bg-foreground pl-5 pr-2.5 text-background md:pl-6">
+        <div className="bar-shadow pointer-events-auto relative flex h-15 items-center justify-between rounded-full bg-accent-deep pl-5 pr-2.5 text-background md:pl-6">
           <Logo onDark />
 
           <Suspense fallback={<NavLinksFallback />}>
