@@ -3,7 +3,7 @@ import { FaArrowRight } from "react-icons/fa6";
 import type { CaseStudy } from "@/data/caseStudies";
 import ProjectShot from "./ProjectShot";
 
-/** Home page: picture, text and arrow in one ruled row (stacked on phones). */
+/** Home and Services pages: picture, text and arrow in one ruled row (stacked on phones). */
 export default function ProjectRow({ study }: { study: CaseStudy }) {
   const { slug, title, category, summary, stack } = study;
 
