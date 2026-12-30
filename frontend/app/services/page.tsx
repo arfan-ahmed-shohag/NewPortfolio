@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
   title: "Services",
   description:
-    "Full stack development, custom WordPress, Webflow sites, and performance and SEO work by Arfan Ahmed.",
+    "Full stack development, WordPress and Webflow websites, and performance and SEO work by Arfan Ahmed.",
 };
 
 export default function ServicesPage() {

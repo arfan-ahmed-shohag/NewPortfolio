@@ -209,7 +209,7 @@ export const trackRecord: TrackRecordItem[] = [
 ];
 
 export type Service = {
-  id: "fullstack" | "wordpress" | "webflow" | "performance";
+  id: "fullstack" | "cms" | "performance";
   title: string;
   description: string;
   /** what the client gets */
@@ -238,32 +238,18 @@ export const services: Service[] = [
     caseStudy: "met-club-e-learning-platform",
   },
   {
-    id: "wordpress",
-    title: "Custom WordPress",
-    description: "Fast, easy-to-manage business websites and online stores.",
+    id: "cms",
+    title: "CMS Websites",
+    description: "WordPress and Webflow sites and online stores that you can edit yourself.",
     includes: [
-      "Custom themes and plugins",
-      "WooCommerce stores",
-      "Elementor Pro, ACF and JetEngine builds",
-      "Headless WordPress with REST API",
-    ],
-    fit: "your team wants to edit pages, news and products itself, or the site has to work with another service.",
-    tools: ["WordPress", "WooCommerce", "Elementor Pro", "ACF", "JetEngine", "JetSmartFilters"],
-    caseStudy: "st-patricks-gfc",
-  },
-  {
-    id: "webflow",
-    title: "Webflow Sites",
-    description: "Pixel-perfect marketing sites that you can edit yourself.",
-    includes: [
-      "Responsive, custom-designed layouts",
-      "CMS collections for easy updates",
-      "SEO-ready structure",
+      "Custom WordPress themes and plugins",
+      "WooCommerce online stores",
+      "Webflow sites with CMS collections",
       "Clean handoff so you stay in control",
     ],
-    fit: "you need a marketing site with its own design and want to change the text and images yourself.",
-    tools: ["Webflow", "Webflow CMS"],
-    caseStudy: null,
+    fit: "your team wants to edit pages, news and products itself, or the site has to work with another service.",
+    tools: ["WordPress", "WooCommerce", "Elementor Pro", "ACF", "JetEngine", "Headless WordPress", "Webflow"],
+    caseStudy: "st-patricks-gfc",
   },
   {
     id: "performance",
