@@ -14,10 +14,10 @@ export default function Home() {
     <>
       <PersonJsonLd />
       <Hero />
+      <Services />
       <FeaturedProjects />
       <Experience />
       <Skills />
-      <Services />
       <CtaBand />
     </>
   );
