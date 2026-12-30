@@ -46,7 +46,7 @@ New section: `components/<section>/<Section>.tsx` + small child components, cont
 
 **Layout**: `<Container>` is at most 1200px. Sections use `section-y` and alternate white and `bg-surface`. Content is separated by thin `border-border` lines and space; the only cards are the four in `hero/TrackRecord`. Experience and Skills put the heading on the left (sticky) and ruled rows on the right.
 
-**Navbar** (2026-12-30, follows the reference's new layout): dark rounded bar floating over the page; below `lg` the links are in `MobileMenu`, and phones have "Let's talk" inside it. Logo and Button have a version for it (`onDark`, `variant="light"`).
+**Navbar** (2026-12-30, follows the reference's new layout): rounded bar floating over the page, in `accent-deep` (owner's request: the theme's teal, not the near-black of the reference); below `lg` the links are in `MobileMenu`, and phones have "Let's talk" inside it. Logo and Button have a version for it (`onDark`, `variant="light"`).
 
 **Keep it minimal** (owner's decision, 2026-12-29): no glow, glass, gradients (the portrait backdrop is the only one), orbit graphics, border lights, smooth-scroll library, page transitions, social rail or floating buttons. The only motion is short hover changes, `.reveal` (CSS scroll fade, no JS) and the second project picture (`.shot-second`).
 
