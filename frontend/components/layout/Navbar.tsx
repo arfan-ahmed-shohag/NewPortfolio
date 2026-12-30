@@ -6,23 +6,30 @@ import Logo from "./Logo";
 import MobileMenu from "./MobileMenu";
 import NavLinks, { NavLinksFallback } from "./NavLinks";
 
+/** Dark rounded bar that floats over the page. */
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <Container className="flex h-18 items-center justify-between">
-        <Logo />
+    // the space around the bar lets clicks through to the page
+    <header className="pointer-events-none sticky top-0 z-40 pt-3 md:pt-4">
+      <Container>
+        <div className="bar-shadow pointer-events-auto relative flex h-15 items-center justify-between rounded-full bg-foreground pl-5 pr-2.5 text-background md:pl-6">
+          <Logo onDark />
 
-        <Suspense fallback={<NavLinksFallback />}>
-          <NavLinks />
-        </Suspense>
-
-        <div className="flex items-center gap-2">
-          <Button href={whatsappUrl} size="sm">
-            Let&apos;s talk
-          </Button>
-          <Suspense fallback={null}>
-            <MobileMenu />
+          <Suspense fallback={<NavLinksFallback />}>
+            <NavLinks />
           </Suspense>
+
+          <div className="flex items-center gap-2">
+            {/* phones have it inside the menu */}
+            <span className="hidden sm:block">
+              <Button href={whatsappUrl} variant="light" size="sm">
+                Let&apos;s talk
+              </Button>
+            </span>
+            <Suspense fallback={null}>
+              <MobileMenu />
+            </Suspense>
+          </div>
         </div>
       </Container>
     </header>

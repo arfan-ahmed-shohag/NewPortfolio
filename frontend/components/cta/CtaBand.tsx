@@ -1,13 +1,15 @@
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import Em from "@/components/ui/Em";
+import Eyebrow from "@/components/ui/Eyebrow";
 import { site } from "@/data/site";
 
 /** Closing invitation, above the footer. */
 export default function CtaBand() {
   return (
-    <section className="border-t border-border bg-surface py-20 lg:py-28">
+    <section className="bg-surface py-20 lg:py-28">
       <Container className="flex flex-col items-center gap-6 text-center">
+        <Eyebrow centered>Contact</Eyebrow>
         <h2 className="heading-page text-balance">
           Have a role or a project <Em>in mind?</Em>
         </h2>
