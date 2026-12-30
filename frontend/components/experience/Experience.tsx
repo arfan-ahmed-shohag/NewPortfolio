@@ -5,13 +5,13 @@ import { experience } from "@/data/site";
 import ExperienceItem from "./ExperienceItem";
 
 type ExperienceProps = {
-  /** every detail (About page) instead of the short version with a link */
+  /** with the tools of each job (About page) instead of a link to it */
   detailed?: boolean;
 };
 
 export default function Experience({ detailed = false }: ExperienceProps) {
   return (
-    <section id="experience" className={`section-y scroll-mt-18 ${detailed ? "bg-surface" : ""}`}>
+    <section id="experience" className="section-y scroll-mt-4 bg-surface">
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
         <div className="flex flex-col items-start gap-8 lg:sticky lg:top-32 lg:self-start">
           <SectionHeader
