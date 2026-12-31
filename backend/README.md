@@ -8,7 +8,7 @@ Needs Node, pnpm and Docker.
 
 ```bash
 pnpm install
-cp .env.example .env         # then fill in JWT_SECRET and ADMIN_*
+cp .env.example .env         # then fill in JWT_SECRET, OPENROUTER_* and ADMIN_*
 docker compose up -d --wait  # PostgreSQL 16 with pgvector, on port 5435
 pnpm exec prisma migrate deploy
 pnpm seed                    # the portfolio's projects and categories
@@ -29,6 +29,7 @@ Every route needs `Authorization: Bearer <token>` unless it is marked public.
 | `GET /api/projects` (public) | Published projects; `?category=<slug>`, `?featured=true` |
 | `GET /api/projects/:slug` (public) | One published project |
 | `GET /api/categories` (public) | Categories with their number of published projects |
+| `POST /api/chat` (public) | `{ message, history? }` → `{ answer }`; 10 messages a minute |
 | `GET /api/admin/projects` | All projects; `?search`, `?status`, `?categoryId`, `?page`, `?pageSize` |
 | `GET /api/admin/projects/technologies` | Technology names already in use |
 | `GET`, `PATCH`, `DELETE /api/admin/projects/:id`, `POST /api/admin/projects` | Manage projects |

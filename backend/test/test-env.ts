@@ -19,4 +19,8 @@ if (
 export const testEnv = {
   DATABASE_URL: url,
   JWT_SECRET: 'only-for-tests-0123456789-0123456789',
+  // Required at startup. Not a real key: the tests never call OpenRouter.
+  OPENROUTER_API_KEY: 'only-for-tests',
+  OPENROUTER_CHAT_MODEL: 'only-for-tests',
+  OPENROUTER_EMBEDDING_MODEL: 'only-for-tests',
 };

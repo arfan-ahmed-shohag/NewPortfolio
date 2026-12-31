@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { CategoriesModule } from './categories/categories.module.js';
 import { CompaniesModule } from './companies/companies.module.js';
 import { validateEnv } from './config/env.js';
+import { ChatModule } from './chat/chat.module.js';
 
 const appKey = process.env.OBSERVE_APP_KEY;
 const appSecret = process.env.OBSERVE_APP_SECRET;
@@ -29,6 +30,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     CategoriesModule,
     CompaniesModule,
     ProjectsModule,
+    ChatModule,
   ],
 })
 export class AppModule {}
