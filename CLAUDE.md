@@ -33,7 +33,7 @@ app/                  layout.tsx (fonts, metadata), pages, globals.css (ALL desi
 data/site.ts          site info, contact, social, experience, skills, education, navLinks, trackRecord, services, faqs
 data/caseStudies.ts   the main projects: problem, work, result, stack, screenshot
 components/
-  ui/                 Button, Container, Eyebrow, SectionHeader, Em, socials
+  ui/                 Button, Container, Eyebrow, SectionHeader, FactList, Em, socials
   layout/             Navbar, NavLinks, MobileMenu, Logo, LogoMark, PageHeader (top of inner pages)
   hero/ projects/ experience/ skills/ services/ cta/ about/ contact/ footer/ seo/
 ```
@@ -67,7 +67,8 @@ New section: `components/<section>/<Section>.tsx` + small child components, cont
 - `/` Hero, track record cards, services, case studies, experience, skills, CTA.
 - `/projects` ("Case studies" in the nav) and `/projects/[slug]`: facts, screenshot, problem / work / result / tools, next case.
 - `/services` (2026-12-30, owner's request): one `ServiceDetail` per entry of `services` in `data/site.ts` (what is included, good fit, tools, a matching case study), then process and CTA. WordPress and Webflow are one service, "CMS Websites"; the home section has no button, its titles link here (owner's requests). No prices unless the owner gives them.
-- `/about` story + facts, `#experience` (detailed), education, process, CTA.
+- `/experience` (2026-12-31, owner's request, structure follows the reference): `ExperienceHeader` (intro + facts), `Roles` (every job in full, foldable), `RoleProjects` (case studies as text rows), skills, education, CTA. The home section is the short version.
+- `/about` story + facts, education, process, CTA.
 - `/contact` details + form (`app/api/contact/route.ts`, Resend; env vars in `.env.example`; without them the form shows the email address), FAQ.
 - SEO: `lib/seo.ts`, `app/sitemap.ts`, `app/robots.ts`, JSON-LD in `components/seo/` and `detail/ProjectJsonLd`. Every page needs `alternates.canonical`. Case study titles start with the project's name. `app/opengraph-image.png` is a screenshot of the hero: retake it when the hero changes.
 
