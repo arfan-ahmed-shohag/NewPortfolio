@@ -6,7 +6,7 @@ const year = (date: string) => date.slice(0, 4);
 
 export default function Education() {
   return (
-    <section id="education" className="section-y">
+    <section id="education" className="section-y border-t border-border">
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
         <SectionHeader stacked label="Education" title="What I" accent="studied." />
         <ul>

@@ -12,10 +12,15 @@ const icons: Record<SkillGroup["id"], IconType> = {
   cms: FaPenRuler,
 };
 
+type SkillsProps = {
+  /** grey background (Experience page) */
+  shaded?: boolean;
+};
+
 /** Heading on the left, tools by area in ruled rows on the right. */
-export default function Skills() {
+export default function Skills({ shaded = false }: SkillsProps) {
   return (
-    <section id="skills" className="section-y">
+    <section id="skills" className={`section-y ${shaded ? "bg-surface" : ""}`}>
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeader

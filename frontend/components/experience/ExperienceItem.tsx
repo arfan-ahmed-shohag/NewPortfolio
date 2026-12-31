@@ -4,7 +4,7 @@ import { formatMonthYear } from "@/lib/formatMonthYear";
 
 type ExperienceItemProps = {
   item: Experience;
-  /** list the tools too (About page) */
+  /** list the tools too (Experience page) */
   detailed?: boolean;
 };
 

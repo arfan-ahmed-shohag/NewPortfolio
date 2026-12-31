@@ -20,7 +20,7 @@ export default function Hero() {
             <p className="description max-w-lg text-muted">{site.bio.short}</p>
             <div className="flex flex-wrap gap-3">
               <Button href="/projects">See case studies</Button>
-              <Button href="/about#experience" variant="ghost">
+              <Button href="/experience" variant="ghost">
                 My experience
               </Button>
             </div>
