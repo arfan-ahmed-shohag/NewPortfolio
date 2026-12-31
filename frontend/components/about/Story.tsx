@@ -1,7 +1,9 @@
 import Portrait from "@/components/hero/Portrait";
+import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import Em from "@/components/ui/Em";
 import Eyebrow from "@/components/ui/Eyebrow";
+import FactList from "@/components/ui/FactList";
 import { education, experience, site } from "@/data/site";
 
 const facts = [
@@ -24,18 +26,14 @@ export default function Story() {
             </h1>
             <p className="description text-muted">{site.bio.long}</p>
             <p className="description text-muted">{site.bio.more}</p>
+            <Button href="/experience" variant="ghost">
+              My experience
+            </Button>
           </div>
           <Portrait />
         </div>
 
-        <dl className="grid grid-cols-2 gap-6 border-t border-border pt-7 lg:grid-cols-4">
-          {facts.map(({ label, value }) => (
-            <div key={label} className="flex flex-col gap-1">
-              <dt className="text-[14px] text-accent">{label}</dt>
-              <dd className="text-[16px] font-medium">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <FactList facts={facts} />
       </Container>
     </section>
   );

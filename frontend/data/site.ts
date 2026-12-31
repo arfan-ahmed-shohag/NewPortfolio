@@ -158,7 +158,7 @@ export const whatsappUrl = `https://wa.me/${site.contact.whatsapp}`;
 
 export const navLinks = [
   { label: "About", href: "/about" },
-  { label: "Experience", href: "/about#experience" },
+  { label: "Experience", href: "/experience" },
   { label: "Case studies", href: "/projects" },
   { label: "Services", href: "/services" },
   { label: "Contact", href: "/contact" },
@@ -192,7 +192,7 @@ export const trackRecord: TrackRecordItem[] = [
     value: "1+",
     title: "Years of experience",
     text: "In a remote team at CDSER first, now on-site at Exprovia.",
-    link: { label: "See my experience", href: "/about#experience" },
+    link: { label: "See my experience", href: "/experience" },
   },
   {
     title: "The whole stack,",
